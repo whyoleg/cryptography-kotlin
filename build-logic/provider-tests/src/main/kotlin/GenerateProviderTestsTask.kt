@@ -99,15 +99,14 @@ abstract class GenerateProviderTestsTask : DefaultTask() {
             "AesGcmAlgorithmTest",
             "AesCcmAlgorithmTest",
             "ChaCha20Poly1305AlgorithmTest",
+            "EcdsaAlgorithmTest",
+            "EcdhAlgorithmTest",
 
             // old tests, while they are not migrated
             "SupportedAlgorithmsTest",
             "ScryptTest",
             "ScryptCompatibilityTest",
             "ScryptTestvectorsTest",
-            "EcdsaTest",
-            "EcdsaCompatibilityTest",
-            "EcdhCompatibilityTest",
             "EdDsaTest",
             "EdDsaCompatibilityTest",
             "EdDsaTestvectorsTest",
