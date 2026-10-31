@@ -108,14 +108,13 @@ abstract class GenerateProviderTestsTask : DefaultTask() {
             "RsaPkcs1EncryptionAlgorithmTest",
             "RsaOaepAlgorithmTest",
             "RsaRawAlgorithmTest",
+            "DhAlgorithmTest",
 
             // old tests, while they are not migrated
             "SupportedAlgorithmsTest",
             "ScryptTest",
             "ScryptCompatibilityTest",
             "ScryptTestvectorsTest",
-            "DhTest",
-            "DhCompatibilityTest",
             "DsaCompatibilityTest",
             "DsaTestvectorsTest",
         )
