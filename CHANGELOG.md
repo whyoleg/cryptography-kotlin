@@ -14,6 +14,8 @@ hide:
   instead of throwing provider-specific exceptions
 * JDK: `getOrNull` returns `null` for algorithms which are not available in the security provider
 * JDK: RSA RAW output is padded when decrypting into a provided array
+* JDK: RSA-PSS signature generators and verifiers with SHA3 digests fail on creation on JDK before 17 (where signing and verifying failed with
+  `NullPointerException`)
 * OpenSSL3: fix AES-CMAC releasing a native handle which it did not own, and RSA cipher functions outliving their keys
 
 ### Behavior changes

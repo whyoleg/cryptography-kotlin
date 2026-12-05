@@ -28,7 +28,9 @@ internal class JdkRsaPss(
 
     private val digests = ConcurrentHashMap<CryptographyAlgorithmId<Digest>, JdkRsaDigest>()
 
-    // PSS uses `Signature` configured with the digest, the salt size depends on the key, so it's resolved only on first use
+    // PSS uses `Signature` configured with the digest, the salt size depends on the key,
+    // so parameters are fully validated only when creating generators and verifiers with the key:
+    // f.e. JDK before 16 doesn't support SHA3 digests in RSA-PSS, but fails only when the key is set
     override fun resolveDigest(digest: CryptographyAlgorithmId<Digest>): JdkRsaDigest = digests.getOrPut(digest) {
         val name = rsaHashAlgorithmName(digest)
         val digestSize = state.messageDigest(name).use { it.digestLength }
@@ -51,7 +53,12 @@ internal class JdkRsaPss(
         }
 
         override fun signatureVerifier(saltSize: BinarySize): SignatureVerifier {
-            return JdkSignatureVerifier(state, key, "RSASSA-PSS", pssParameters(digest.name, saltSize.inBytes))
+            val parameters = pssParameters(digest.name, saltSize.inBytes)
+            state.signature("RSASSA-PSS").use {
+                it.initVerify(key)
+                it.setParameter(parameters)
+            }
+            return JdkSignatureVerifier(state, key, "RSASSA-PSS", parameters)
         }
     }
 
@@ -66,7 +73,12 @@ internal class JdkRsaPss(
         }
 
         override fun signatureGenerator(saltSize: BinarySize): SignatureGenerator {
-            return JdkSignatureGenerator(state, key, "RSASSA-PSS", pssParameters(digest.name, saltSize.inBytes))
+            val parameters = pssParameters(digest.name, saltSize.inBytes)
+            state.signature("RSASSA-PSS").use {
+                it.initSign(key)
+                it.setParameter(parameters)
+            }
+            return JdkSignatureGenerator(state, key, "RSASSA-PSS", parameters)
         }
     }
 }

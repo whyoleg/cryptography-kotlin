@@ -46,6 +46,9 @@ abstract class RsaPssAlgorithmTest(cryptographyProvider: CryptographyProvider) :
             when {
                 saltSizeBytes != null && provider.isApple
                      -> fails("Custom salt size is not supported")
+                // fails when creating generators and verifiers, as JDK fails with `NullPointerException` when signing or verifying
+                parameters.digest in sha3Digests && provider.isJdkDefault && platform.isJdk { major < 17 }
+                     -> fails("RSA-PSS with SHA3 digests is not supported before JDK 17")
                 // unsupported digests fail when creating decoders and generators (RSA group)
                 else -> null
             }
@@ -58,15 +61,11 @@ abstract class RsaPssAlgorithmTest(cryptographyProvider: CryptographyProvider) :
             signatureSizes = listOf(parameters.keySize),
             // without salt the signature is deterministic
             deterministic = saltSizeBytes == 0,
-            limitation = { operation ->
+            limitation = { _ ->
                 when {
                     // fails only when signing or verifying
                     provider.isWebCrypto && platform.isBrowserSafari && (saltSizeBytes ?: 0) > parameters.digest.digestSize
                          -> fails("Salt size bigger than digest size is not supported")
-                    // signers are created, but signing fails with `NullPointerException`, verification works
-                    operation is SignatureTestOperation.GenerateSignature &&
-                            parameters.digest in sha3Digests && provider.isJdkDefault && platform.isJdk { major < 17 }
-                        -> fails("Signing with SHA3 digests is not supported on old JDK")
                     else -> null
                 }
             },
