@@ -60,7 +60,13 @@ internal fun runRestorationTest(
                 val path = "$otherRunId/$testId"
                 val mark = report.mark()
                 val context = TestRestorationContext(TestNode(storage.child(testId), path, scope, report))
-                val _ = runNode(context.node) { context(context) { block() } }
+                try {
+                    val _ = runNode(context.node) { context(context) { block() } }
+                } catch (cause: AssertionError) {
+                    // to know which provider and platform generated the data
+                    val environment = root.get(otherRunId, TestEnvironment.serializer())
+                    throw AssertionError("Failed to restore data generated in $environment: ${cause.message}", cause)
+                }
                 report.checkNotSkipped(path, mark)
                 restored += path
             }
