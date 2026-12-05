@@ -8,6 +8,7 @@ import ckbuild.teststorage.*
 import com.android.build.gradle.internal.tasks.*
 import org.gradle.api.*
 import org.gradle.api.tasks.testing.*
+import org.gradle.api.tasks.testing.logging.*
 import org.gradle.kotlin.dsl.*
 import org.jetbrains.kotlin.gradle.*
 import org.jetbrains.kotlin.gradle.plugin.*
@@ -25,6 +26,11 @@ abstract class ProviderTestsPlugin : Plugin<Project> {
         val skipProviderTestTasks = providers.gradleProperty("ckbuild.skipProviderTestTasks").map(String::toBoolean).orElse(false)
         tasks.matching { it is AbstractTestTask || it is AndroidTestTask || it.name == "koverVerify" }.configureEach {
             onlyIf { !skipProviderTestTasks.get() }
+        }
+
+        // failures contain paths of test nodes and descriptions of limitations, which are needed to investigate failures on CI
+        tasks.withType<AbstractTestTask>().configureEach {
+            testLogging.exceptionFormat = TestExceptionFormat.FULL
         }
 
         plugins.withId("org.jetbrains.kotlin.multiplatform") {
