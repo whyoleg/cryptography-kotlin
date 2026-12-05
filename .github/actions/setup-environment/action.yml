@@ -33,12 +33,17 @@ runs:
       if: runner.os == 'Windows'
       shell: cmd
       run: echo KONAN_DATA_DIR=D:\.konan>>%GITHUB_ENV%
-    - name: Install openssl in mingw environment (for openssl shared testing)
+    - name: Setup mingw environment (for openssl shared testing)
       if: runner.os == 'Windows'
       uses: msys2/setup-msys2@v2
       with:
         release: false
-        install: mingw-w64-x86_64-openssl
+    # MSYS2 moved `mingw-w64-x86_64-openssl` to OpenSSL 4, which has different DLL names (`libcrypto-4-x64.dll`),
+    # so tests of `openssl3-shared` fail to start; pin the last OpenSSL 3 package
+    - name: Install openssl 3 in mingw environment (for openssl shared testing)
+      if: runner.os == 'Windows'
+      shell: msys2 {0}
+      run: pacman --noconfirm -U https://repo.msys2.org/mingw/mingw64/mingw-w64-x86_64-openssl-3.6.0-1-any.pkg.tar.zst
     #    - name: Use latest Xcode, so that it will have the latest platforms installed and supported
     #      if: runner.os == 'macOS'
     #      uses: maxim-lobanov/setup-xcode@v1
