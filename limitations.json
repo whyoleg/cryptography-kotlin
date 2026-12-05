@@ -1,12 +1,29 @@
 {
   "environments": [
+    "apple/native-ios",
     "apple/native-macosx",
+    "apple/native-tvos",
+    "apple/native-watchos",
+    "cryptokit/native-ios",
     "cryptokit/native-macosx",
+    "cryptokit/native-tvos",
+    "cryptokit/native-watchos",
+    "jdk.bc/jdk-11",
+    "jdk.bc/jdk-17",
     "jdk.bc/jdk-21",
+    "jdk.bc/jdk-8",
+    "jdk.default/android",
     "jdk.default/jdk-11",
+    "jdk.default/jdk-17",
     "jdk.default/jdk-21",
     "jdk.default/jdk-8",
+    "openssl3-3.x/native-ios",
+    "openssl3-3.x/native-linux",
     "openssl3-3.x/native-macosx",
+    "openssl3-3.x/native-tvos",
+    "openssl3-3.x/native-watchos",
+    "openssl3-3.x/native-windows",
+    "webcrypto/browser-chrome",
     "webcrypto/nodejs"
   ],
   "suites": {
@@ -20,6 +37,13 @@
         }
       ],
       "limitations": [
+        {
+          "kind": "Fails",
+          "description": "192 bits keys are not supported in browsers",
+          "environments": [
+            "webcrypto/browser-chrome"
+          ]
+        },
         {
           "kind": "Fails",
           "description": "Encryption without padding is not supported",
@@ -49,7 +73,10 @@
         {
           "description": "AES-CCM is supported only with BouncyCastle",
           "environments": [
-            "jdk.default"
+            "jdk.default/jdk-11",
+            "jdk.default/jdk-17",
+            "jdk.default/jdk-21",
+            "jdk.default/jdk-8"
           ]
         }
       ]
@@ -89,7 +116,10 @@
         {
           "description": "AES-CMAC is supported only with BouncyCastle",
           "environments": [
-            "jdk.default"
+            "jdk.default/jdk-11",
+            "jdk.default/jdk-17",
+            "jdk.default/jdk-21",
+            "jdk.default/jdk-8"
           ]
         }
       ]
@@ -104,6 +134,13 @@
         }
       ],
       "limitations": [
+        {
+          "kind": "Fails",
+          "description": "192 bits keys are not supported in browsers",
+          "environments": [
+            "webcrypto/browser-chrome"
+          ]
+        },
         {
           "kind": "Fails",
           "description": "Incremental functions are not supported",
@@ -134,6 +171,13 @@
         }
       ],
       "limitations": [
+        {
+          "kind": "Fails",
+          "description": "192 bits keys are not supported in browsers",
+          "environments": [
+            "webcrypto/browser-chrome"
+          ]
+        },
         {
           "kind": "Fails",
           "description": "Incremental functions are not supported",
@@ -192,6 +236,13 @@
       "limitations": [
         {
           "kind": "Skipped",
+          "description": "DH parameter generation is very slow on Android",
+          "environments": [
+            "jdk.default/android"
+          ]
+        },
+        {
+          "kind": "Skipped",
           "description": "DH parameter generation is very slow with BouncyCastle",
           "environments": [
             "jdk.bc"
@@ -222,6 +273,7 @@
           "kind": "Fails",
           "description": "DSA with SHA384 and SHA512 is not supported on old JDK",
           "environments": [
+            "jdk.default/android",
             "jdk.default/jdk-11",
             "jdk.default/jdk-8"
           ]
@@ -230,14 +282,18 @@
           "kind": "Fails",
           "description": "DSA without digest supports only messages of exactly 20 bytes",
           "environments": [
-            "jdk.default"
+            "jdk.default/jdk-11",
+            "jdk.default/jdk-17",
+            "jdk.default/jdk-21",
+            "jdk.default/jdk-8"
           ]
         },
         {
           "kind": "Fails",
           "description": "DSAGenParameterSpec is not supported",
           "environments": [
-            "jdk.bc"
+            "jdk.bc",
+            "jdk.default/android"
           ]
         },
         {
@@ -251,6 +307,7 @@
           "kind": "Fails",
           "description": "SHA3 digests are not supported on JDK 8 and Android without BouncyCastle",
           "environments": [
+            "jdk.default/android",
             "jdk.default/jdk-8"
           ]
         }
@@ -285,6 +342,7 @@
           "description": "secp256k1 and Brainpool curves are not supported",
           "environments": [
             "cryptokit",
+            "jdk.default/android",
             "webcrypto"
           ]
         },
@@ -292,6 +350,7 @@
           "kind": "Fails",
           "description": "secp256k1 and Brainpool curves are not supported since JDK 16",
           "environments": [
+            "jdk.default/jdk-17",
             "jdk.default/jdk-21"
           ]
         }
@@ -332,7 +391,10 @@
           "kind": "Fails",
           "description": "ECDSA without digest supports only messages up to 64 bytes",
           "environments": [
-            "jdk.default"
+            "jdk.default/jdk-11",
+            "jdk.default/jdk-17",
+            "jdk.default/jdk-21",
+            "jdk.default/jdk-8"
           ]
         },
         {
@@ -369,6 +431,7 @@
           "kind": "Fails",
           "description": "SHA3 digests are not supported on JDK 8 and Android without BouncyCastle",
           "environments": [
+            "jdk.default/android",
             "jdk.default/jdk-8"
           ]
         },
@@ -378,6 +441,7 @@
           "environments": [
             "apple",
             "cryptokit",
+            "jdk.default/android",
             "webcrypto"
           ]
         },
@@ -385,6 +449,7 @@
           "kind": "Fails",
           "description": "secp256k1 and Brainpool curves are not supported since JDK 16",
           "environments": [
+            "jdk.default/jdk-17",
             "jdk.default/jdk-21"
           ]
         },
@@ -392,7 +457,10 @@
           "kind": "Lenient",
           "description": "Public key point is not validated to be on the curve",
           "environments": [
-            "jdk.default"
+            "jdk.default/jdk-11",
+            "jdk.default/jdk-17",
+            "jdk.default/jdk-21",
+            "jdk.default/jdk-8"
           ]
         }
       ]
@@ -403,6 +471,12 @@
           "description": "EdDSA is not supported",
           "environments": [
             "apple"
+          ]
+        },
+        {
+          "description": "EdDSA is not supported on Android without BouncyCastle",
+          "environments": [
+            "jdk.default/android"
           ]
         },
         {
@@ -423,8 +497,16 @@
         },
         {
           "kind": "Fails",
+          "description": "Ed448 is not supported in browsers",
+          "environments": [
+            "webcrypto/browser-chrome"
+          ]
+        },
+        {
+          "kind": "Fails",
           "description": "Getting public key from private key is not supported in JDK without BouncyCastle",
           "environments": [
+            "jdk.default/jdk-17",
             "jdk.default/jdk-21"
           ]
         },
@@ -466,6 +548,7 @@
           "kind": "Fails",
           "description": "SHA3 digests are not supported on JDK 8 and Android without BouncyCastle",
           "environments": [
+            "jdk.default/android",
             "jdk.default/jdk-8"
           ]
         }
@@ -508,6 +591,7 @@
           "kind": "Fails",
           "description": "SHA3 digests are not supported on JDK 8 and Android without BouncyCastle",
           "environments": [
+            "jdk.default/android",
             "jdk.default/jdk-8"
           ]
         }
@@ -615,6 +699,7 @@
           "kind": "Fails",
           "description": "SHA3 digests are not supported on JDK 8 and Android without BouncyCastle",
           "environments": [
+            "jdk.default/android",
             "jdk.default/jdk-8"
           ]
         }
@@ -672,6 +757,7 @@
           "kind": "Fails",
           "description": "SHA3 digests are not supported on JDK 8 and Android without BouncyCastle",
           "environments": [
+            "jdk.default/android",
             "jdk.default/jdk-8"
           ]
         }
@@ -683,6 +769,12 @@
           "description": "RSA-PSS is not supported",
           "environments": [
             "cryptokit"
+          ]
+        },
+        {
+          "description": "RSA-PSS is not supported on Android without BouncyCastle",
+          "environments": [
+            "jdk.default/android"
           ]
         }
       ],
@@ -832,6 +924,7 @@
         {
           "description": "SHA3 digests are not supported on JDK 8 and Android without BouncyCastle",
           "environments": [
+            "jdk.default/android",
             "jdk.default/jdk-8"
           ]
         }
@@ -850,6 +943,7 @@
         {
           "description": "SHA3 digests are not supported on JDK 8 and Android without BouncyCastle",
           "environments": [
+            "jdk.default/android",
             "jdk.default/jdk-8"
           ]
         }
@@ -868,6 +962,7 @@
         {
           "description": "SHA3 digests are not supported on JDK 8 and Android without BouncyCastle",
           "environments": [
+            "jdk.default/android",
             "jdk.default/jdk-8"
           ]
         }
@@ -886,6 +981,7 @@
         {
           "description": "SHA3 digests are not supported on JDK 8 and Android without BouncyCastle",
           "environments": [
+            "jdk.default/android",
             "jdk.default/jdk-8"
           ]
         }
@@ -911,6 +1007,8 @@
           "kind": "Fails",
           "description": "Getting public key from private key is not supported in JDK without BouncyCastle",
           "environments": [
+            "jdk.default/android",
+            "jdk.default/jdk-17",
             "jdk.default/jdk-21"
           ]
         },
@@ -919,6 +1017,20 @@
           "description": "X448 is not supported",
           "environments": [
             "cryptokit"
+          ]
+        },
+        {
+          "kind": "Fails",
+          "description": "X448 is not supported in browsers",
+          "environments": [
+            "webcrypto/browser-chrome"
+          ]
+        },
+        {
+          "kind": "Fails",
+          "description": "X448 is not supported on Android without BouncyCastle",
+          "environments": [
+            "jdk.default/android"
           ]
         },
         {
