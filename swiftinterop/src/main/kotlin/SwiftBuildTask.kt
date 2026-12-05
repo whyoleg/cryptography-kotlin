@@ -11,6 +11,7 @@ import org.gradle.api.provider.Provider
 import org.gradle.api.tasks.*
 import org.gradle.process.*
 import org.jetbrains.kotlin.konan.target.*
+import java.io.*
 import javax.inject.*
 
 @CacheableTask
@@ -90,18 +91,40 @@ abstract class SwiftBuildTask : DefaultTask() {
             )
         }
 
+        // the layout of the build directory depends on the build system used by `swift build`:
+        // `swiftbuild` (default in newer toolchains) or `native` (default in older toolchains)
+        val targetSuffix = if (swiftTargetTriple.sdk == SwiftSdk.macosx) "" else "-${swiftTargetTriple.sdk.sdk}"
+        val nativeTargetBuildDirectory = buildDirectory.resolve("$swiftTargetTriple/$configuration")
+
         fs.sync {
-            val targetSuffix = if (swiftTargetTriple.sdk == SwiftSdk.macosx) "" else "-${swiftTargetTriple.sdk.sdk}"
-            it.from(buildDirectory.resolve("out/Intermediates.noindex/GeneratedModuleMaps$targetSuffix"))
+            it.from(
+                firstExistingDirectory(
+                    buildDirectory.resolve("out/Intermediates.noindex/GeneratedModuleMaps$targetSuffix"),
+                    nativeTargetBuildDirectory.resolve("${swiftProduct}.build/include"),
+                )
+            )
             it.into(includeDirectory)
             it.include("*.h")
         }
 
         fs.sync {
-            it.from(buildDirectory.resolve(configuration))
+            it.from(
+                firstExistingDirectory(
+                    buildDirectory.resolve(configuration),
+                    nativeTargetBuildDirectory,
+                )
+            )
             it.into(libsDirectory)
             it.include("*.a")
         }
+    }
+
+    private fun firstExistingDirectory(vararg candidates: File): File {
+        return candidates.firstOrNull { directory ->
+            directory.isDirectory && directory.walkTopDown().any { it.isFile }
+        } ?: throw GradleException(
+            "Swift build output is not found, checked:\n" + candidates.joinToString("\n") { "  $it" }
+        )
     }
 
     companion object {
