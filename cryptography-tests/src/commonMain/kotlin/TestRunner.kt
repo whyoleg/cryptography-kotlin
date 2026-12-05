@@ -46,7 +46,8 @@ internal fun runRestorationTest(
     // f.e. algorithm name
     suiteId: String,
     block: suspend context(TestRestorationContext) () -> Unit,
-): TestResult = runTest(timeout = 10.minutes) {
+    // restores data of all environments (~25 on CI), so it takes much longer than generation, f.e. for ECDSA on simulators
+): TestResult = runTest(timeout = 30.minutes) {
     val scope = TestLimitationScope(TestEnvironment(provider))
     val runId = currentRunId(provider)
     val root = TestStorage(TestStorageClient.default(), emptyList())
