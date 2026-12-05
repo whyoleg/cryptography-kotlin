@@ -106,6 +106,9 @@ private enum class Provider(val displayName: String, vararg val testProviders: S
     OpenSSL3("OpenSSL3", "openssl3-3.0", "openssl3-3.x"),
 }
 
+// tested, but intentionally not shown in docs yet
+private val undocumentedTestProviders = setOf("cryptokit")
+
 private sealed class ProviderSupport {
     data object Supported : ProviderSupport()
 
@@ -349,13 +352,7 @@ private val algorithms = listOf(
         id = "scrypt",
         operation = Operation.KeyDerivation,
         apiPath = "-scrypt",
-        providers = mapOf(
-            Provider.JDK to Limited("Requires BouncyCastle"),
-            Provider.WebCrypto to Unsupported,
-            Provider.Apple to Unsupported,
-            Provider.CryptoKit to Unsupported,
-            Provider.OpenSSL3 to Supported,
-        ),
+        suite = "SCRYPT",
     ),
 ).groupBy(Algorithm::operation)
 
@@ -366,7 +363,7 @@ private val algorithms = listOf(
 // every tested suite is documented and every documented algorithm is tested by every provider
 private fun TestLimitations.checkCoverage() {
     val unknownProviders =
-        environments.keys.map { it.substringBefore('/') }.toSet() - Provider.entries.flatMap { it.testProviders.toList() }.toSet()
+        environments.keys.map { it.substringBefore('/') }.toSet() - Provider.entries.flatMap { it.testProviders.toList() }.toSet() - undocumentedTestProviders
     if (unknownProviders.isNotEmpty()) throw GradleException("Providers are not mapped to docs: $unknownProviders")
 
     val suites = environments.values.flatMapTo(mutableSetOf()) { it.keys }

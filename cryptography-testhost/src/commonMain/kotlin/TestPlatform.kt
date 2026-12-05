@@ -74,7 +74,7 @@ sealed class TestPlatform {
             val brand: String,
             val platform: String,
             val userAgent: String,
-        ) : JS()
+        ) : WasmJs()
 
         @SerialName("wasm.js.nodejs")
         @Serializable
@@ -82,7 +82,7 @@ sealed class TestPlatform {
             val version: String,
             val os: String,
             val arch: String,
-        ) : JS()
+        ) : WasmJs()
     }
 }
 
@@ -97,7 +97,8 @@ val TestPlatform.isBrowserSafari: Boolean
             is TestPlatform.WasmJs.Browser -> userAgent
             else                           -> return false
         }
-        return !userAgent.contains("HeadlessChrome")
+        // Chrome and other Chromium-based browsers also have `Safari/` in user agent
+        return "Safari/" in userAgent && "Chrome/" !in userAgent && "Chromium/" !in userAgent
     }
 
 val TestPlatform.isAndroid: Boolean get() = this is TestPlatform.Android
