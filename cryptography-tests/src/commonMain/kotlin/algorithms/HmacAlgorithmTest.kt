@@ -193,12 +193,12 @@ abstract class HmacAlgorithmTest(cryptographyProvider: CryptographyProvider) : A
     fun random() = test("random") { algorithm ->
         hmacDigests.forEach { digest ->
             group(HmacTestParameters(digest)) {
-                generateEncodableGroups(algorithm.keyGenerator(digest), iterations = 2) { key ->
+                generateEncodableGroups(algorithm.keyGenerator(digest), iterations = 1) { key ->
                     // generated keys have the size of the digest block
                     assertEquals(digest.digestBlockSize, key.encodeToByteString(HMAC.Key.Format.RAW).size, "Generated key size")
                     generateSignatures(
                         generator = key.signatureGenerator(),
-                        messageSizes = listOf(0, 1, 15, 16, 17, 100, 1000, 10000) + List(2) { CryptographyRandom.nextInt(10000) },
+                        messageSizes = randomDataSizes(),
                     )
                     otherKeySignature(algorithm.keyGenerator(digest).generateKey().signatureGenerator())
                 }

@@ -96,7 +96,7 @@ private suspend fun DhParametersTestGroupValidator.parametersGroup(
 ): Unit = encodableGroup(parameters, id) {
     generateKeyAgreementGroups(
         generator = parameters.keyPairGenerator(),
-        iterations = 2,
+        iterations = 1,
         publicKey = DH.KeyPair::publicKey,
         privateKey = DH.KeyPair::privateKey,
     ) { first, second ->

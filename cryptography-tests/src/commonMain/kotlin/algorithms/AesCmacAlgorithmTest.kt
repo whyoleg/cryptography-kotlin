@@ -39,7 +39,7 @@ abstract class AesCmacAlgorithmTest(cryptographyProvider: CryptographyProvider) 
     override suspend fun SignatureTestDataValidator.generateRandom(key: AES.CMAC.Key, otherKey: AES.CMAC.Key) {
         generateSignatures(
             generator = key.signatureGenerator(),
-            messageSizes = listOf(0, 1, 15, 16, 17, 100, 1000, 10000) + List(2) { CryptographyRandom.nextInt(10000) },
+            messageSizes = randomDataSizes(),
         )
         otherKeySignature(otherKey.signatureGenerator())
     }

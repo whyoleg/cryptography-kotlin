@@ -34,10 +34,10 @@ abstract class AesStreamModeAlgorithmTest<A : AES<K>, K : AES.Key>(
     context(context: TestGenerationContext)
     final override suspend fun CipherTestDataValidator.generateRandom(key: K, otherKey: K) {
         val cipher = cipher(key)
-        generateCiphertexts(cipher, listOf(0, 1, 15, 16, 17, 100, 1000, 10000) + List(2) { CryptographyRandom.nextInt(10000) })
+        generateCiphertexts(cipher, randomDataSizes())
         generateCiphertexts(
             encryptor = cipher,
-            plaintextSizes = listOf(0, 1, 15, 16, 17, 100, 1000, 10000) + List(2) { CryptographyRandom.nextInt(10000) },
+            plaintextSizes = randomDataSizes(),
             ivSize = AES_BLOCK_SIZE,
         )
         // shorter than IV

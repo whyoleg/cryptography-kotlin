@@ -60,7 +60,7 @@ abstract class AesAeadAlgorithmTest<A : AES<K>, K : AES.Key>(
                 // so only the default tag size is tested with all plaintext and IV sizes
                 val isDefaultTagSize = tagSizeBits == AES_AEAD_DEFAULT_TAG_SIZE_BITS
                 val plaintextSizes = when {
-                    isDefaultTagSize -> listOf(0, 1, 15, 16, 17, 100, 1000, 10000) + List(2) { CryptographyRandom.nextInt(10000) }
+                    isDefaultTagSize -> randomDataSizes()
                     else             -> listOf(0, 1, 17, 1000)
                 }
                 generateCiphertexts(cipher, plaintextSizes)

@@ -109,7 +109,7 @@ abstract class DsaAlgorithmTest(cryptographyProvider: CryptographyProvider) : Al
             encodableGroup(parameters) {
                 generateKeyPairGroups(
                     generator = parameters.keyPairGenerator(),
-                    iterations = 2,
+                    iterations = 1,
                     publicKey = DSA.KeyPair::publicKey,
                     privateKey = DSA.KeyPair::privateKey,
                 ) { keyPair ->

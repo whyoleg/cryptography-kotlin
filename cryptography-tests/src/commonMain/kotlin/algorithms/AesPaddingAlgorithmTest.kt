@@ -56,7 +56,7 @@ abstract class AesPaddingAlgorithmTest<A : AES<K>, K : AES.Key>(
         group(AesPaddingTestParameters(padding = true)) {
             generateRandom(
                 cipher = cipher(key, padding = true),
-                plaintextSizes = listOf(0, 1, 15, 16, 17, 100, 1000, 10000) + List(2) { CryptographyRandom.nextInt(10000) },
+                plaintextSizes = randomDataSizes(),
             )
         }
         group(AesPaddingTestParameters(padding = false)) {

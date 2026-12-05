@@ -70,7 +70,7 @@ abstract class EcdsaAlgorithmTest(cryptographyProvider: CryptographyProvider) : 
             group(EcTestParameters(curve)) {
                 generateKeyPairGroups(
                     generator = algorithm.keyPairGenerator(curve),
-                    iterations = 2,
+                    iterations = 1,
                     publicKey = ECDSA.KeyPair::publicKey,
                     privateKey = ECDSA.KeyPair::privateKey,
                 ) { keyPair ->

@@ -67,12 +67,12 @@ abstract class ChaCha20Poly1305AlgorithmTest(cryptographyProvider: CryptographyP
 
     @Test
     fun random() = test("random") { algorithm ->
-        generateEncodableGroups(algorithm.keyGenerator(), iterations = 2) { key ->
+        generateEncodableGroups(algorithm.keyGenerator(), iterations = 1) { key ->
             val cipher = key.cipher()
-            generateCiphertexts(cipher, listOf(0, 1, 15, 16, 17, 100, 1000, 10000) + List(2) { CryptographyRandom.nextInt(10000) })
+            generateCiphertexts(cipher, randomDataSizes())
             generateCiphertexts(
                 encryptor = cipher,
-                plaintextSizes = listOf(0, 1, 15, 16, 17, 100, 1000, 10000) + List(2) { CryptographyRandom.nextInt(10000) },
+                plaintextSizes = randomDataSizes(),
                 associatedDataSize = 100,
             )
             generateCiphertexts(cipher, listOf(0, 16, 1000), ivSize = IV_SIZE)

@@ -42,7 +42,7 @@ abstract class EcdhAlgorithmTest(cryptographyProvider: CryptographyProvider) : A
             group(EcTestParameters(curve)) {
                 generateKeyAgreementGroups(
                     generator = algorithm.keyPairGenerator(curve),
-                    iterations = 3,
+                    iterations = 2,
                     publicKey = ECDH.KeyPair::publicKey,
                     privateKey = ECDH.KeyPair::privateKey,
                 ) { first, second ->

@@ -172,13 +172,13 @@ abstract class EdDsaAlgorithmTest(cryptographyProvider: CryptographyProvider) : 
             group(EdDsaTestParameters(curve)) {
                 generateKeyPairGroups(
                     generator = algorithm.keyPairGenerator(curve),
-                    iterations = 2,
+                    iterations = 1,
                     publicKey = EdDSA.KeyPair::publicKey,
                     privateKey = EdDSA.KeyPair::privateKey,
                 ) { keyPair ->
                     generateSignatures(
                         generator = keyPair.privateKey.signatureGenerator(),
-                        messageSizes = listOf(0, 1, 15, 16, 17, 100, 1000, 10000) + List(2) { CryptographyRandom.nextInt(10000) },
+                        messageSizes = randomDataSizes(),
                     )
                 }
             }

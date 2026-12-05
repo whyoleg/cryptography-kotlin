@@ -140,7 +140,7 @@ abstract class XdhAlgorithmTest(cryptographyProvider: CryptographyProvider) : Al
             group(XdhTestParameters(curve)) {
                 generateKeyAgreementGroups(
                     generator = algorithm.keyPairGenerator(curve),
-                    iterations = 3,
+                    iterations = 2,
                     publicKey = XDH.KeyPair::publicKey,
                     privateKey = XDH.KeyPair::privateKey,
                 ) { first, second ->

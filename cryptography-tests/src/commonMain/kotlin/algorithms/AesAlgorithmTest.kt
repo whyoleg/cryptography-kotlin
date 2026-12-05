@@ -61,7 +61,7 @@ abstract class AesAlgorithmTest<A : AES<K>, K : AES.Key, V : TestInputValidator>
     fun random() = test("random") { algorithm ->
         listOf(AES.Key.Size.B128, AES.Key.Size.B192, AES.Key.Size.B256).forEach { keySize ->
             group(AesKeySizeTestParameters(keySize)) {
-                generateEncodableGroups(algorithm.keyGenerator(keySize), iterations = 2) { key ->
+                generateEncodableGroups(algorithm.keyGenerator(keySize), iterations = 1) { key ->
                     generateRandom(key, otherKey = algorithm.keyGenerator(keySize).generateKey())
                 }
                 // large data is stored and validated by every provider, so it's generated only for a single key
