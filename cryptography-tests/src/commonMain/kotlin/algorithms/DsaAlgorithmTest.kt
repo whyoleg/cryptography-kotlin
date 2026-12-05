@@ -76,7 +76,7 @@ abstract class DsaAlgorithmTest(cryptographyProvider: CryptographyProvider) : Al
                     limitation = { operation ->
                         when (digest) {
                             // `NONEwithDSA` (RawDSA) supports only messages of exactly 20 bytes (SHA-1 digest)
-                            null if operation.messageSize != 20 && provider.isJdkDefault
+                            null if operation.messageSize != 20 && provider.isJdkDefault && !platform.isAndroid
                                  -> fails("DSA without digest supports only messages of exactly 20 bytes")
                             else -> null
                         }

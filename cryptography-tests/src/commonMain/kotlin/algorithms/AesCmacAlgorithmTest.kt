@@ -7,6 +7,7 @@ package dev.whyoleg.cryptography.tests.algorithms
 import dev.whyoleg.cryptography.*
 import dev.whyoleg.cryptography.algorithms.*
 import dev.whyoleg.cryptography.random.*
+import dev.whyoleg.cryptography.testhost.*
 import dev.whyoleg.cryptography.tests.*
 import dev.whyoleg.cryptography.tests.operations.*
 import kotlin.test.*
@@ -20,7 +21,8 @@ abstract class AesCmacAlgorithmTest(cryptographyProvider: CryptographyProvider) 
         when {
             provider.isApple || provider.isWebCrypto || provider.isCryptoKit
                 -> fails("AES-CMAC is not supported")
-            provider.isJdkDefault
+            // Android has BouncyCastle-based security provider by default
+            provider.isJdkDefault && !platform.isAndroid
                 -> fails("AES-CMAC is supported only with BouncyCastle")
             else -> null
         }

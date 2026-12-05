@@ -7,6 +7,7 @@ package dev.whyoleg.cryptography.tests.algorithms
 import dev.whyoleg.cryptography.*
 import dev.whyoleg.cryptography.algorithms.*
 import dev.whyoleg.cryptography.random.*
+import dev.whyoleg.cryptography.testhost.*
 import dev.whyoleg.cryptography.tests.*
 import dev.whyoleg.cryptography.tests.operations.*
 import kotlinx.serialization.*
@@ -53,7 +54,7 @@ abstract class EcdsaAlgorithmTest(cryptographyProvider: CryptographyProvider) : 
                     limitation = { operation ->
                         when (digest) {
                             // `NONEwithECDSA` supports only messages up to 64 bytes
-                            null if operation.messageSize > 64 && provider.isJdkDefault
+                            null if operation.messageSize > 64 && provider.isJdkDefault && !platform.isAndroid
                                 -> fails("ECDSA without digest supports only messages up to 64 bytes")
                             else -> null
                         }

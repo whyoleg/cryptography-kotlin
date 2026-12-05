@@ -14,6 +14,7 @@ import dev.whyoleg.cryptography.tests.operations.*
 import kotlinx.serialization.*
 
 private const val AES_AEAD_DEFAULT_IV_SIZE = 12
+private const val AES_AEAD_DEFAULT_TAG_SIZE_BITS = 128
 
 typealias AesTagSizeTestGroupValidator = TestGroupValidator<AesTagSizeTestParameters, CipherTestDataValidator>
 
@@ -55,13 +56,16 @@ abstract class AesAeadAlgorithmTest<A : AES<K>, K : AES.Key>(
         tagSizes.forEach { tagSizeBits ->
             group(AesTagSizeTestParameters(tagSizeBits)) {
                 val cipher = cipher(key, tagSizeBits.bits)
-                generateCiphertexts(cipher, listOf(0, 1, 15, 16, 17, 100, 1000, 10000) + List(2) { CryptographyRandom.nextInt(10000) })
-                generateCiphertexts(
-                    encryptor = cipher,
-                    plaintextSizes = listOf(0, 1, 15, 16, 17, 100, 1000, 10000) + List(2) { CryptographyRandom.nextInt(10000) },
-                    associatedDataSize = 100,
-                )
-                ivSizes.forEach { ivSize ->
+                // every node is validated with all key formats and API variants, which is slow on Android emulators,
+                // so only the default tag size is tested with all plaintext and IV sizes
+                val isDefaultTagSize = tagSizeBits == AES_AEAD_DEFAULT_TAG_SIZE_BITS
+                val plaintextSizes = when {
+                    isDefaultTagSize -> listOf(0, 1, 15, 16, 17, 100, 1000, 10000) + List(2) { CryptographyRandom.nextInt(10000) }
+                    else             -> listOf(0, 1, 17, 1000)
+                }
+                generateCiphertexts(cipher, plaintextSizes)
+                generateCiphertexts(cipher, plaintextSizes, associatedDataSize = 100)
+                (if (isDefaultTagSize) ivSizes else ivSizes.take(1)).forEach { ivSize ->
                     generateCiphertexts(cipher, listOf(0, 16, 1000), ivSize = ivSize)
                     generateCiphertexts(cipher, listOf(0, 16, 1000), ivSize = ivSize, associatedDataSize = 16)
                 }

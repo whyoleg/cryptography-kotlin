@@ -7,6 +7,7 @@ package dev.whyoleg.cryptography.tests.algorithms
 import dev.whyoleg.cryptography.*
 import dev.whyoleg.cryptography.algorithms.*
 import dev.whyoleg.cryptography.operations.*
+import dev.whyoleg.cryptography.testhost.*
 import dev.whyoleg.cryptography.tests.*
 
 // AES-CCM -> [key size] -> [key] -> [tag size] -> [data]
@@ -17,7 +18,8 @@ abstract class AesCcmAlgorithmTest(cryptographyProvider: CryptographyProvider) :
         when {
             provider.isApple || provider.isWebCrypto || provider.isCryptoKit
                  -> fails("AES-CCM is not supported")
-            provider.isJdkDefault
+            // Android has BouncyCastle-based security provider by default
+            provider.isJdkDefault && !platform.isAndroid
                 -> fails("AES-CCM is supported only with BouncyCastle")
             else -> null
         }

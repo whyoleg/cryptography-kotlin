@@ -88,7 +88,8 @@ private fun <Pub : EC.PublicKey, Priv : EC.PrivateKey<Pub>> EC<Pub, Priv, *>.key
         decoder = publicKeyDecoder(curve),
         limitation = { operation ->
             when (operation) {
-                is EncodableTestOperation.DecodeFromByteString if operation.material.expected == ExpectedResult.Invalid && provider.isJdkDefault
+                is EncodableTestOperation.DecodeFromByteString if operation.material.expected == ExpectedResult.Invalid && provider.isJdkDefault &&
+                        !platform.isAndroid
                      -> lenient("Public key point is not validated to be on the curve")
                 is EncodableTestOperation.DecodeFromByteString if operation.material.format == EC.PublicKey.Format.RAW.Compressed
                      -> failsIfCompressedFormatUnsupported()
