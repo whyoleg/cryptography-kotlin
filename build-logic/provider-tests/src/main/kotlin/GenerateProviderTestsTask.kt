@@ -113,6 +113,7 @@ abstract class GenerateProviderTestsTask : DefaultTask() {
 
             "HkdfAlgorithmTest",
             "Pbkdf2AlgorithmTest",
+            "ScryptAlgorithmTest",
         )
     }
 }

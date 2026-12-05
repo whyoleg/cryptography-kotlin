@@ -736,6 +736,34 @@
         }
       ]
     },
+    "SCRYPT": {
+      "unsupported": [
+        {
+          "description": "scrypt is not supported",
+          "environments": [
+            "apple",
+            "cryptokit",
+            "webcrypto"
+          ]
+        },
+        {
+          "description": "scrypt is supported only with BouncyCastle",
+          "environments": [
+            "jdk.default"
+          ]
+        }
+      ],
+      "limitations": [
+        {
+          "kind": "Skipped",
+          "description": "1 GiB of memory required by the parameters is too much",
+          "environments": [
+            "jdk.bc",
+            "openssl3-3.x"
+          ]
+        }
+      ]
+    },
     "SHA-1": {
       "limitations": [
         {

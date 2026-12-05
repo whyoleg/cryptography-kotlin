@@ -36,8 +36,9 @@ internal fun ByteString.flipBit(index: Int = size / 2): ByteString {
     return ByteString(bytes)
 }
 
-// the first byte is changed, as some operations use only a prefix of the input (f.e. ECDSA without digest)
-internal fun ByteString.tamper(): ByteString = if (isEmpty()) ByteString(0) else flipBit(0)
+// the first byte is changed, as some operations use only a prefix of the input (f.e. ECDSA without digest);
+// empty input is tampered to `01`, not `00`, as HMAC pads keys with zeros, so empty and `00` keys are equal (f.e. PBKDF2, scrypt)
+internal fun ByteString.tamper(): ByteString = if (isEmpty()) ByteString(1) else flipBit(0)
 
 internal fun Buffer(bytes: ByteString): Buffer = Buffer().apply { write(bytes) }
 
