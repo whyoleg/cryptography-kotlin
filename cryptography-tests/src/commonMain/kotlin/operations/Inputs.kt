@@ -22,6 +22,10 @@ fun text(value: String): ByteString = value.encodeToByteString()
 
 fun randomBytes(size: Int): ByteString = ByteString(CryptographyRandom.nextBytes(size))
 
+// Sizes of generated data (plaintexts, messages): edge cases around a block size and a random size.
+// Data of every environment is restored by all others, so the amount of it is kept small; large data is tested separately
+fun randomDataSizes(): List<Int> = listOf(0, 1, 15, 16, 17, 1000, CryptographyRandom.nextInt(10000))
+
 // we do test only Safari and Chrome
 fun TestLimitationScope.failsOnEmptyInput(inputSize: Int): TestLimitation? = when {
     inputSize == 0 && provider.isWebCrypto && platform.isBrowserSafari -> fails("Empty input is not supported in Safari")
