@@ -35,10 +35,17 @@ runs:
       run: echo KONAN_DATA_DIR=D:\.konan>>%GITHUB_ENV%
     - name: Install openssl in mingw environment (for openssl shared testing)
       if: runner.os == 'Windows'
+      id: msys2
       uses: msys2/setup-msys2@v2
       with:
         release: false
         install: mingw-w64-x86_64-openssl
+    # test executables are linked against openssl from mingw environment,
+    # so they should load the same shared libraries and not ones from other tools available in PATH
+    - name: Add mingw binaries to PATH (for openssl shared testing)
+      if: runner.os == 'Windows'
+      shell: pwsh
+      run: Add-Content -Path $env:GITHUB_PATH -Value "${{ steps.msys2.outputs.msys2-location }}\mingw64\bin"
     #    - name: Use latest Xcode, so that it will have the latest platforms installed and supported
     #      if: runner.os == 'macOS'
     #      uses: maxim-lobanov/setup-xcode@v1
