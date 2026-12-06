@@ -19,6 +19,18 @@ val Digests = listOf(
     SHA3_512,
 )
 
+// digests approved for HashML-DSA and HashSLH-DSA
+val PreHashDigests = listOf(
+    SHA224,
+    SHA256,
+    SHA384,
+    SHA512,
+    SHA3_224,
+    SHA3_256,
+    SHA3_384,
+    SHA3_512,
+)
+
 val DigestsForCompatibility = listOf(
     SHA1,
     SHA256,

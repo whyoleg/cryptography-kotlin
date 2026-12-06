@@ -5,7 +5,10 @@ and is available for JVM and Android targets.
 It doesn't use JCA, so it doesn't require registering BouncyCastle as a `java.security.Provider`.
 
 The provider complements the [JDK](jdk.md) provider: it implements algorithms that are not available via JCA
-(e.g., [scrypt](../../primitives/operations/key-derivation.md#scrypt)) and fills JCA gaps of the JDK provider.
+(e.g., [scrypt](../../primitives/operations/key-derivation.md#scrypt)
+and post-quantum algorithms [ML-KEM](../../primitives/operations/key-encapsulation.md),
+[ML-DSA and SLH-DSA](../../primitives/operations/digital-signatures.md#post-quantum-signatures) on older JDKs)
+and fills JCA gaps of the JDK provider.
 
 ## Using in your projects
 
@@ -25,6 +28,9 @@ for algorithms the JDK provider doesn't support:
 // JDK provider doesn't support scrypt, so the BouncyCastle provider is used
 CryptographyProvider.Default.get(Scrypt)
 ```
+
+The BouncyCastle provider supports all ML-KEM, ML-DSA and SLH-DSA parameter sets and signing options
+(context, pre-hash and deterministic signing).
 
 ## Interaction with the JDK provider
 

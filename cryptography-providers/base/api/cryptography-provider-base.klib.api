@@ -227,6 +227,26 @@ final class dev.whyoleg.cryptography.providers.base.operations/BaseImplicitIvEnc
     final fun transformedSource(kotlinx.io/RawSource): kotlinx.io/RawSource // dev.whyoleg.cryptography.providers.base.operations/BaseImplicitIvEncryptFunction.transformedSource|transformedSource(kotlinx.io.RawSource){}[0]
 }
 
+final class dev.whyoleg.cryptography.providers.base.operations/PreHashSignFunction : dev.whyoleg.cryptography.operations/SignFunction { // dev.whyoleg.cryptography.providers.base.operations/PreHashSignFunction|null[0]
+    constructor <init>(dev.whyoleg.cryptography.operations/HashFunction, kotlin/Function1<kotlin/ByteArray, kotlin/ByteArray>) // dev.whyoleg.cryptography.providers.base.operations/PreHashSignFunction.<init>|<init>(dev.whyoleg.cryptography.operations.HashFunction;kotlin.Function1<kotlin.ByteArray,kotlin.ByteArray>){}[0]
+
+    final fun close() // dev.whyoleg.cryptography.providers.base.operations/PreHashSignFunction.close|close(){}[0]
+    final fun reset() // dev.whyoleg.cryptography.providers.base.operations/PreHashSignFunction.reset|reset(){}[0]
+    final fun signIntoByteArray(kotlin/ByteArray, kotlin/Int): kotlin/Int // dev.whyoleg.cryptography.providers.base.operations/PreHashSignFunction.signIntoByteArray|signIntoByteArray(kotlin.ByteArray;kotlin.Int){}[0]
+    final fun signToByteArray(): kotlin/ByteArray // dev.whyoleg.cryptography.providers.base.operations/PreHashSignFunction.signToByteArray|signToByteArray(){}[0]
+    final fun update(kotlin/ByteArray, kotlin/Int, kotlin/Int) // dev.whyoleg.cryptography.providers.base.operations/PreHashSignFunction.update|update(kotlin.ByteArray;kotlin.Int;kotlin.Int){}[0]
+}
+
+final class dev.whyoleg.cryptography.providers.base.operations/PreHashVerifyFunction : dev.whyoleg.cryptography.operations/VerifyFunction { // dev.whyoleg.cryptography.providers.base.operations/PreHashVerifyFunction|null[0]
+    constructor <init>(dev.whyoleg.cryptography.operations/HashFunction, kotlin/Function2<kotlin/ByteArray, kotlin/ByteArray, kotlin/String?>) // dev.whyoleg.cryptography.providers.base.operations/PreHashVerifyFunction.<init>|<init>(dev.whyoleg.cryptography.operations.HashFunction;kotlin.Function2<kotlin.ByteArray,kotlin.ByteArray,kotlin.String?>){}[0]
+
+    final fun close() // dev.whyoleg.cryptography.providers.base.operations/PreHashVerifyFunction.close|close(){}[0]
+    final fun reset() // dev.whyoleg.cryptography.providers.base.operations/PreHashVerifyFunction.reset|reset(){}[0]
+    final fun tryVerify(kotlin/ByteArray, kotlin/Int, kotlin/Int): kotlin/Boolean // dev.whyoleg.cryptography.providers.base.operations/PreHashVerifyFunction.tryVerify|tryVerify(kotlin.ByteArray;kotlin.Int;kotlin.Int){}[0]
+    final fun update(kotlin/ByteArray, kotlin/Int, kotlin/Int) // dev.whyoleg.cryptography.providers.base.operations/PreHashVerifyFunction.update|update(kotlin.ByteArray;kotlin.Int;kotlin.Int){}[0]
+    final fun verify(kotlin/ByteArray, kotlin/Int, kotlin/Int) // dev.whyoleg.cryptography.providers.base.operations/PreHashVerifyFunction.verify|verify(kotlin.ByteArray;kotlin.Int;kotlin.Int){}[0]
+}
+
 final object dev.whyoleg.cryptography.providers.base.materials/JsonWebKeys { // dev.whyoleg.cryptography.providers.base.materials/JsonWebKeys|null[0]
     final fun decodeEcPrivateKey(dev.whyoleg.cryptography.algorithms/EC.Curve, kotlin/Int, kotlin/ByteArray): dev.whyoleg.cryptography.providers.base.materials/JsonWebKeys.EcPrivateKeyComponents // dev.whyoleg.cryptography.providers.base.materials/JsonWebKeys.decodeEcPrivateKey|decodeEcPrivateKey(dev.whyoleg.cryptography.algorithms.EC.Curve;kotlin.Int;kotlin.ByteArray){}[0]
     final fun decodeEcPublicKey(dev.whyoleg.cryptography.algorithms/EC.Curve, kotlin/Int, kotlin/ByteArray): kotlin/ByteArray // dev.whyoleg.cryptography.providers.base.materials/JsonWebKeys.decodeEcPublicKey|decodeEcPublicKey(dev.whyoleg.cryptography.algorithms.EC.Curve;kotlin.Int;kotlin.ByteArray){}[0]

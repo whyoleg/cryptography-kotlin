@@ -146,6 +146,16 @@ abstract class GenerateProviderTestsTask : DefaultTask() {
             "RsaPssTest",
             "RsaPssCompatibilityTest",
             "RsaRawCompatibilityTest",
+
+            "MlKemTest",
+            "MlKemCompatibilityTest",
+            "MlKemTestvectorsTest",
+            "MlDsaTest",
+            "MlDsaCompatibilityTest",
+            "MlDsaTestvectorsTest",
+            "SlhDsaTest",
+            "SlhDsaCompatibilityTest",
+            "SlhDsaTestvectorsTest",
         )
     }
 }

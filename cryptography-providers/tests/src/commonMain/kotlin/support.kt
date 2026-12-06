@@ -283,6 +283,43 @@ fun AlgorithmTestScope<XDH>.supportsPrivateKeyDecoding(
     }
 }
 
+fun AlgorithmTestScope<MLKEM>.supportsParameterSet(parameterSet: MLKEM.ParameterSet): Boolean = supports {
+    when {
+        else -> null
+    }
+}
+
+fun AlgorithmTestScope<MLDSA>.supportsParameterSet(parameterSet: MLDSA.ParameterSet): Boolean = supports {
+    when {
+        else -> null
+    }
+}
+
+fun AlgorithmTestScope<SLHDSA>.supportsParameterSet(parameterSet: SLHDSA.ParameterSet): Boolean = supports {
+    when {
+        else -> null
+    }
+}
+
+// ML-DSA and SLH-DSA signing options
+fun AlgorithmTestScope<*>.supportsSignatureContext(): Boolean = supports {
+    when {
+        else -> null
+    }
+}
+
+fun AlgorithmTestScope<*>.supportsPreHashDigest(digest: CryptographyAlgorithmId<Digest>): Boolean = supports {
+    when {
+        else -> null
+    }
+}
+
+fun AlgorithmTestScope<*>.supportsDeterministicSignature(): Boolean = supports {
+    when {
+        else -> null
+    }
+}
+
 fun AlgorithmTestScope<DH>.supportsComplexParameterGeneration(): Boolean = supports {
     when {
         provider.isJdkBouncyCastle -> "DH parameter generation is very slow with BouncyCastle"

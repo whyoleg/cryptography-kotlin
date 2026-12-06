@@ -37,7 +37,13 @@ sealed class TestProvider {
 
     @SerialName("openssl3")
     @Serializable
-    data class OpenSSL3(val version: String) : TestProvider()
+    data class OpenSSL3(val version: String) : TestProvider() {
+        // version has format like `OpenSSL 3.5.1 1 Jul 2025`
+        fun isAtLeast(major: Int, minor: Int): Boolean {
+            val (actualMajor, actualMinor) = version.substringAfter(" ").split(".").take(2).map(String::toInt)
+            return actualMajor > major || (actualMajor == major && actualMinor >= minor)
+        }
+    }
 
     @SerialName("cryptokit")
     @Serializable

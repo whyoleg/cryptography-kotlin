@@ -27,6 +27,11 @@ When implementing features, prioritize in this order:
 - **BouncyCastle provider** (`cryptography-provider-bouncycastle`) uses only BC lightweight API (no JCA) and is registered
   as a fallback after JDK (priority 200). Algorithms not available via JCA go there (e.g. scrypt).
 - **Provider `getOrNull` caches**: `ConcurrentHashMap` can't store `null`, so unsupported branches must `return null`.
+- **PQC key encoding**: ML-KEM/ML-DSA/SLH-DSA `DER`/`PEM` keys are encoded via `cryptography-provider-base` helpers
+  (`encodeLatticePrivateKeyInfo`, `wrapSubjectPublicKeyInfo`, `wrapPrivateKeyInfo`) instead of provider encoders,
+  so output is identical across providers (ML-KEM/ML-DSA PKCS#8 is written seed-only).
+- **Testvectors with big outputs** (keys, signatures) are compared via `sha256Hex` from the shared tests module
+  (pure Kotlin), as not every provider under test supports digests (e.g. BouncyCastle).
 
 ## Workflow for Changes
 

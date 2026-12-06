@@ -80,6 +80,7 @@ private enum class Operation(
     SymmetricEncryption("Symmetric Encryption", "primitives/operations/symmetric-encryption.md", "symmetric-encryption.md"),
     PublicKeyEncryption("Public-Key Encryption", "primitives/operations/public-key-encryption.md", "public-key-encryption.md"),
     KeyAgreement("Key Agreement", "primitives/operations/key-agreement.md", "key-agreement.md"),
+    KeyEncapsulation("Key Encapsulation", "primitives/operations/key-encapsulation.md", "key-encapsulation.md"),
     KeyDerivation("Key Derivation", "primitives/operations/key-derivation.md", "key-derivation.md"),
 }
 
@@ -376,6 +377,49 @@ private val algorithms = listOf(
             Provider.CryptoKit to Limited("Ed25519 only"),
             Provider.OpenSSL3 to Supported,
             Provider.BouncyCastle to Unsupported,
+        ),
+    ),
+    // Post-quantum
+    Algorithm(
+        id = "ML-DSA",
+        operation = Operation.Signing,
+        status = Status.Modern,
+        apiPath = "-m-l-d-s-a",
+        providers = mapOf(
+            Provider.JDK to Unsupported,
+            Provider.WebCrypto to Unsupported,
+            Provider.Apple to Unsupported,
+            Provider.CryptoKit to Unsupported,
+            Provider.OpenSSL3 to Limited("Requires OpenSSL 3.5+"),
+            Provider.BouncyCastle to Supported,
+        ),
+    ),
+    Algorithm(
+        id = "SLH-DSA",
+        operation = Operation.Signing,
+        status = Status.Modern,
+        apiPath = "-s-l-h-d-s-a",
+        providers = mapOf(
+            Provider.JDK to Unsupported,
+            Provider.WebCrypto to Unsupported,
+            Provider.Apple to Unsupported,
+            Provider.CryptoKit to Unsupported,
+            Provider.OpenSSL3 to Limited("Requires OpenSSL 3.5+"),
+            Provider.BouncyCastle to Supported,
+        ),
+    ),
+    Algorithm(
+        id = "ML-KEM",
+        operation = Operation.KeyEncapsulation,
+        status = Status.Modern,
+        apiPath = "-m-l-k-e-m",
+        providers = mapOf(
+            Provider.JDK to Unsupported,
+            Provider.WebCrypto to Unsupported,
+            Provider.Apple to Unsupported,
+            Provider.CryptoKit to Unsupported,
+            Provider.OpenSSL3 to Limited("Requires OpenSSL 3.5+"),
+            Provider.BouncyCastle to Supported,
         ),
     ),
     Algorithm(

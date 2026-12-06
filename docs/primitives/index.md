@@ -38,6 +38,7 @@ Each operation type has its own page with step-by-step examples:
 - [Public-Key Encryption](operations/public-key-encryption.md) -- encrypt with public key, decrypt with private
 - [Digital Signatures](operations/digital-signatures.md) -- signing and verification
 - [Key Agreement](operations/key-agreement.md) -- derive shared secrets
+- [Key Encapsulation](operations/key-encapsulation.md) -- establish shared secrets with a public key
 - [Key Derivation](operations/key-derivation.md) -- derive keys from passwords or key material
 
 For a complete algorithm/provider support matrix, see the [Operations index](operations/index.md).

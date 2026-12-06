@@ -27,6 +27,9 @@ abstract class SupportedAlgorithmsTest(provider: CryptographyProvider) : Provide
         // standalone BouncyCastle provider supports only algorithms not available via other providers
         if (context.provider.isBouncyCastle) {
             assertSupports(Scrypt)
+            assertSupports(MLKEM)
+            assertSupports(MLDSA)
+            assertSupports(SLHDSA)
 
             assertSupports(AES.GCM, false)
             assertSupports(SHA256, false)
@@ -79,5 +82,10 @@ abstract class SupportedAlgorithmsTest(provider: CryptographyProvider) : Provide
         assertSupports(PBKDF2, !context.provider.isCryptoKit)
         assertSupports(HKDF)
         assertSupports(Scrypt, context.provider.isOpenssl3)
+
+        val supportsPqc = context.provider.isOpenssl3 { isAtLeast(3, 5) }
+        assertSupports(MLKEM, supportsPqc)
+        assertSupports(MLDSA, supportsPqc)
+        assertSupports(SLHDSA, supportsPqc)
     }
 }

@@ -293,3 +293,21 @@ public abstract interface class dev/whyoleg/cryptography/providers/base/operatio
 	public abstract fun transformedSource (Lkotlinx/io/RawSource;)Lkotlinx/io/RawSource;
 }
 
+public final class dev/whyoleg/cryptography/providers/base/operations/PreHashSignFunction : dev/whyoleg/cryptography/operations/SignFunction {
+	public fun <init> (Ldev/whyoleg/cryptography/operations/HashFunction;Lkotlin/jvm/functions/Function1;)V
+	public fun close ()V
+	public fun reset ()V
+	public fun signIntoByteArray ([BI)I
+	public fun signToByteArray ()[B
+	public fun update ([BII)V
+}
+
+public final class dev/whyoleg/cryptography/providers/base/operations/PreHashVerifyFunction : dev/whyoleg/cryptography/operations/VerifyFunction {
+	public fun <init> (Ldev/whyoleg/cryptography/operations/HashFunction;Lkotlin/jvm/functions/Function2;)V
+	public fun close ()V
+	public fun reset ()V
+	public fun tryVerify ([BII)Z
+	public fun update ([BII)V
+	public fun verify ([BII)V
+}
+

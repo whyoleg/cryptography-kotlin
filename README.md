@@ -43,11 +43,12 @@ and [API Reference](https://whyoleg.github.io/cryptography-kotlin/api/).
 |-----------|------------|
 | [Hashing](https://whyoleg.github.io/cryptography-kotlin/primitives/operations/hashing/) | SHA224, SHA256, SHA384, SHA512, SHA3, SHA1, MD5, RIPEMD160 |
 | [MAC](https://whyoleg.github.io/cryptography-kotlin/primitives/operations/mac/) | AES-CMAC, HMAC |
-| [Digital Signatures](https://whyoleg.github.io/cryptography-kotlin/primitives/operations/digital-signatures/) | RSA-PSS, RSA-PKCS1, ECDSA, EdDSA, DSA |
+| [Digital Signatures](https://whyoleg.github.io/cryptography-kotlin/primitives/operations/digital-signatures/) | RSA-PSS, RSA-PKCS1, ECDSA, EdDSA, ML-DSA, SLH-DSA, DSA |
 | [AEAD](https://whyoleg.github.io/cryptography-kotlin/primitives/operations/aead/) | AES-GCM, AES-CCM, ChaCha20-Poly1305 |
 | [Symmetric Encryption](https://whyoleg.github.io/cryptography-kotlin/primitives/operations/symmetric-encryption/) | AES-CBC, AES-CTR, AES-ECB, AES-OFB, AES-CFB, AES-CFB8 |
 | [Public-Key Encryption](https://whyoleg.github.io/cryptography-kotlin/primitives/operations/public-key-encryption/) | RSA-OAEP, RSA-PKCS1, RSA-RAW |
 | [Key Agreement](https://whyoleg.github.io/cryptography-kotlin/primitives/operations/key-agreement/) | ECDH, XDH, DH |
+| [Key Encapsulation](https://whyoleg.github.io/cryptography-kotlin/primitives/operations/key-encapsulation/) | ML-KEM |
 | [Key Derivation](https://whyoleg.github.io/cryptography-kotlin/primitives/operations/key-derivation/) | PBKDF2, HKDF, scrypt |
 
 <!-- SUPPORTED_ALGORITHMS_END -->

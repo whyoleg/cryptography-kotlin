@@ -45,6 +45,16 @@ dependencies {
 
 Access via `CryptographyProvider.Openssl3` (available on native targets).
 
+## Post-quantum algorithms
+
+[ML-KEM](../../primitives/operations/key-encapsulation.md),
+[ML-DSA and SLH-DSA](../../primitives/operations/digital-signatures.md#post-quantum-signatures)
+require OpenSSL 3.5 or newer.
+The version is checked at runtime, so with the `shared` module and an older OpenSSL installed,
+`CryptographyProvider.Openssl3.getOrNull(MLKEM)` returns `null`.
+The `prebuilt` modules always embed a version with post-quantum support.
+All parameter sets and signing options (context, pre-hash and deterministic signing) are supported.
+
 ---
 
 See the [algorithm support tables](../../primitives/operations/index.md) for specific limitations

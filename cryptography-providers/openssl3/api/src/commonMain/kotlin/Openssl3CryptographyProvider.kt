@@ -8,6 +8,7 @@ import dev.whyoleg.cryptography.*
 import dev.whyoleg.cryptography.algorithms.*
 import dev.whyoleg.cryptography.algorithms.DH
 import dev.whyoleg.cryptography.providers.openssl3.algorithms.*
+import dev.whyoleg.cryptography.providers.openssl3.internal.*
 import dev.whyoleg.cryptography.providers.openssl3.internal.cinterop.*
 import kotlinx.cinterop.*
 
@@ -55,6 +56,9 @@ internal object Openssl3CryptographyProvider : CryptographyProvider() {
         PBKDF2           -> Openssl3Pbkdf2
         HKDF             -> Openssl3Hkdf
         Scrypt           -> Openssl3Scrypt
+        MLKEM            -> if (isPqcSupported) Openssl3MlKem else null
+        MLDSA            -> if (isPqcSupported) Openssl3MlDsa else null
+        SLHDSA           -> if (isPqcSupported) Openssl3SlhDsa else null
         else             -> null
     } as A?
 }

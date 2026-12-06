@@ -122,6 +122,48 @@ verifyFunction.update("second chunk".encodeToByteArray())
 verifyFunction.verify(signature) // throws on failure
 ```
 
+## Post-Quantum Signatures
+
+[ML-DSA][MLDSA] (FIPS 204) and [SLH-DSA][SLHDSA] (FIPS 205) are post-quantum signature algorithms
+designed to be secure against attacks by quantum computers.
+ML-DSA is lattice-based and fast with moderate key and signature sizes.
+SLH-DSA is hash-based, has small keys, but large signatures and slow signing;
+its security relies only on the security of hash functions.
+
+```kotlin
+val mldsa = provider.get(MLDSA)
+val keyPair = mldsa.keyPairGenerator(MLDSA.ParameterSet.MLDSA65).generateKey()
+
+val message = "Transfer 100 EUR to Alice".encodeToByteArray()
+val signature = keyPair.privateKey.signatureGenerator().generateSignature(message)
+keyPair.publicKey.signatureVerifier().verifySignature(message, signature)
+```
+
+The signing could be customized with additional options, which must match during verification:
+
+- `context` -- a context string (up to 255 bytes) which binds a signature to a specific application or protocol.
+- `preHashDigest` -- when set, the pre-hash variant (HashML-DSA or HashSLH-DSA) is used:
+  the message is hashed with the given digest (SHA-2 or SHA-3) before signing.
+  The pure variant (without pre-hashing) is recommended unless the pre-hash variant is required by a protocol.
+- `deterministic` (signing only) -- when `true`, the same signature is produced for the same key, message and context.
+  By default, hedged (randomized) signing is used, which is recommended.
+
+```kotlin
+val context = "my-protocol-v1".encodeToByteArray()
+
+val signature = keyPair.privateKey
+    .signatureGenerator(context, preHashDigest = SHA512)
+    .generateSignature(message)
+
+keyPair.publicKey
+    .signatureVerifier(context, preHashDigest = SHA512)
+    .verifySignature(message, signature)
+```
+
+ML-DSA private keys support `RAW` (the 32-byte seed, recommended), `RAW.Expanded`, `DER` and `PEM` formats ([RFC 9881]),
+similar to [ML-KEM](key-encapsulation.md#key-formats).
+SLH-DSA keys support `RAW`, `DER` and `PEM` formats ([RFC 9909]).
+
 ## Supported Algorithms
 
 --8<-- "operations/signing.md"
@@ -161,3 +203,11 @@ verifyFunction.verify(signature) // throws on failure
 [RawSource]: https://kotlinlang.org/api/kotlinx-io/kotlinx-io-core/kotlinx.io/-raw-source/
 
 [kotlinx-io]: https://github.com/Kotlin/kotlinx-io
+
+[MLDSA]: ../../api/cryptography-core/dev.whyoleg.cryptography.algorithms/-m-l-d-s-a/index.html
+
+[SLHDSA]: ../../api/cryptography-core/dev.whyoleg.cryptography.algorithms/-s-l-h-d-s-a/index.html
+
+[RFC 9881]: https://datatracker.ietf.org/doc/html/rfc9881
+
+[RFC 9909]: https://datatracker.ietf.org/doc/html/rfc9909

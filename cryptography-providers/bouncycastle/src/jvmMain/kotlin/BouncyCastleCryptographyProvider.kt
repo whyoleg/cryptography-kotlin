@@ -25,6 +25,9 @@ internal object BouncyCastleCryptographyProvider : CryptographyProvider() {
     @Suppress("UNCHECKED_CAST")
     override fun <A : CryptographyAlgorithm> getOrNull(identifier: CryptographyAlgorithmId<A>): A? = when (identifier) {
         Scrypt -> BcScrypt
+        MLKEM  -> BcMlKem
+        MLDSA  -> BcMlDsa
+        SLHDSA -> BcSlhDsa
         else   -> null
     } as A?
 }

@@ -44,6 +44,7 @@ nav:
           - 'Symmetric Encryption': primitives/operations/symmetric-encryption.md
           - 'Public-Key Encryption': primitives/operations/public-key-encryption.md
           - 'Key Agreement': primitives/operations/key-agreement.md
+          - 'Key Encapsulation': primitives/operations/key-encapsulation.md
           - 'Key Derivation': primitives/operations/key-derivation.md
       - 'Recipes':
           - 'Secure Messaging': primitives/recipes/secure-messaging.md
