@@ -27,6 +27,9 @@ internal class BcJdkExtension : JdkExtension {
             is Ed448PrivateKeyParameters   -> privateKey.generatePublicKey()
             is X25519PrivateKeyParameters  -> privateKey.generatePublicKey()
             is X448PrivateKeyParameters    -> privateKey.generatePublicKey()
+            // JCA doesn't allow getting public key for ML-DSA keys decoded from the expanded private key
+            is MLDSAPrivateKeyParameters   -> privateKey.publicKeyParameters ?: return null
+            is MLKEMPrivateKeyParameters   -> privateKey.publicKeyParameters ?: return null
             else                           -> return null
         }
         return SubjectPublicKeyInfoFactory.createSubjectPublicKeyInfo(publicKey).encoded

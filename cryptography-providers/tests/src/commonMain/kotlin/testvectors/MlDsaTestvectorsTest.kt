@@ -574,7 +574,7 @@ abstract class MlDsaTestvectorsTest(provider: CryptographyProvider) : AlgorithmT
                 sha256Hex(privateKey.getPublicKey().encodeToByteArray(MLDSA.PublicKey.Format.RAW)),
                 "public key, tcId = ${vector.tcId}"
             )
-            if (supportsFormat(MLDSA.PrivateKey.Format.RAW.Expanded)) assertEquals(
+            if (supportsFormat(MLDSA.PrivateKey.Format.RAW.Expanded) && supportsExpandedPrivateKeyFromSeed()) assertEquals(
                 vector.expandedPrivateKeySha256,
                 sha256Hex(privateKey.encodeToByteArray(MLDSA.PrivateKey.Format.RAW.Expanded)),
                 "expanded private key, tcId = ${vector.tcId}"

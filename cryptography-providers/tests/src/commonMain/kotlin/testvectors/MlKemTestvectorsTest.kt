@@ -531,7 +531,7 @@ abstract class MlKemTestvectorsTest(provider: CryptographyProvider) : AlgorithmT
                 sha256Hex(privateKey.getPublicKey().encodeToByteArray(MLKEM.PublicKey.Format.RAW)),
                 "public key, tcId = ${vector.tcId}"
             )
-            if (supportsFormat(MLKEM.PrivateKey.Format.RAW.Expanded)) assertEquals(
+            if (supportsFormat(MLKEM.PrivateKey.Format.RAW.Expanded) && supportsExpandedPrivateKeyFromSeed()) assertEquals(
                 vector.expandedPrivateKeySha256,
                 sha256Hex(privateKey.encodeToByteArray(MLKEM.PrivateKey.Format.RAW.Expanded)),
                 "expanded private key, tcId = ${vector.tcId}"

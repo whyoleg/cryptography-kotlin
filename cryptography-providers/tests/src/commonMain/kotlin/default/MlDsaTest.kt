@@ -43,7 +43,7 @@ abstract class MlDsaTest(provider: CryptographyProvider) : AlgorithmTest<MLDSA>(
                 assertEquals(derSubjectPublicKeyInfoSize(size.publicKeySize), keyPair.publicKey.encodeToByteArray(MLDSA.PublicKey.Format.DER).size)
             }
             assertEquals(32, keyPair.privateKey.encodeToByteArray(MLDSA.PrivateKey.Format.RAW).size)
-            if (supportsFormat(MLDSA.PrivateKey.Format.RAW.Expanded)) {
+            if (supportsFormat(MLDSA.PrivateKey.Format.RAW.Expanded) && supportsExpandedPrivateKeyFromSeed()) {
                 assertEquals(size.expandedPrivateKeySize, keyPair.privateKey.encodeToByteArray(MLDSA.PrivateKey.Format.RAW.Expanded).size)
             }
 
@@ -116,6 +116,7 @@ abstract class MlDsaTest(provider: CryptographyProvider) : AlgorithmTest<MLDSA>(
                 MLDSA.PrivateKey.Format.PEM,
             ).forEach { format ->
                 if (!supportsFormat(format)) return@forEach
+                if (format == MLDSA.PrivateKey.Format.RAW.Expanded && !supportsExpandedPrivateKeyFromSeed()) return@forEach
                 val decoded = privateKeyDecoder.decodeFromByteString(format, keyPair.privateKey.encodeToByteString(format))
                 assertContentEquals(
                     rawPublicKey,

@@ -7,6 +7,7 @@ package dev.whyoleg.cryptography.providers.jdk
 import dev.whyoleg.cryptography.*
 import dev.whyoleg.cryptography.algorithms.*
 import dev.whyoleg.cryptography.providers.jdk.algorithms.*
+import dev.whyoleg.cryptography.providers.jdk.internal.*
 import dev.whyoleg.cryptography.random.*
 import java.security.*
 import java.util.*
@@ -143,6 +144,15 @@ internal class JdkCryptographyProvider(private val provider: Provider?) : Crypto
             DH -> JdkDh(state)
             PBKDF2           -> JdkPbkdf2(state)
             HKDF             -> JdkHkdf(state, this)
+            // post-quantum algorithms are available in the default JCA providers since JDK 24 and in recent JDK 17/21 updates
+            MLKEM            -> when {
+                state.isLatticeAlgorithmAvailable("ML-KEM") { kem("ML-KEM") } -> JdkMlKem(state)
+                else                                                           -> return null
+            }
+            MLDSA            -> when {
+                state.isLatticeAlgorithmAvailable("ML-DSA") { signature("ML-DSA").use {} } -> JdkMlDsa(state)
+                else                                                                       -> return null
+            }
             // ConcurrentHashMap doesn't support `null` values
             else             -> return null
         }

@@ -34,6 +34,29 @@ val provider = CryptographyProvider.JDK(BouncyCastleProvider())
 provider.get(SHA512)
 ```
 
+## Post-quantum algorithms
+
+[ML-KEM](../../primitives/operations/key-encapsulation.md) and
+[ML-DSA](../../primitives/operations/digital-signatures.md#post-quantum-signatures)
+are available since JDK 24 (JEP 496 and JEP 497) and in recent updates of JDK 17 and JDK 21, where they were backported.
+The algorithms are registered only if they are available in JCA.
+SLH-DSA is not available via JCA.
+To use post-quantum algorithms on older JDKs or SLH-DSA, add the [BouncyCastle provider](bouncycastle.md):
+`CryptographyProvider.Default` will fall back to it for algorithms which are not supported by the JDK provider.
+
+JCA has some limitations compared to other providers:
+
+* ML-DSA signing with a non-empty `context` or `preHashDigest` (HashML-DSA) is not supported;
+  deterministic signing is supported.
+  Use `CryptographyProvider.BouncyCastle` directly when these options are required.
+* A private key can be encoded in `RAW.Expanded` format only if it was decoded from the expanded private key
+  (via `RAW.Expanded`, `DER` or `PEM` formats), as JCA doesn't allow getting the expanded private key from the seed.
+* Getting a public key from an ML-DSA private key decoded from the expanded private key requires
+  `cryptography-provider-bouncycastle` dependency (see [BouncyCastle](#bouncycastle)).
+
+When the BouncyCastle JCA provider is used (`cryptography-provider-jdk-bc`),
+ML-DSA is available since JDK 11 and ML-KEM since JDK 21 (`javax.crypto.KEM`) with the same limitations.
+
 ## Android support
 
 JDK provider is also tested via Android emulator on API level 35.

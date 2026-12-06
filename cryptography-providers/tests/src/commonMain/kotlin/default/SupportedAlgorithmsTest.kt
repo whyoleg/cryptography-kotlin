@@ -84,8 +84,25 @@ abstract class SupportedAlgorithmsTest(provider: CryptographyProvider) : Provide
         assertSupports(Scrypt, context.provider.isOpenssl3)
 
         val supportsPqc = context.provider.isOpenssl3 { isAtLeast(3, 5) }
-        assertSupports(MLKEM, supportsPqc)
-        assertSupports(MLDSA, supportsPqc)
+        val jdkMajor = (context.platform as? TestPlatform.JDK)?.major
+        when {
+            // `javax.crypto.KEM`, ML-KEM and ML-DSA are available in JCA since JDK 24 (KEM API since JDK 21),
+            // and are backported to recent updates of JDK 17 and 21, so support is not checked for JDK 17-23.
+            // BouncyCastle JCA provider additionally requires `NamedParameterSpec` (JDK 11)
+            context.provider.isJdk && jdkMajor != null -> {
+                val kemSince = if (context.provider.isJdkBouncyCastle) 21 else 24
+                val mlDsaSince = if (context.provider.isJdkBouncyCastle) 11 else 24
+                if (jdkMajor < 17 || jdkMajor >= kemSince) assertSupports(MLKEM, jdkMajor >= kemSince)
+                if (jdkMajor < 17 || jdkMajor >= mlDsaSince) assertSupports(MLDSA, jdkMajor >= mlDsaSince)
+            }
+            context.provider.isJdk                     -> {
+                // depends on Android API level and security provider
+            }
+            else                                       -> {
+                assertSupports(MLKEM, supportsPqc)
+                assertSupports(MLDSA, supportsPqc)
+            }
+        }
         assertSupports(SLHDSA, supportsPqc)
     }
 }

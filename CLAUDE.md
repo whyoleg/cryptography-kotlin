@@ -27,6 +27,8 @@ When implementing features, prioritize in this order:
 - **BouncyCastle provider** (`cryptography-provider-bouncycastle`) uses only BC lightweight API (no JCA) and is registered
   as a fallback after JDK (priority 200). Algorithms not available via JCA go there (e.g. scrypt).
 - **Provider `getOrNull` caches**: `ConcurrentHashMap` can't store `null`, so unsupported branches must `return null`.
+  Algorithms which depend on the JDK version (e.g. ML-KEM/ML-DSA since JDK 24, backported to recent JDK 17/21 updates) are registered only if JCA services are available,
+  so `CryptographyProvider.Default` falls back to BouncyCastle.
 - **PQC key encoding**: ML-KEM/ML-DSA/SLH-DSA `DER`/`PEM` keys are encoded via `cryptography-provider-base` helpers
   (`encodeLatticePrivateKeyInfo`, `wrapSubjectPublicKeyInfo`, `wrapPrivateKeyInfo`) instead of provider encoders,
   so output is identical across providers (ML-KEM/ML-DSA PKCS#8 is written seed-only).

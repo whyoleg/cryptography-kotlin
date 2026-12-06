@@ -43,7 +43,7 @@ There are two independent ways to use BouncyCastle with the library, each config
 
 JCA gaps currently filled for the JDK provider:
 
-* Getting a public key from a private key for EC, EdDSA and XDH (`privateKey.getPublicKey()`),
+* Getting a public key from a private key for EC, EdDSA, XDH and ML-DSA (`privateKey.getPublicKey()`),
   when the public key is not otherwise available.
 
 No additional configuration is required: the JDK provider discovers these extensions via `ServiceLoader`.

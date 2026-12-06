@@ -49,7 +49,7 @@ abstract class MlDsaCompatibilityTest(
             val keyParametersId = api.keyPairs.saveParameters(KeyParameters(parameterSet.name))
             algorithm.keyPairGenerator(parameterSet).generateKeys(keyIterations) { keyPair ->
                 val publicKeyData = KeyData(keyPair.publicKey.encodeTo(publicKeyFormats.values, ::supportsFormat))
-                val privateKeyData = KeyData(keyPair.privateKey.encodeTo(privateKeyFormats.values, ::supportsFormat))
+                val privateKeyData = KeyData(keyPair.privateKey.encodeTo(privateKeyFormats.values) { supportsGeneratedPrivateKeyFormat(it) })
 
                 assertEquals(
                     publicKeyData.formats,
@@ -118,11 +118,13 @@ abstract class MlDsaCompatibilityTest(
                 ).map { (format, bytes) ->
                     val key = privateKeyDecoder.decodeFromByteString(format, bytes)
                     assertPrivateKeyEncoding(key, format, private.formats)
-                    public.formats.filterSupportedFormats(
-                        formatOf = publicKeyFormats::getValue,
-                        supports = ::supportsFormat,
-                    ).forEach { (publicFormat, publicBytes) ->
-                        assertPublicKeyEncoding(key.getPublicKey(), publicFormat, publicBytes)
+                    if (format != MLDSA.PrivateKey.Format.RAW.Expanded || supportsPublicKeyFromExpandedPrivateKey()) {
+                        public.formats.filterSupportedFormats(
+                            formatOf = publicKeyFormats::getValue,
+                            supports = ::supportsFormat,
+                        ).forEach { (publicFormat, publicBytes) ->
+                            assertPublicKeyEncoding(key.getPublicKey(), publicFormat, publicBytes)
+                        }
                     }
                     key
                 }
@@ -130,6 +132,9 @@ abstract class MlDsaCompatibilityTest(
             }
         }
     }
+
+    private fun AlgorithmTestScope<MLDSA>.supportsGeneratedPrivateKeyFormat(format: MLDSA.PrivateKey.Format): Boolean =
+        supportsFormat(format) && (format != MLDSA.PrivateKey.Format.RAW.Expanded || supportsExpandedPrivateKeyFromSeed())
 
     private suspend fun assertPublicKeyEncoding(key: MLDSA.PublicKey, format: MLDSA.PublicKey.Format, expected: ByteString) {
         when (format) {
@@ -157,7 +162,8 @@ abstract class MlDsaCompatibilityTest(
         if (decodedFrom != expandedFormat) formats[seedFormat.name]?.let { seed ->
             assertContentEquals(seed, key.encodeToByteString(seedFormat), "Private Key (from $decodedFrom) seed")
         }
-        if (supportsFormat(expandedFormat)) formats[expandedFormat.name]?.let { expanded ->
+        val supportsExpanded = supportsFormat(expandedFormat) && (decodedFrom == expandedFormat || supportsExpandedPrivateKeyFromSeed())
+        if (supportsExpanded) formats[expandedFormat.name]?.let { expanded ->
             assertContentEquals(expanded, key.encodeToByteString(expandedFormat), "Private Key (from $decodedFrom) expanded")
         }
     }

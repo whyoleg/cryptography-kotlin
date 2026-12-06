@@ -14,15 +14,18 @@ internal class JdkSignatureGenerator(
     private val key: JPrivateKey,
     algorithm: String,
     private val parameters: AlgorithmParameterSpec?,
+    // `null` means that the default secure random is used
+    private val random: JSecureRandom? = null,
 ) : SignatureGenerator {
     private val signature = state.signature(algorithm)
-    override fun createSignFunction(): SignFunction = JdkSignFunction(state, key, parameters, signature.borrowResource())
+    override fun createSignFunction(): SignFunction =
+        JdkSignFunction(key, parameters, random ?: state.secureRandom, signature.borrowResource())
 }
 
 private class JdkSignFunction(
-    private val state: JdkCryptographyState,
     private val key: JPrivateKey,
     private val parameters: AlgorithmParameterSpec?,
+    private val random: JSecureRandom,
     private val jsignature: Pooled.Resource<JSignature>,
 ) : SignFunction {
     init {
@@ -49,7 +52,7 @@ private class JdkSignFunction(
 
     override fun reset() {
         val jsignature = jsignature.access()
-        jsignature.initSign(key, state.secureRandom)
+        jsignature.initSign(key, random)
         parameters?.let(jsignature::setParameter)
     }
 

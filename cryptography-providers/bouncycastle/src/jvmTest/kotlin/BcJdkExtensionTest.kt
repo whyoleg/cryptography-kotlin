@@ -77,4 +77,24 @@ class BcJdkExtensionTest {
             )
         }
     }
+
+    @Test
+    fun testMlDsaPublicKeyDerivation() {
+        // ML-DSA is available in JCA since JDK 24 and in recent JDK 17/21 updates
+        val algorithm = provider.getOrNull(MLDSA) ?: return
+
+        MLDSA.ParameterSet.entries.forEach { parameterSet ->
+            val keyPair = CryptographyProvider.BouncyCastle.get(MLDSA).keyPairGenerator(parameterSet).generateKeyBlocking()
+            // JCA doesn't allow getting public key from the expanded private key
+            val privateKey = algorithm.privateKeyDecoder(parameterSet).decodeFromByteArrayBlocking(
+                MLDSA.PrivateKey.Format.RAW.Expanded,
+                keyPair.privateKey.encodeToByteArrayBlocking(MLDSA.PrivateKey.Format.RAW.Expanded)
+            )
+            assertContentEquals(
+                keyPair.publicKey.encodeToByteArrayBlocking(MLDSA.PublicKey.Format.RAW),
+                privateKey.getPublicKeyBlocking().encodeToByteArrayBlocking(MLDSA.PublicKey.Format.RAW),
+                "ML-DSA $parameterSet"
+            )
+        }
+    }
 }

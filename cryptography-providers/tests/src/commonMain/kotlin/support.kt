@@ -301,16 +301,35 @@ fun AlgorithmTestScope<SLHDSA>.supportsParameterSet(parameterSet: SLHDSA.Paramet
     }
 }
 
+// ML-KEM and ML-DSA expanded private key can be encoded only for keys decoded from expanded private key,
+// as JCA doesn't allow getting the expanded private key from the seed
+fun AlgorithmTestScope<*>.supportsExpandedPrivateKeyFromSeed(): Boolean = supports {
+    when {
+        provider.isJdk -> "expanded private key from seed"
+        else           -> null
+    }
+}
+
+// JDK provider can't get ML-DSA public key from expanded private key without BouncyCastle
+fun AlgorithmTestScope<MLDSA>.supportsPublicKeyFromExpandedPrivateKey(): Boolean = supports {
+    when {
+        provider.isJdkDefault -> "public key from expanded private key without BouncyCastle"
+        else                  -> null
+    }
+}
+
 // ML-DSA and SLH-DSA signing options
 fun AlgorithmTestScope<*>.supportsSignatureContext(): Boolean = supports {
     when {
-        else -> null
+        provider.isJdk -> "signature context"
+        else           -> null
     }
 }
 
 fun AlgorithmTestScope<*>.supportsPreHashDigest(digest: CryptographyAlgorithmId<Digest>): Boolean = supports {
     when {
-        else -> null
+        provider.isJdk -> "pre-hash signatures"
+        else           -> null
     }
 }
 

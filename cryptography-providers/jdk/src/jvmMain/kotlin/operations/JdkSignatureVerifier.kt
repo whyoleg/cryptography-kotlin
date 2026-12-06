@@ -14,14 +14,17 @@ internal class JdkSignatureVerifier(
     private val key: JPublicKey,
     algorithm: String,
     private val parameters: AlgorithmParameterSpec?,
+    // when set, signatures of other sizes are rejected without calling JCA, which throws on them
+    private val signatureSize: Int? = null,
 ) : SignatureVerifier {
     private val signature = state.signature(algorithm)
-    override fun createVerifyFunction(): VerifyFunction = JdkVerifyFunction(key, parameters, signature.borrowResource())
+    override fun createVerifyFunction(): VerifyFunction = JdkVerifyFunction(key, parameters, signatureSize, signature.borrowResource())
 }
 
 private class JdkVerifyFunction(
     private val key: JPublicKey,
     private val parameters: AlgorithmParameterSpec?,
+    private val signatureSize: Int?,
     private val jsignature: Pooled.Resource<JSignature>,
 ) : VerifyFunction {
     init {
@@ -36,6 +39,10 @@ private class JdkVerifyFunction(
 
     override fun tryVerify(signature: ByteArray, startIndex: Int, endIndex: Int): Boolean {
         checkBounds(signature.size, startIndex, endIndex)
+        if (signatureSize != null && endIndex - startIndex != signatureSize) {
+            reset()
+            return false
+        }
         val jsignature = jsignature.access()
 
         return jsignature.verify(signature, startIndex, endIndex - startIndex)

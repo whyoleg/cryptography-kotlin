@@ -386,7 +386,7 @@ private val algorithms = listOf(
         status = Status.Modern,
         apiPath = "-m-l-d-s-a",
         providers = mapOf(
-            Provider.JDK to Unsupported,
+            Provider.JDK to Limited("Requires JDK 24+ or recent JDK 17/21 updates; no context and pre-hash signing"),
             Provider.WebCrypto to Unsupported,
             Provider.Apple to Unsupported,
             Provider.CryptoKit to Unsupported,
@@ -414,7 +414,7 @@ private val algorithms = listOf(
         status = Status.Modern,
         apiPath = "-m-l-k-e-m",
         providers = mapOf(
-            Provider.JDK to Unsupported,
+            Provider.JDK to Limited("Requires JDK 24+ or recent JDK 17/21 updates"),
             Provider.WebCrypto to Unsupported,
             Provider.Apple to Unsupported,
             Provider.CryptoKit to Unsupported,

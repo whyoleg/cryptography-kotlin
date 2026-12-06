@@ -53,7 +53,7 @@ abstract class MlKemCompatibilityTest(
             val keyParametersId = api.keyPairs.saveParameters(KeyParameters(parameterSet.name))
             algorithm.keyPairGenerator(parameterSet).generateKeys(keyIterations) { keyPair ->
                 val publicKeyData = KeyData(keyPair.publicKey.encodeTo(publicKeyFormats.values, ::supportsFormat))
-                val privateKeyData = KeyData(keyPair.privateKey.encodeTo(privateKeyFormats.values, ::supportsFormat))
+                val privateKeyData = KeyData(keyPair.privateKey.encodeTo(privateKeyFormats.values) { supportsGeneratedPrivateKeyFormat(it) })
 
                 assertEquals(
                     publicKeyData.formats,
@@ -133,6 +133,9 @@ abstract class MlKemCompatibilityTest(
         }
     }
 
+    private fun AlgorithmTestScope<MLKEM>.supportsGeneratedPrivateKeyFormat(format: MLKEM.PrivateKey.Format): Boolean =
+        supportsFormat(format) && (format != MLKEM.PrivateKey.Format.RAW.Expanded || supportsExpandedPrivateKeyFromSeed())
+
     private suspend fun assertPublicKeyEncoding(key: MLKEM.PublicKey, format: MLKEM.PublicKey.Format, expected: ByteString) {
         when (format) {
             MLKEM.PublicKey.Format.RAW,
@@ -159,7 +162,8 @@ abstract class MlKemCompatibilityTest(
         if (decodedFrom != expandedFormat) formats[seedFormat.name]?.let { seed ->
             assertContentEquals(seed, key.encodeToByteString(seedFormat), "Private Key (from $decodedFrom) seed")
         }
-        if (supportsFormat(expandedFormat)) formats[expandedFormat.name]?.let { expanded ->
+        val supportsExpanded = supportsFormat(expandedFormat) && (decodedFrom == expandedFormat || supportsExpandedPrivateKeyFromSeed())
+        if (supportsExpanded) formats[expandedFormat.name]?.let { expanded ->
             assertContentEquals(expanded, key.encodeToByteString(expandedFormat), "Private Key (from $decodedFrom) expanded")
         }
     }

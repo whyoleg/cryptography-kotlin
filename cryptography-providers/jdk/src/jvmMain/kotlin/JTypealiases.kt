@@ -25,3 +25,4 @@ internal typealias JKeyFactory = KeyFactory
 internal typealias JAlgorithmParameters = AlgorithmParameters
 internal typealias JAlgorithmParameterGenerator = AlgorithmParameterGenerator
 internal typealias JKeyAgreement = KeyAgreement
+internal typealias JKEM = KEM

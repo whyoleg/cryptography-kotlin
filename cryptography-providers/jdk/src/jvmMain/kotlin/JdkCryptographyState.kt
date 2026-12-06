@@ -7,6 +7,7 @@ package dev.whyoleg.cryptography.providers.jdk
 import dev.whyoleg.cryptography.*
 import dev.whyoleg.cryptography.algorithms.*
 import dev.whyoleg.cryptography.random.*
+import java.security.*
 import java.util.concurrent.*
 
 //candidate for context parameters
@@ -78,6 +79,23 @@ internal class JdkCryptographyState(private val provider: JProvider?) {
 
     fun keyAgreement(algorithm: String): Pooled<JKeyAgreement> =
         keyAgreements.get(algorithm, JKeyAgreement::getInstance, JKeyAgreement::getInstance)
+
+    // available since JDK 21; KEM instances are immutable and thread-safe, so they are not pooled
+    fun kem(algorithm: String): JKEM = when (val provider = provider) {
+        null -> JKEM.getInstance(algorithm)
+        else -> JKEM.getInstance(algorithm, provider)
+    }
+
+    // checks that JCA services required for an algorithm are available
+    inline fun isAvailable(block: JdkCryptographyState.() -> Any?): Boolean = try {
+        val _ = block()
+        true
+    } catch (_: GeneralSecurityException) {
+        false
+    } catch (_: LinkageError) {
+        // JCA class is not available in the current JDK (f.e. `javax.crypto.KEM` before JDK 21)
+        false
+    }
 
 }
 

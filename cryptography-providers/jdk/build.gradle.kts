@@ -12,7 +12,8 @@ plugins {
 description = "cryptography-kotlin JDK provider"
 
 kotlin {
-    jvmTarget(useJdkRelease8 = false)
+    // JDK 25 and 26 are used to test post-quantum algorithms (available since JDK 24)
+    jvmTarget(jdkAdditionalTestVersions = setOf(8, 11, 17, 25, 26), useJdkRelease8 = false)
 
     compilerOptions {
         optIn.addAll(

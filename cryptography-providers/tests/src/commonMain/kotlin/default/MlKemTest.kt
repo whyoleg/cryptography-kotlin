@@ -37,7 +37,7 @@ abstract class MlKemTest(provider: CryptographyProvider) : AlgorithmTest<MLKEM>(
                 assertEquals(derSubjectPublicKeyInfoSize(size.publicKeySize), keyPair.publicKey.encodeToByteArray(MLKEM.PublicKey.Format.DER).size)
             }
             assertEquals(64, keyPair.privateKey.encodeToByteArray(MLKEM.PrivateKey.Format.RAW).size)
-            if (supportsFormat(MLKEM.PrivateKey.Format.RAW.Expanded)) {
+            if (supportsFormat(MLKEM.PrivateKey.Format.RAW.Expanded) && supportsExpandedPrivateKeyFromSeed()) {
                 assertEquals(size.expandedPrivateKeySize, keyPair.privateKey.encodeToByteArray(MLKEM.PrivateKey.Format.RAW.Expanded).size)
             }
 
@@ -114,6 +114,7 @@ abstract class MlKemTest(provider: CryptographyProvider) : AlgorithmTest<MLKEM>(
                 MLKEM.PrivateKey.Format.PEM,
             ).forEach { format ->
                 if (!supportsFormat(format)) return@forEach
+                if (format == MLKEM.PrivateKey.Format.RAW.Expanded && !supportsExpandedPrivateKeyFromSeed()) return@forEach
                 val decoded = privateKeyDecoder.decodeFromByteString(format, keyPair.privateKey.encodeToByteString(format))
                 assertContentEquals(sharedSecret, decoded.keyDecapsulator().decapsulate(ciphertext), "private key $format")
                 assertContentEquals(
