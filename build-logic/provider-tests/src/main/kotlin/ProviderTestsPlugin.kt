@@ -22,7 +22,7 @@ abstract class ProviderTestsPlugin : Plugin<Project> {
     override fun apply(target: Project): Unit = with(target) {
         pluginManager.apply(TestStoragePlugin::class)
 
-        // provider tests are run separately on CI, see `run-tests-compatibility.yml`
+        // to run only non-provider tests locally
         val skipProviderTestTasks = providers.gradleProperty("ckbuild.skipProviderTestTasks").map(String::toBoolean).orElse(false)
         tasks.matching { it is AbstractTestTask || it is AndroidTestTask || it.name == "koverVerify" }.configureEach {
             onlyIf { !skipProviderTestTasks.get() }

@@ -250,12 +250,12 @@ just update-abi
 
 GitHub Actions runs on PRs and pushes:
 
-- Build validation across all platforms
-- Tests on Linux, macOS, Windows
-- Android emulator tests
-- Default tests: all tests, except provider tests (`-Pckbuild.skipProviderTestTasks=true`)
-- Provider tests (`run-tests-compatibility.yml`): data generated on all platforms is validated on all platforms,
+- Build validation across all platforms: tests start after the Linux build, builds on macOS and Windows run in parallel
+- Tests (`run-tests.yml`) on Linux, macOS, Windows and Android emulator: all tests in one job per platform,
+  provider tests generate test data
+- Restore: data generated on all platforms is validated on all platforms (except Android, watchOS and tvOS, which are slow),
   and `limitations.json` must match limitations observed in tests
+- Only the latest push of a branch or PR is checked: older runs are cancelled
 
 Check workflow results in the Actions tab before merging.
 

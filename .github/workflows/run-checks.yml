@@ -3,24 +3,31 @@ on:
   workflow_dispatch:
   workflow_call:
 
+# build on Linux is the fastest one and compiles most targets, so it's enough to start other jobs;
+# builds on other OSes (Apple and Windows targets) run in parallel and don't block anything
 jobs:
+  build-project-linux:
+    uses: ./.github/workflows/run-build-project.yml
+    with:
+      os: '[ "ubuntu-latest" ]'
+    permissions:
+      contents: write
+
   build-project:
     uses: ./.github/workflows/run-build-project.yml
+    with:
+      os: '[ "macos-latest", "windows-latest" ]'
     permissions:
       contents: write
 
   build-website:
-    needs: [ build-project ]
+    needs: [ build-project-linux ]
     uses: ./.github/workflows/run-build-website.yml
 
-  default-tests:
-    needs: [ build-project ]
-    uses: ./.github/workflows/run-tests-default.yml
-
-  compatibility-tests:
-    needs: [ build-project ]
-    uses: ./.github/workflows/run-tests-compatibility.yml
+  tests:
+    needs: [ build-project-linux ]
+    uses: ./.github/workflows/run-tests.yml
 
   slow-tasks:
-    needs: [ default-tests, compatibility-tests ]
+    needs: [ tests ]
     uses: ./.github/workflows/run-slow-tasks.yml

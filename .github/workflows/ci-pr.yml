@@ -2,6 +2,11 @@ name: Pull Request CI
 on:
   pull_request
 
+# only the latest push of the branch is checked
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   checks:
     uses: ./.github/workflows/run-checks.yml
