@@ -904,6 +904,212 @@ abstract interface dev.whyoleg.cryptography.algorithms/HMAC : dev.whyoleg.crypto
     final object Companion : dev.whyoleg.cryptography/CryptographyAlgorithmId<dev.whyoleg.cryptography.algorithms/HMAC> // dev.whyoleg.cryptography.algorithms/HMAC.Companion|null[0]
 }
 
+abstract interface dev.whyoleg.cryptography.algorithms/MLDSA : dev.whyoleg.cryptography/CryptographyAlgorithm { // dev.whyoleg.cryptography.algorithms/MLDSA|null[0]
+    open val id // dev.whyoleg.cryptography.algorithms/MLDSA.id|{}id[0]
+        open fun <get-id>(): dev.whyoleg.cryptography/CryptographyAlgorithmId<dev.whyoleg.cryptography.algorithms/MLDSA> // dev.whyoleg.cryptography.algorithms/MLDSA.id.<get-id>|<get-id>(){}[0]
+
+    abstract fun keyPairGenerator(dev.whyoleg.cryptography.algorithms/MLDSA.ParameterSet): dev.whyoleg.cryptography.operations/KeyGenerator<dev.whyoleg.cryptography.algorithms/MLDSA.KeyPair> // dev.whyoleg.cryptography.algorithms/MLDSA.keyPairGenerator|keyPairGenerator(dev.whyoleg.cryptography.algorithms.MLDSA.ParameterSet){}[0]
+    abstract fun privateKeyDecoder(dev.whyoleg.cryptography.algorithms/MLDSA.ParameterSet): dev.whyoleg.cryptography.materials/Decoder<dev.whyoleg.cryptography.algorithms/MLDSA.PrivateKey.Format, dev.whyoleg.cryptography.algorithms/MLDSA.PrivateKey> // dev.whyoleg.cryptography.algorithms/MLDSA.privateKeyDecoder|privateKeyDecoder(dev.whyoleg.cryptography.algorithms.MLDSA.ParameterSet){}[0]
+    abstract fun publicKeyDecoder(dev.whyoleg.cryptography.algorithms/MLDSA.ParameterSet): dev.whyoleg.cryptography.materials/Decoder<dev.whyoleg.cryptography.algorithms/MLDSA.PublicKey.Format, dev.whyoleg.cryptography.algorithms/MLDSA.PublicKey> // dev.whyoleg.cryptography.algorithms/MLDSA.publicKeyDecoder|publicKeyDecoder(dev.whyoleg.cryptography.algorithms.MLDSA.ParameterSet){}[0]
+
+    final enum class ParameterSet : kotlin/Enum<dev.whyoleg.cryptography.algorithms/MLDSA.ParameterSet> { // dev.whyoleg.cryptography.algorithms/MLDSA.ParameterSet|null[0]
+        enum entry MLDSA44 // dev.whyoleg.cryptography.algorithms/MLDSA.ParameterSet.MLDSA44|null[0]
+        enum entry MLDSA65 // dev.whyoleg.cryptography.algorithms/MLDSA.ParameterSet.MLDSA65|null[0]
+        enum entry MLDSA87 // dev.whyoleg.cryptography.algorithms/MLDSA.ParameterSet.MLDSA87|null[0]
+
+        final val entries // dev.whyoleg.cryptography.algorithms/MLDSA.ParameterSet.entries|#static{}entries[0]
+            final fun <get-entries>(): kotlin.enums/EnumEntries<dev.whyoleg.cryptography.algorithms/MLDSA.ParameterSet> // dev.whyoleg.cryptography.algorithms/MLDSA.ParameterSet.entries.<get-entries>|<get-entries>#static(){}[0]
+
+        final fun valueOf(kotlin/String): dev.whyoleg.cryptography.algorithms/MLDSA.ParameterSet // dev.whyoleg.cryptography.algorithms/MLDSA.ParameterSet.valueOf|valueOf#static(kotlin.String){}[0]
+        final fun values(): kotlin/Array<dev.whyoleg.cryptography.algorithms/MLDSA.ParameterSet> // dev.whyoleg.cryptography.algorithms/MLDSA.ParameterSet.values|values#static(){}[0]
+    }
+
+    abstract interface KeyPair { // dev.whyoleg.cryptography.algorithms/MLDSA.KeyPair|null[0]
+        abstract val privateKey // dev.whyoleg.cryptography.algorithms/MLDSA.KeyPair.privateKey|{}privateKey[0]
+            abstract fun <get-privateKey>(): dev.whyoleg.cryptography.algorithms/MLDSA.PrivateKey // dev.whyoleg.cryptography.algorithms/MLDSA.KeyPair.privateKey.<get-privateKey>|<get-privateKey>(){}[0]
+        abstract val publicKey // dev.whyoleg.cryptography.algorithms/MLDSA.KeyPair.publicKey|{}publicKey[0]
+            abstract fun <get-publicKey>(): dev.whyoleg.cryptography.algorithms/MLDSA.PublicKey // dev.whyoleg.cryptography.algorithms/MLDSA.KeyPair.publicKey.<get-publicKey>|<get-publicKey>(){}[0]
+    }
+
+    abstract interface PrivateKey : dev.whyoleg.cryptography.materials/Encodable<dev.whyoleg.cryptography.algorithms/MLDSA.PrivateKey.Format>, dev.whyoleg.cryptography.operations/PublicKeyAccessor<dev.whyoleg.cryptography.algorithms/MLDSA.PublicKey> { // dev.whyoleg.cryptography.algorithms/MLDSA.PrivateKey|null[0]
+        abstract fun signatureGenerator(): dev.whyoleg.cryptography.operations/SignatureGenerator // dev.whyoleg.cryptography.algorithms/MLDSA.PrivateKey.signatureGenerator|signatureGenerator(){}[0]
+        abstract fun signatureGenerator(kotlin/ByteArray, dev.whyoleg.cryptography/CryptographyAlgorithmId<dev.whyoleg.cryptography.algorithms/Digest>? = ..., kotlin/Boolean = ...): dev.whyoleg.cryptography.operations/SignatureGenerator // dev.whyoleg.cryptography.algorithms/MLDSA.PrivateKey.signatureGenerator|signatureGenerator(kotlin.ByteArray;dev.whyoleg.cryptography.CryptographyAlgorithmId<dev.whyoleg.cryptography.algorithms.Digest>?;kotlin.Boolean){}[0]
+        open fun signatureGenerator(kotlinx.io.bytestring/ByteString, dev.whyoleg.cryptography/CryptographyAlgorithmId<dev.whyoleg.cryptography.algorithms/Digest>? = ..., kotlin/Boolean = ...): dev.whyoleg.cryptography.operations/SignatureGenerator // dev.whyoleg.cryptography.algorithms/MLDSA.PrivateKey.signatureGenerator|signatureGenerator(kotlinx.io.bytestring.ByteString;dev.whyoleg.cryptography.CryptographyAlgorithmId<dev.whyoleg.cryptography.algorithms.Digest>?;kotlin.Boolean){}[0]
+
+        sealed class Format : dev.whyoleg.cryptography.materials/EncodingFormat { // dev.whyoleg.cryptography.algorithms/MLDSA.PrivateKey.Format|null[0]
+            final fun toString(): kotlin/String // dev.whyoleg.cryptography.algorithms/MLDSA.PrivateKey.Format.toString|toString(){}[0]
+
+            sealed class RAW : dev.whyoleg.cryptography.algorithms/MLDSA.PrivateKey.Format { // dev.whyoleg.cryptography.algorithms/MLDSA.PrivateKey.Format.RAW|null[0]
+                final object Expanded : dev.whyoleg.cryptography.algorithms/MLDSA.PrivateKey.Format.RAW { // dev.whyoleg.cryptography.algorithms/MLDSA.PrivateKey.Format.RAW.Expanded|null[0]
+                    final val name // dev.whyoleg.cryptography.algorithms/MLDSA.PrivateKey.Format.RAW.Expanded.name|{}name[0]
+                        final fun <get-name>(): kotlin/String // dev.whyoleg.cryptography.algorithms/MLDSA.PrivateKey.Format.RAW.Expanded.name.<get-name>|<get-name>(){}[0]
+
+                    final fun equals(kotlin/Any?): kotlin/Boolean // dev.whyoleg.cryptography.algorithms/MLDSA.PrivateKey.Format.RAW.Expanded.equals|equals(kotlin.Any?){}[0]
+                    final fun hashCode(): kotlin/Int // dev.whyoleg.cryptography.algorithms/MLDSA.PrivateKey.Format.RAW.Expanded.hashCode|hashCode(){}[0]
+                }
+
+                final object Seed : dev.whyoleg.cryptography.algorithms/MLDSA.PrivateKey.Format.RAW { // dev.whyoleg.cryptography.algorithms/MLDSA.PrivateKey.Format.RAW.Seed|null[0]
+                    final val name // dev.whyoleg.cryptography.algorithms/MLDSA.PrivateKey.Format.RAW.Seed.name|{}name[0]
+                        final fun <get-name>(): kotlin/String // dev.whyoleg.cryptography.algorithms/MLDSA.PrivateKey.Format.RAW.Seed.name.<get-name>|<get-name>(){}[0]
+                }
+            }
+
+            final object DER : dev.whyoleg.cryptography.algorithms/MLDSA.PrivateKey.Format { // dev.whyoleg.cryptography.algorithms/MLDSA.PrivateKey.Format.DER|null[0]
+                final val name // dev.whyoleg.cryptography.algorithms/MLDSA.PrivateKey.Format.DER.name|{}name[0]
+                    final fun <get-name>(): kotlin/String // dev.whyoleg.cryptography.algorithms/MLDSA.PrivateKey.Format.DER.name.<get-name>|<get-name>(){}[0]
+
+                final fun equals(kotlin/Any?): kotlin/Boolean // dev.whyoleg.cryptography.algorithms/MLDSA.PrivateKey.Format.DER.equals|equals(kotlin.Any?){}[0]
+                final fun hashCode(): kotlin/Int // dev.whyoleg.cryptography.algorithms/MLDSA.PrivateKey.Format.DER.hashCode|hashCode(){}[0]
+            }
+
+            final object PEM : dev.whyoleg.cryptography.algorithms/MLDSA.PrivateKey.Format { // dev.whyoleg.cryptography.algorithms/MLDSA.PrivateKey.Format.PEM|null[0]
+                final val name // dev.whyoleg.cryptography.algorithms/MLDSA.PrivateKey.Format.PEM.name|{}name[0]
+                    final fun <get-name>(): kotlin/String // dev.whyoleg.cryptography.algorithms/MLDSA.PrivateKey.Format.PEM.name.<get-name>|<get-name>(){}[0]
+
+                final fun equals(kotlin/Any?): kotlin/Boolean // dev.whyoleg.cryptography.algorithms/MLDSA.PrivateKey.Format.PEM.equals|equals(kotlin.Any?){}[0]
+                final fun hashCode(): kotlin/Int // dev.whyoleg.cryptography.algorithms/MLDSA.PrivateKey.Format.PEM.hashCode|hashCode(){}[0]
+            }
+        }
+    }
+
+    abstract interface PublicKey : dev.whyoleg.cryptography.materials/Encodable<dev.whyoleg.cryptography.algorithms/MLDSA.PublicKey.Format> { // dev.whyoleg.cryptography.algorithms/MLDSA.PublicKey|null[0]
+        abstract fun signatureVerifier(): dev.whyoleg.cryptography.operations/SignatureVerifier // dev.whyoleg.cryptography.algorithms/MLDSA.PublicKey.signatureVerifier|signatureVerifier(){}[0]
+        abstract fun signatureVerifier(kotlin/ByteArray, dev.whyoleg.cryptography/CryptographyAlgorithmId<dev.whyoleg.cryptography.algorithms/Digest>? = ...): dev.whyoleg.cryptography.operations/SignatureVerifier // dev.whyoleg.cryptography.algorithms/MLDSA.PublicKey.signatureVerifier|signatureVerifier(kotlin.ByteArray;dev.whyoleg.cryptography.CryptographyAlgorithmId<dev.whyoleg.cryptography.algorithms.Digest>?){}[0]
+        open fun signatureVerifier(kotlinx.io.bytestring/ByteString, dev.whyoleg.cryptography/CryptographyAlgorithmId<dev.whyoleg.cryptography.algorithms/Digest>? = ...): dev.whyoleg.cryptography.operations/SignatureVerifier // dev.whyoleg.cryptography.algorithms/MLDSA.PublicKey.signatureVerifier|signatureVerifier(kotlinx.io.bytestring.ByteString;dev.whyoleg.cryptography.CryptographyAlgorithmId<dev.whyoleg.cryptography.algorithms.Digest>?){}[0]
+
+        sealed class Format : dev.whyoleg.cryptography.materials/EncodingFormat { // dev.whyoleg.cryptography.algorithms/MLDSA.PublicKey.Format|null[0]
+            final fun toString(): kotlin/String // dev.whyoleg.cryptography.algorithms/MLDSA.PublicKey.Format.toString|toString(){}[0]
+
+            final object DER : dev.whyoleg.cryptography.algorithms/MLDSA.PublicKey.Format { // dev.whyoleg.cryptography.algorithms/MLDSA.PublicKey.Format.DER|null[0]
+                final val name // dev.whyoleg.cryptography.algorithms/MLDSA.PublicKey.Format.DER.name|{}name[0]
+                    final fun <get-name>(): kotlin/String // dev.whyoleg.cryptography.algorithms/MLDSA.PublicKey.Format.DER.name.<get-name>|<get-name>(){}[0]
+
+                final fun equals(kotlin/Any?): kotlin/Boolean // dev.whyoleg.cryptography.algorithms/MLDSA.PublicKey.Format.DER.equals|equals(kotlin.Any?){}[0]
+                final fun hashCode(): kotlin/Int // dev.whyoleg.cryptography.algorithms/MLDSA.PublicKey.Format.DER.hashCode|hashCode(){}[0]
+            }
+
+            final object PEM : dev.whyoleg.cryptography.algorithms/MLDSA.PublicKey.Format { // dev.whyoleg.cryptography.algorithms/MLDSA.PublicKey.Format.PEM|null[0]
+                final val name // dev.whyoleg.cryptography.algorithms/MLDSA.PublicKey.Format.PEM.name|{}name[0]
+                    final fun <get-name>(): kotlin/String // dev.whyoleg.cryptography.algorithms/MLDSA.PublicKey.Format.PEM.name.<get-name>|<get-name>(){}[0]
+
+                final fun equals(kotlin/Any?): kotlin/Boolean // dev.whyoleg.cryptography.algorithms/MLDSA.PublicKey.Format.PEM.equals|equals(kotlin.Any?){}[0]
+                final fun hashCode(): kotlin/Int // dev.whyoleg.cryptography.algorithms/MLDSA.PublicKey.Format.PEM.hashCode|hashCode(){}[0]
+            }
+
+            final object RAW : dev.whyoleg.cryptography.algorithms/MLDSA.PublicKey.Format { // dev.whyoleg.cryptography.algorithms/MLDSA.PublicKey.Format.RAW|null[0]
+                final val name // dev.whyoleg.cryptography.algorithms/MLDSA.PublicKey.Format.RAW.name|{}name[0]
+                    final fun <get-name>(): kotlin/String // dev.whyoleg.cryptography.algorithms/MLDSA.PublicKey.Format.RAW.name.<get-name>|<get-name>(){}[0]
+
+                final fun equals(kotlin/Any?): kotlin/Boolean // dev.whyoleg.cryptography.algorithms/MLDSA.PublicKey.Format.RAW.equals|equals(kotlin.Any?){}[0]
+                final fun hashCode(): kotlin/Int // dev.whyoleg.cryptography.algorithms/MLDSA.PublicKey.Format.RAW.hashCode|hashCode(){}[0]
+            }
+        }
+    }
+
+    final object Companion : dev.whyoleg.cryptography/CryptographyAlgorithmId<dev.whyoleg.cryptography.algorithms/MLDSA> // dev.whyoleg.cryptography.algorithms/MLDSA.Companion|null[0]
+}
+
+abstract interface dev.whyoleg.cryptography.algorithms/MLKEM : dev.whyoleg.cryptography/CryptographyAlgorithm { // dev.whyoleg.cryptography.algorithms/MLKEM|null[0]
+    open val id // dev.whyoleg.cryptography.algorithms/MLKEM.id|{}id[0]
+        open fun <get-id>(): dev.whyoleg.cryptography/CryptographyAlgorithmId<dev.whyoleg.cryptography.algorithms/MLKEM> // dev.whyoleg.cryptography.algorithms/MLKEM.id.<get-id>|<get-id>(){}[0]
+
+    abstract fun keyPairGenerator(dev.whyoleg.cryptography.algorithms/MLKEM.ParameterSet): dev.whyoleg.cryptography.operations/KeyGenerator<dev.whyoleg.cryptography.algorithms/MLKEM.KeyPair> // dev.whyoleg.cryptography.algorithms/MLKEM.keyPairGenerator|keyPairGenerator(dev.whyoleg.cryptography.algorithms.MLKEM.ParameterSet){}[0]
+    abstract fun privateKeyDecoder(dev.whyoleg.cryptography.algorithms/MLKEM.ParameterSet): dev.whyoleg.cryptography.materials/Decoder<dev.whyoleg.cryptography.algorithms/MLKEM.PrivateKey.Format, dev.whyoleg.cryptography.algorithms/MLKEM.PrivateKey> // dev.whyoleg.cryptography.algorithms/MLKEM.privateKeyDecoder|privateKeyDecoder(dev.whyoleg.cryptography.algorithms.MLKEM.ParameterSet){}[0]
+    abstract fun publicKeyDecoder(dev.whyoleg.cryptography.algorithms/MLKEM.ParameterSet): dev.whyoleg.cryptography.materials/Decoder<dev.whyoleg.cryptography.algorithms/MLKEM.PublicKey.Format, dev.whyoleg.cryptography.algorithms/MLKEM.PublicKey> // dev.whyoleg.cryptography.algorithms/MLKEM.publicKeyDecoder|publicKeyDecoder(dev.whyoleg.cryptography.algorithms.MLKEM.ParameterSet){}[0]
+
+    final enum class ParameterSet : kotlin/Enum<dev.whyoleg.cryptography.algorithms/MLKEM.ParameterSet> { // dev.whyoleg.cryptography.algorithms/MLKEM.ParameterSet|null[0]
+        enum entry MLKEM1024 // dev.whyoleg.cryptography.algorithms/MLKEM.ParameterSet.MLKEM1024|null[0]
+        enum entry MLKEM512 // dev.whyoleg.cryptography.algorithms/MLKEM.ParameterSet.MLKEM512|null[0]
+        enum entry MLKEM768 // dev.whyoleg.cryptography.algorithms/MLKEM.ParameterSet.MLKEM768|null[0]
+
+        final val entries // dev.whyoleg.cryptography.algorithms/MLKEM.ParameterSet.entries|#static{}entries[0]
+            final fun <get-entries>(): kotlin.enums/EnumEntries<dev.whyoleg.cryptography.algorithms/MLKEM.ParameterSet> // dev.whyoleg.cryptography.algorithms/MLKEM.ParameterSet.entries.<get-entries>|<get-entries>#static(){}[0]
+
+        final fun valueOf(kotlin/String): dev.whyoleg.cryptography.algorithms/MLKEM.ParameterSet // dev.whyoleg.cryptography.algorithms/MLKEM.ParameterSet.valueOf|valueOf#static(kotlin.String){}[0]
+        final fun values(): kotlin/Array<dev.whyoleg.cryptography.algorithms/MLKEM.ParameterSet> // dev.whyoleg.cryptography.algorithms/MLKEM.ParameterSet.values|values#static(){}[0]
+    }
+
+    abstract interface KeyPair { // dev.whyoleg.cryptography.algorithms/MLKEM.KeyPair|null[0]
+        abstract val privateKey // dev.whyoleg.cryptography.algorithms/MLKEM.KeyPair.privateKey|{}privateKey[0]
+            abstract fun <get-privateKey>(): dev.whyoleg.cryptography.algorithms/MLKEM.PrivateKey // dev.whyoleg.cryptography.algorithms/MLKEM.KeyPair.privateKey.<get-privateKey>|<get-privateKey>(){}[0]
+        abstract val publicKey // dev.whyoleg.cryptography.algorithms/MLKEM.KeyPair.publicKey|{}publicKey[0]
+            abstract fun <get-publicKey>(): dev.whyoleg.cryptography.algorithms/MLKEM.PublicKey // dev.whyoleg.cryptography.algorithms/MLKEM.KeyPair.publicKey.<get-publicKey>|<get-publicKey>(){}[0]
+    }
+
+    abstract interface PrivateKey : dev.whyoleg.cryptography.materials/Encodable<dev.whyoleg.cryptography.algorithms/MLKEM.PrivateKey.Format>, dev.whyoleg.cryptography.operations/PublicKeyAccessor<dev.whyoleg.cryptography.algorithms/MLKEM.PublicKey> { // dev.whyoleg.cryptography.algorithms/MLKEM.PrivateKey|null[0]
+        abstract fun keyDecapsulator(): dev.whyoleg.cryptography.operations/KeyDecapsulator // dev.whyoleg.cryptography.algorithms/MLKEM.PrivateKey.keyDecapsulator|keyDecapsulator(){}[0]
+
+        sealed class Format : dev.whyoleg.cryptography.materials/EncodingFormat { // dev.whyoleg.cryptography.algorithms/MLKEM.PrivateKey.Format|null[0]
+            final fun toString(): kotlin/String // dev.whyoleg.cryptography.algorithms/MLKEM.PrivateKey.Format.toString|toString(){}[0]
+
+            sealed class RAW : dev.whyoleg.cryptography.algorithms/MLKEM.PrivateKey.Format { // dev.whyoleg.cryptography.algorithms/MLKEM.PrivateKey.Format.RAW|null[0]
+                final object Expanded : dev.whyoleg.cryptography.algorithms/MLKEM.PrivateKey.Format.RAW { // dev.whyoleg.cryptography.algorithms/MLKEM.PrivateKey.Format.RAW.Expanded|null[0]
+                    final val name // dev.whyoleg.cryptography.algorithms/MLKEM.PrivateKey.Format.RAW.Expanded.name|{}name[0]
+                        final fun <get-name>(): kotlin/String // dev.whyoleg.cryptography.algorithms/MLKEM.PrivateKey.Format.RAW.Expanded.name.<get-name>|<get-name>(){}[0]
+
+                    final fun equals(kotlin/Any?): kotlin/Boolean // dev.whyoleg.cryptography.algorithms/MLKEM.PrivateKey.Format.RAW.Expanded.equals|equals(kotlin.Any?){}[0]
+                    final fun hashCode(): kotlin/Int // dev.whyoleg.cryptography.algorithms/MLKEM.PrivateKey.Format.RAW.Expanded.hashCode|hashCode(){}[0]
+                }
+
+                final object Seed : dev.whyoleg.cryptography.algorithms/MLKEM.PrivateKey.Format.RAW { // dev.whyoleg.cryptography.algorithms/MLKEM.PrivateKey.Format.RAW.Seed|null[0]
+                    final val name // dev.whyoleg.cryptography.algorithms/MLKEM.PrivateKey.Format.RAW.Seed.name|{}name[0]
+                        final fun <get-name>(): kotlin/String // dev.whyoleg.cryptography.algorithms/MLKEM.PrivateKey.Format.RAW.Seed.name.<get-name>|<get-name>(){}[0]
+                }
+            }
+
+            final object DER : dev.whyoleg.cryptography.algorithms/MLKEM.PrivateKey.Format { // dev.whyoleg.cryptography.algorithms/MLKEM.PrivateKey.Format.DER|null[0]
+                final val name // dev.whyoleg.cryptography.algorithms/MLKEM.PrivateKey.Format.DER.name|{}name[0]
+                    final fun <get-name>(): kotlin/String // dev.whyoleg.cryptography.algorithms/MLKEM.PrivateKey.Format.DER.name.<get-name>|<get-name>(){}[0]
+
+                final fun equals(kotlin/Any?): kotlin/Boolean // dev.whyoleg.cryptography.algorithms/MLKEM.PrivateKey.Format.DER.equals|equals(kotlin.Any?){}[0]
+                final fun hashCode(): kotlin/Int // dev.whyoleg.cryptography.algorithms/MLKEM.PrivateKey.Format.DER.hashCode|hashCode(){}[0]
+            }
+
+            final object PEM : dev.whyoleg.cryptography.algorithms/MLKEM.PrivateKey.Format { // dev.whyoleg.cryptography.algorithms/MLKEM.PrivateKey.Format.PEM|null[0]
+                final val name // dev.whyoleg.cryptography.algorithms/MLKEM.PrivateKey.Format.PEM.name|{}name[0]
+                    final fun <get-name>(): kotlin/String // dev.whyoleg.cryptography.algorithms/MLKEM.PrivateKey.Format.PEM.name.<get-name>|<get-name>(){}[0]
+
+                final fun equals(kotlin/Any?): kotlin/Boolean // dev.whyoleg.cryptography.algorithms/MLKEM.PrivateKey.Format.PEM.equals|equals(kotlin.Any?){}[0]
+                final fun hashCode(): kotlin/Int // dev.whyoleg.cryptography.algorithms/MLKEM.PrivateKey.Format.PEM.hashCode|hashCode(){}[0]
+            }
+        }
+    }
+
+    abstract interface PublicKey : dev.whyoleg.cryptography.materials/Encodable<dev.whyoleg.cryptography.algorithms/MLKEM.PublicKey.Format> { // dev.whyoleg.cryptography.algorithms/MLKEM.PublicKey|null[0]
+        abstract fun keyEncapsulator(): dev.whyoleg.cryptography.operations/KeyEncapsulator // dev.whyoleg.cryptography.algorithms/MLKEM.PublicKey.keyEncapsulator|keyEncapsulator(){}[0]
+
+        sealed class Format : dev.whyoleg.cryptography.materials/EncodingFormat { // dev.whyoleg.cryptography.algorithms/MLKEM.PublicKey.Format|null[0]
+            final fun toString(): kotlin/String // dev.whyoleg.cryptography.algorithms/MLKEM.PublicKey.Format.toString|toString(){}[0]
+
+            final object DER : dev.whyoleg.cryptography.algorithms/MLKEM.PublicKey.Format { // dev.whyoleg.cryptography.algorithms/MLKEM.PublicKey.Format.DER|null[0]
+                final val name // dev.whyoleg.cryptography.algorithms/MLKEM.PublicKey.Format.DER.name|{}name[0]
+                    final fun <get-name>(): kotlin/String // dev.whyoleg.cryptography.algorithms/MLKEM.PublicKey.Format.DER.name.<get-name>|<get-name>(){}[0]
+
+                final fun equals(kotlin/Any?): kotlin/Boolean // dev.whyoleg.cryptography.algorithms/MLKEM.PublicKey.Format.DER.equals|equals(kotlin.Any?){}[0]
+                final fun hashCode(): kotlin/Int // dev.whyoleg.cryptography.algorithms/MLKEM.PublicKey.Format.DER.hashCode|hashCode(){}[0]
+            }
+
+            final object PEM : dev.whyoleg.cryptography.algorithms/MLKEM.PublicKey.Format { // dev.whyoleg.cryptography.algorithms/MLKEM.PublicKey.Format.PEM|null[0]
+                final val name // dev.whyoleg.cryptography.algorithms/MLKEM.PublicKey.Format.PEM.name|{}name[0]
+                    final fun <get-name>(): kotlin/String // dev.whyoleg.cryptography.algorithms/MLKEM.PublicKey.Format.PEM.name.<get-name>|<get-name>(){}[0]
+
+                final fun equals(kotlin/Any?): kotlin/Boolean // dev.whyoleg.cryptography.algorithms/MLKEM.PublicKey.Format.PEM.equals|equals(kotlin.Any?){}[0]
+                final fun hashCode(): kotlin/Int // dev.whyoleg.cryptography.algorithms/MLKEM.PublicKey.Format.PEM.hashCode|hashCode(){}[0]
+            }
+
+            final object RAW : dev.whyoleg.cryptography.algorithms/MLKEM.PublicKey.Format { // dev.whyoleg.cryptography.algorithms/MLKEM.PublicKey.Format.RAW|null[0]
+                final val name // dev.whyoleg.cryptography.algorithms/MLKEM.PublicKey.Format.RAW.name|{}name[0]
+                    final fun <get-name>(): kotlin/String // dev.whyoleg.cryptography.algorithms/MLKEM.PublicKey.Format.RAW.name.<get-name>|<get-name>(){}[0]
+
+                final fun equals(kotlin/Any?): kotlin/Boolean // dev.whyoleg.cryptography.algorithms/MLKEM.PublicKey.Format.RAW.equals|equals(kotlin.Any?){}[0]
+                final fun hashCode(): kotlin/Int // dev.whyoleg.cryptography.algorithms/MLKEM.PublicKey.Format.RAW.hashCode|hashCode(){}[0]
+            }
+        }
+    }
+
+    final object Companion : dev.whyoleg.cryptography/CryptographyAlgorithmId<dev.whyoleg.cryptography.algorithms/MLKEM> // dev.whyoleg.cryptography.algorithms/MLKEM.Companion|null[0]
+}
+
 abstract interface dev.whyoleg.cryptography.algorithms/PBKDF2 : dev.whyoleg.cryptography/CryptographyAlgorithm { // dev.whyoleg.cryptography.algorithms/PBKDF2|null[0]
     open val id // dev.whyoleg.cryptography.algorithms/PBKDF2.id|{}id[0]
         open fun <get-id>(): dev.whyoleg.cryptography/CryptographyAlgorithmId<dev.whyoleg.cryptography.algorithms/PBKDF2> // dev.whyoleg.cryptography.algorithms/PBKDF2.id.<get-id>|<get-id>(){}[0]
@@ -912,6 +1118,130 @@ abstract interface dev.whyoleg.cryptography.algorithms/PBKDF2 : dev.whyoleg.cryp
     open fun secretDerivation(dev.whyoleg.cryptography/CryptographyAlgorithmId<dev.whyoleg.cryptography.algorithms/Digest>, kotlin/Int, dev.whyoleg.cryptography/BinarySize, kotlinx.io.bytestring/ByteString): dev.whyoleg.cryptography.operations/SecretDerivation // dev.whyoleg.cryptography.algorithms/PBKDF2.secretDerivation|secretDerivation(dev.whyoleg.cryptography.CryptographyAlgorithmId<dev.whyoleg.cryptography.algorithms.Digest>;kotlin.Int;dev.whyoleg.cryptography.BinarySize;kotlinx.io.bytestring.ByteString){}[0]
 
     final object Companion : dev.whyoleg.cryptography/CryptographyAlgorithmId<dev.whyoleg.cryptography.algorithms/PBKDF2> // dev.whyoleg.cryptography.algorithms/PBKDF2.Companion|null[0]
+}
+
+abstract interface dev.whyoleg.cryptography.algorithms/SLHDSA : dev.whyoleg.cryptography/CryptographyAlgorithm { // dev.whyoleg.cryptography.algorithms/SLHDSA|null[0]
+    open val id // dev.whyoleg.cryptography.algorithms/SLHDSA.id|{}id[0]
+        open fun <get-id>(): dev.whyoleg.cryptography/CryptographyAlgorithmId<dev.whyoleg.cryptography.algorithms/SLHDSA> // dev.whyoleg.cryptography.algorithms/SLHDSA.id.<get-id>|<get-id>(){}[0]
+
+    abstract fun keyPairGenerator(dev.whyoleg.cryptography.algorithms/SLHDSA.ParameterSet): dev.whyoleg.cryptography.operations/KeyGenerator<dev.whyoleg.cryptography.algorithms/SLHDSA.KeyPair> // dev.whyoleg.cryptography.algorithms/SLHDSA.keyPairGenerator|keyPairGenerator(dev.whyoleg.cryptography.algorithms.SLHDSA.ParameterSet){}[0]
+    abstract fun privateKeyDecoder(dev.whyoleg.cryptography.algorithms/SLHDSA.ParameterSet): dev.whyoleg.cryptography.materials/Decoder<dev.whyoleg.cryptography.algorithms/SLHDSA.PrivateKey.Format, dev.whyoleg.cryptography.algorithms/SLHDSA.PrivateKey> // dev.whyoleg.cryptography.algorithms/SLHDSA.privateKeyDecoder|privateKeyDecoder(dev.whyoleg.cryptography.algorithms.SLHDSA.ParameterSet){}[0]
+    abstract fun publicKeyDecoder(dev.whyoleg.cryptography.algorithms/SLHDSA.ParameterSet): dev.whyoleg.cryptography.materials/Decoder<dev.whyoleg.cryptography.algorithms/SLHDSA.PublicKey.Format, dev.whyoleg.cryptography.algorithms/SLHDSA.PublicKey> // dev.whyoleg.cryptography.algorithms/SLHDSA.publicKeyDecoder|publicKeyDecoder(dev.whyoleg.cryptography.algorithms.SLHDSA.ParameterSet){}[0]
+
+    abstract interface KeyPair { // dev.whyoleg.cryptography.algorithms/SLHDSA.KeyPair|null[0]
+        abstract val privateKey // dev.whyoleg.cryptography.algorithms/SLHDSA.KeyPair.privateKey|{}privateKey[0]
+            abstract fun <get-privateKey>(): dev.whyoleg.cryptography.algorithms/SLHDSA.PrivateKey // dev.whyoleg.cryptography.algorithms/SLHDSA.KeyPair.privateKey.<get-privateKey>|<get-privateKey>(){}[0]
+        abstract val publicKey // dev.whyoleg.cryptography.algorithms/SLHDSA.KeyPair.publicKey|{}publicKey[0]
+            abstract fun <get-publicKey>(): dev.whyoleg.cryptography.algorithms/SLHDSA.PublicKey // dev.whyoleg.cryptography.algorithms/SLHDSA.KeyPair.publicKey.<get-publicKey>|<get-publicKey>(){}[0]
+    }
+
+    abstract interface PrivateKey : dev.whyoleg.cryptography.materials/Encodable<dev.whyoleg.cryptography.algorithms/SLHDSA.PrivateKey.Format>, dev.whyoleg.cryptography.operations/PublicKeyAccessor<dev.whyoleg.cryptography.algorithms/SLHDSA.PublicKey> { // dev.whyoleg.cryptography.algorithms/SLHDSA.PrivateKey|null[0]
+        abstract fun signatureGenerator(): dev.whyoleg.cryptography.operations/SignatureGenerator // dev.whyoleg.cryptography.algorithms/SLHDSA.PrivateKey.signatureGenerator|signatureGenerator(){}[0]
+        abstract fun signatureGenerator(kotlin/ByteArray, dev.whyoleg.cryptography/CryptographyAlgorithmId<dev.whyoleg.cryptography.algorithms/Digest>? = ..., kotlin/Boolean = ...): dev.whyoleg.cryptography.operations/SignatureGenerator // dev.whyoleg.cryptography.algorithms/SLHDSA.PrivateKey.signatureGenerator|signatureGenerator(kotlin.ByteArray;dev.whyoleg.cryptography.CryptographyAlgorithmId<dev.whyoleg.cryptography.algorithms.Digest>?;kotlin.Boolean){}[0]
+        open fun signatureGenerator(kotlinx.io.bytestring/ByteString, dev.whyoleg.cryptography/CryptographyAlgorithmId<dev.whyoleg.cryptography.algorithms/Digest>? = ..., kotlin/Boolean = ...): dev.whyoleg.cryptography.operations/SignatureGenerator // dev.whyoleg.cryptography.algorithms/SLHDSA.PrivateKey.signatureGenerator|signatureGenerator(kotlinx.io.bytestring.ByteString;dev.whyoleg.cryptography.CryptographyAlgorithmId<dev.whyoleg.cryptography.algorithms.Digest>?;kotlin.Boolean){}[0]
+
+        sealed class Format : dev.whyoleg.cryptography.materials/EncodingFormat { // dev.whyoleg.cryptography.algorithms/SLHDSA.PrivateKey.Format|null[0]
+            final fun toString(): kotlin/String // dev.whyoleg.cryptography.algorithms/SLHDSA.PrivateKey.Format.toString|toString(){}[0]
+
+            final object DER : dev.whyoleg.cryptography.algorithms/SLHDSA.PrivateKey.Format { // dev.whyoleg.cryptography.algorithms/SLHDSA.PrivateKey.Format.DER|null[0]
+                final val name // dev.whyoleg.cryptography.algorithms/SLHDSA.PrivateKey.Format.DER.name|{}name[0]
+                    final fun <get-name>(): kotlin/String // dev.whyoleg.cryptography.algorithms/SLHDSA.PrivateKey.Format.DER.name.<get-name>|<get-name>(){}[0]
+
+                final fun equals(kotlin/Any?): kotlin/Boolean // dev.whyoleg.cryptography.algorithms/SLHDSA.PrivateKey.Format.DER.equals|equals(kotlin.Any?){}[0]
+                final fun hashCode(): kotlin/Int // dev.whyoleg.cryptography.algorithms/SLHDSA.PrivateKey.Format.DER.hashCode|hashCode(){}[0]
+            }
+
+            final object PEM : dev.whyoleg.cryptography.algorithms/SLHDSA.PrivateKey.Format { // dev.whyoleg.cryptography.algorithms/SLHDSA.PrivateKey.Format.PEM|null[0]
+                final val name // dev.whyoleg.cryptography.algorithms/SLHDSA.PrivateKey.Format.PEM.name|{}name[0]
+                    final fun <get-name>(): kotlin/String // dev.whyoleg.cryptography.algorithms/SLHDSA.PrivateKey.Format.PEM.name.<get-name>|<get-name>(){}[0]
+
+                final fun equals(kotlin/Any?): kotlin/Boolean // dev.whyoleg.cryptography.algorithms/SLHDSA.PrivateKey.Format.PEM.equals|equals(kotlin.Any?){}[0]
+                final fun hashCode(): kotlin/Int // dev.whyoleg.cryptography.algorithms/SLHDSA.PrivateKey.Format.PEM.hashCode|hashCode(){}[0]
+            }
+
+            final object RAW : dev.whyoleg.cryptography.algorithms/SLHDSA.PrivateKey.Format { // dev.whyoleg.cryptography.algorithms/SLHDSA.PrivateKey.Format.RAW|null[0]
+                final val name // dev.whyoleg.cryptography.algorithms/SLHDSA.PrivateKey.Format.RAW.name|{}name[0]
+                    final fun <get-name>(): kotlin/String // dev.whyoleg.cryptography.algorithms/SLHDSA.PrivateKey.Format.RAW.name.<get-name>|<get-name>(){}[0]
+
+                final fun equals(kotlin/Any?): kotlin/Boolean // dev.whyoleg.cryptography.algorithms/SLHDSA.PrivateKey.Format.RAW.equals|equals(kotlin.Any?){}[0]
+                final fun hashCode(): kotlin/Int // dev.whyoleg.cryptography.algorithms/SLHDSA.PrivateKey.Format.RAW.hashCode|hashCode(){}[0]
+            }
+        }
+    }
+
+    abstract interface PublicKey : dev.whyoleg.cryptography.materials/Encodable<dev.whyoleg.cryptography.algorithms/SLHDSA.PublicKey.Format> { // dev.whyoleg.cryptography.algorithms/SLHDSA.PublicKey|null[0]
+        abstract fun signatureVerifier(): dev.whyoleg.cryptography.operations/SignatureVerifier // dev.whyoleg.cryptography.algorithms/SLHDSA.PublicKey.signatureVerifier|signatureVerifier(){}[0]
+        abstract fun signatureVerifier(kotlin/ByteArray, dev.whyoleg.cryptography/CryptographyAlgorithmId<dev.whyoleg.cryptography.algorithms/Digest>? = ...): dev.whyoleg.cryptography.operations/SignatureVerifier // dev.whyoleg.cryptography.algorithms/SLHDSA.PublicKey.signatureVerifier|signatureVerifier(kotlin.ByteArray;dev.whyoleg.cryptography.CryptographyAlgorithmId<dev.whyoleg.cryptography.algorithms.Digest>?){}[0]
+        open fun signatureVerifier(kotlinx.io.bytestring/ByteString, dev.whyoleg.cryptography/CryptographyAlgorithmId<dev.whyoleg.cryptography.algorithms/Digest>? = ...): dev.whyoleg.cryptography.operations/SignatureVerifier // dev.whyoleg.cryptography.algorithms/SLHDSA.PublicKey.signatureVerifier|signatureVerifier(kotlinx.io.bytestring.ByteString;dev.whyoleg.cryptography.CryptographyAlgorithmId<dev.whyoleg.cryptography.algorithms.Digest>?){}[0]
+
+        sealed class Format : dev.whyoleg.cryptography.materials/EncodingFormat { // dev.whyoleg.cryptography.algorithms/SLHDSA.PublicKey.Format|null[0]
+            final fun toString(): kotlin/String // dev.whyoleg.cryptography.algorithms/SLHDSA.PublicKey.Format.toString|toString(){}[0]
+
+            final object DER : dev.whyoleg.cryptography.algorithms/SLHDSA.PublicKey.Format { // dev.whyoleg.cryptography.algorithms/SLHDSA.PublicKey.Format.DER|null[0]
+                final val name // dev.whyoleg.cryptography.algorithms/SLHDSA.PublicKey.Format.DER.name|{}name[0]
+                    final fun <get-name>(): kotlin/String // dev.whyoleg.cryptography.algorithms/SLHDSA.PublicKey.Format.DER.name.<get-name>|<get-name>(){}[0]
+
+                final fun equals(kotlin/Any?): kotlin/Boolean // dev.whyoleg.cryptography.algorithms/SLHDSA.PublicKey.Format.DER.equals|equals(kotlin.Any?){}[0]
+                final fun hashCode(): kotlin/Int // dev.whyoleg.cryptography.algorithms/SLHDSA.PublicKey.Format.DER.hashCode|hashCode(){}[0]
+            }
+
+            final object PEM : dev.whyoleg.cryptography.algorithms/SLHDSA.PublicKey.Format { // dev.whyoleg.cryptography.algorithms/SLHDSA.PublicKey.Format.PEM|null[0]
+                final val name // dev.whyoleg.cryptography.algorithms/SLHDSA.PublicKey.Format.PEM.name|{}name[0]
+                    final fun <get-name>(): kotlin/String // dev.whyoleg.cryptography.algorithms/SLHDSA.PublicKey.Format.PEM.name.<get-name>|<get-name>(){}[0]
+
+                final fun equals(kotlin/Any?): kotlin/Boolean // dev.whyoleg.cryptography.algorithms/SLHDSA.PublicKey.Format.PEM.equals|equals(kotlin.Any?){}[0]
+                final fun hashCode(): kotlin/Int // dev.whyoleg.cryptography.algorithms/SLHDSA.PublicKey.Format.PEM.hashCode|hashCode(){}[0]
+            }
+
+            final object RAW : dev.whyoleg.cryptography.algorithms/SLHDSA.PublicKey.Format { // dev.whyoleg.cryptography.algorithms/SLHDSA.PublicKey.Format.RAW|null[0]
+                final val name // dev.whyoleg.cryptography.algorithms/SLHDSA.PublicKey.Format.RAW.name|{}name[0]
+                    final fun <get-name>(): kotlin/String // dev.whyoleg.cryptography.algorithms/SLHDSA.PublicKey.Format.RAW.name.<get-name>|<get-name>(){}[0]
+
+                final fun equals(kotlin/Any?): kotlin/Boolean // dev.whyoleg.cryptography.algorithms/SLHDSA.PublicKey.Format.RAW.equals|equals(kotlin.Any?){}[0]
+                final fun hashCode(): kotlin/Int // dev.whyoleg.cryptography.algorithms/SLHDSA.PublicKey.Format.RAW.hashCode|hashCode(){}[0]
+            }
+        }
+    }
+
+    final value class ParameterSet { // dev.whyoleg.cryptography.algorithms/SLHDSA.ParameterSet|null[0]
+        constructor <init>(kotlin/String) // dev.whyoleg.cryptography.algorithms/SLHDSA.ParameterSet.<init>|<init>(kotlin.String){}[0]
+
+        final val name // dev.whyoleg.cryptography.algorithms/SLHDSA.ParameterSet.name|{}name[0]
+            final fun <get-name>(): kotlin/String // dev.whyoleg.cryptography.algorithms/SLHDSA.ParameterSet.name.<get-name>|<get-name>(){}[0]
+
+        final fun equals(kotlin/Any?): kotlin/Boolean // dev.whyoleg.cryptography.algorithms/SLHDSA.ParameterSet.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // dev.whyoleg.cryptography.algorithms/SLHDSA.ParameterSet.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // dev.whyoleg.cryptography.algorithms/SLHDSA.ParameterSet.toString|toString(){}[0]
+
+        final object Companion { // dev.whyoleg.cryptography.algorithms/SLHDSA.ParameterSet.Companion|null[0]
+            final val SHA2_128f // dev.whyoleg.cryptography.algorithms/SLHDSA.ParameterSet.Companion.SHA2_128f|{}SHA2_128f[0]
+                final fun <get-SHA2_128f>(): dev.whyoleg.cryptography.algorithms/SLHDSA.ParameterSet // dev.whyoleg.cryptography.algorithms/SLHDSA.ParameterSet.Companion.SHA2_128f.<get-SHA2_128f>|<get-SHA2_128f>(){}[0]
+            final val SHA2_128s // dev.whyoleg.cryptography.algorithms/SLHDSA.ParameterSet.Companion.SHA2_128s|{}SHA2_128s[0]
+                final fun <get-SHA2_128s>(): dev.whyoleg.cryptography.algorithms/SLHDSA.ParameterSet // dev.whyoleg.cryptography.algorithms/SLHDSA.ParameterSet.Companion.SHA2_128s.<get-SHA2_128s>|<get-SHA2_128s>(){}[0]
+            final val SHA2_192f // dev.whyoleg.cryptography.algorithms/SLHDSA.ParameterSet.Companion.SHA2_192f|{}SHA2_192f[0]
+                final fun <get-SHA2_192f>(): dev.whyoleg.cryptography.algorithms/SLHDSA.ParameterSet // dev.whyoleg.cryptography.algorithms/SLHDSA.ParameterSet.Companion.SHA2_192f.<get-SHA2_192f>|<get-SHA2_192f>(){}[0]
+            final val SHA2_192s // dev.whyoleg.cryptography.algorithms/SLHDSA.ParameterSet.Companion.SHA2_192s|{}SHA2_192s[0]
+                final fun <get-SHA2_192s>(): dev.whyoleg.cryptography.algorithms/SLHDSA.ParameterSet // dev.whyoleg.cryptography.algorithms/SLHDSA.ParameterSet.Companion.SHA2_192s.<get-SHA2_192s>|<get-SHA2_192s>(){}[0]
+            final val SHA2_256f // dev.whyoleg.cryptography.algorithms/SLHDSA.ParameterSet.Companion.SHA2_256f|{}SHA2_256f[0]
+                final fun <get-SHA2_256f>(): dev.whyoleg.cryptography.algorithms/SLHDSA.ParameterSet // dev.whyoleg.cryptography.algorithms/SLHDSA.ParameterSet.Companion.SHA2_256f.<get-SHA2_256f>|<get-SHA2_256f>(){}[0]
+            final val SHA2_256s // dev.whyoleg.cryptography.algorithms/SLHDSA.ParameterSet.Companion.SHA2_256s|{}SHA2_256s[0]
+                final fun <get-SHA2_256s>(): dev.whyoleg.cryptography.algorithms/SLHDSA.ParameterSet // dev.whyoleg.cryptography.algorithms/SLHDSA.ParameterSet.Companion.SHA2_256s.<get-SHA2_256s>|<get-SHA2_256s>(){}[0]
+            final val SHAKE_128f // dev.whyoleg.cryptography.algorithms/SLHDSA.ParameterSet.Companion.SHAKE_128f|{}SHAKE_128f[0]
+                final fun <get-SHAKE_128f>(): dev.whyoleg.cryptography.algorithms/SLHDSA.ParameterSet // dev.whyoleg.cryptography.algorithms/SLHDSA.ParameterSet.Companion.SHAKE_128f.<get-SHAKE_128f>|<get-SHAKE_128f>(){}[0]
+            final val SHAKE_128s // dev.whyoleg.cryptography.algorithms/SLHDSA.ParameterSet.Companion.SHAKE_128s|{}SHAKE_128s[0]
+                final fun <get-SHAKE_128s>(): dev.whyoleg.cryptography.algorithms/SLHDSA.ParameterSet // dev.whyoleg.cryptography.algorithms/SLHDSA.ParameterSet.Companion.SHAKE_128s.<get-SHAKE_128s>|<get-SHAKE_128s>(){}[0]
+            final val SHAKE_192f // dev.whyoleg.cryptography.algorithms/SLHDSA.ParameterSet.Companion.SHAKE_192f|{}SHAKE_192f[0]
+                final fun <get-SHAKE_192f>(): dev.whyoleg.cryptography.algorithms/SLHDSA.ParameterSet // dev.whyoleg.cryptography.algorithms/SLHDSA.ParameterSet.Companion.SHAKE_192f.<get-SHAKE_192f>|<get-SHAKE_192f>(){}[0]
+            final val SHAKE_192s // dev.whyoleg.cryptography.algorithms/SLHDSA.ParameterSet.Companion.SHAKE_192s|{}SHAKE_192s[0]
+                final fun <get-SHAKE_192s>(): dev.whyoleg.cryptography.algorithms/SLHDSA.ParameterSet // dev.whyoleg.cryptography.algorithms/SLHDSA.ParameterSet.Companion.SHAKE_192s.<get-SHAKE_192s>|<get-SHAKE_192s>(){}[0]
+            final val SHAKE_256f // dev.whyoleg.cryptography.algorithms/SLHDSA.ParameterSet.Companion.SHAKE_256f|{}SHAKE_256f[0]
+                final fun <get-SHAKE_256f>(): dev.whyoleg.cryptography.algorithms/SLHDSA.ParameterSet // dev.whyoleg.cryptography.algorithms/SLHDSA.ParameterSet.Companion.SHAKE_256f.<get-SHAKE_256f>|<get-SHAKE_256f>(){}[0]
+            final val SHAKE_256s // dev.whyoleg.cryptography.algorithms/SLHDSA.ParameterSet.Companion.SHAKE_256s|{}SHAKE_256s[0]
+                final fun <get-SHAKE_256s>(): dev.whyoleg.cryptography.algorithms/SLHDSA.ParameterSet // dev.whyoleg.cryptography.algorithms/SLHDSA.ParameterSet.Companion.SHAKE_256s.<get-SHAKE_256s>|<get-SHAKE_256s>(){}[0]
+        }
+    }
+
+    final object Companion : dev.whyoleg.cryptography/CryptographyAlgorithmId<dev.whyoleg.cryptography.algorithms/SLHDSA> // dev.whyoleg.cryptography.algorithms/SLHDSA.Companion|null[0]
 }
 
 abstract interface dev.whyoleg.cryptography.algorithms/Scrypt : dev.whyoleg.cryptography/CryptographyAlgorithm { // dev.whyoleg.cryptography.algorithms/Scrypt|null[0]
@@ -1174,6 +1504,18 @@ abstract interface dev.whyoleg.cryptography.operations/IvEncryptor : dev.whyoleg
     open suspend fun encryptWithIv(kotlinx.io.bytestring/ByteString, kotlinx.io.bytestring/ByteString): kotlinx.io.bytestring/ByteString // dev.whyoleg.cryptography.operations/IvEncryptor.encryptWithIv|encryptWithIv(kotlinx.io.bytestring.ByteString;kotlinx.io.bytestring.ByteString){}[0]
 }
 
+abstract interface dev.whyoleg.cryptography.operations/KeyDecapsulator { // dev.whyoleg.cryptography.operations/KeyDecapsulator|null[0]
+    abstract fun decapsulateToByteArrayBlocking(kotlin/ByteArray): kotlin/ByteArray // dev.whyoleg.cryptography.operations/KeyDecapsulator.decapsulateToByteArrayBlocking|decapsulateToByteArrayBlocking(kotlin.ByteArray){}[0]
+    open fun decapsulateBlocking(kotlinx.io.bytestring/ByteString): kotlinx.io.bytestring/ByteString // dev.whyoleg.cryptography.operations/KeyDecapsulator.decapsulateBlocking|decapsulateBlocking(kotlinx.io.bytestring.ByteString){}[0]
+    open suspend fun decapsulate(kotlinx.io.bytestring/ByteString): kotlinx.io.bytestring/ByteString // dev.whyoleg.cryptography.operations/KeyDecapsulator.decapsulate|decapsulate(kotlinx.io.bytestring.ByteString){}[0]
+    open suspend fun decapsulateToByteArray(kotlin/ByteArray): kotlin/ByteArray // dev.whyoleg.cryptography.operations/KeyDecapsulator.decapsulateToByteArray|decapsulateToByteArray(kotlin.ByteArray){}[0]
+}
+
+abstract interface dev.whyoleg.cryptography.operations/KeyEncapsulator { // dev.whyoleg.cryptography.operations/KeyEncapsulator|null[0]
+    abstract fun encapsulateBlocking(): dev.whyoleg.cryptography.operations/KeyEncapsulationResult // dev.whyoleg.cryptography.operations/KeyEncapsulator.encapsulateBlocking|encapsulateBlocking(){}[0]
+    open suspend fun encapsulate(): dev.whyoleg.cryptography.operations/KeyEncapsulationResult // dev.whyoleg.cryptography.operations/KeyEncapsulator.encapsulate|encapsulate(){}[0]
+}
+
 abstract interface dev.whyoleg.cryptography.operations/SecretDerivation { // dev.whyoleg.cryptography.operations/SecretDerivation|null[0]
     abstract fun deriveSecretToByteArrayBlocking(kotlin/ByteArray): kotlin/ByteArray // dev.whyoleg.cryptography.operations/SecretDerivation.deriveSecretToByteArrayBlocking|deriveSecretToByteArrayBlocking(kotlin.ByteArray){}[0]
     open fun deriveSecretBlocking(kotlin/ByteArray): kotlinx.io.bytestring/ByteString // dev.whyoleg.cryptography.operations/SecretDerivation.deriveSecretBlocking|deriveSecretBlocking(kotlin.ByteArray){}[0]
@@ -1266,6 +1608,19 @@ abstract class dev.whyoleg.cryptography/CryptographyProvider { // dev.whyoleg.cr
         final fun registerProvider(dev.whyoleg.cryptography/CryptographyProvider) // dev.whyoleg.cryptography/CryptographyProvider.Registry.registerProvider|registerProvider(dev.whyoleg.cryptography.CryptographyProvider){}[0]
         final fun registerProvider(kotlin/Lazy<dev.whyoleg.cryptography/CryptographyProvider>) // dev.whyoleg.cryptography/CryptographyProvider.Registry.registerProvider|registerProvider(kotlin.Lazy<dev.whyoleg.cryptography.CryptographyProvider>){}[0]
     }
+}
+
+final class dev.whyoleg.cryptography.operations/KeyEncapsulationResult { // dev.whyoleg.cryptography.operations/KeyEncapsulationResult|null[0]
+    constructor <init>(kotlinx.io.bytestring/ByteString, kotlinx.io.bytestring/ByteString) // dev.whyoleg.cryptography.operations/KeyEncapsulationResult.<init>|<init>(kotlinx.io.bytestring.ByteString;kotlinx.io.bytestring.ByteString){}[0]
+
+    final val ciphertext // dev.whyoleg.cryptography.operations/KeyEncapsulationResult.ciphertext|{}ciphertext[0]
+        final fun <get-ciphertext>(): kotlinx.io.bytestring/ByteString // dev.whyoleg.cryptography.operations/KeyEncapsulationResult.ciphertext.<get-ciphertext>|<get-ciphertext>(){}[0]
+    final val sharedSecret // dev.whyoleg.cryptography.operations/KeyEncapsulationResult.sharedSecret|{}sharedSecret[0]
+        final fun <get-sharedSecret>(): kotlinx.io.bytestring/ByteString // dev.whyoleg.cryptography.operations/KeyEncapsulationResult.sharedSecret.<get-sharedSecret>|<get-sharedSecret>(){}[0]
+
+    final fun component1(): kotlinx.io.bytestring/ByteString // dev.whyoleg.cryptography.operations/KeyEncapsulationResult.component1|component1(){}[0]
+    final fun component2(): kotlinx.io.bytestring/ByteString // dev.whyoleg.cryptography.operations/KeyEncapsulationResult.component2|component2(){}[0]
+    final fun toString(): kotlin/String // dev.whyoleg.cryptography.operations/KeyEncapsulationResult.toString|toString(){}[0]
 }
 
 final class dev.whyoleg.cryptography/CryptographyAlgorithmNotFoundException : dev.whyoleg.cryptography/CryptographyException { // dev.whyoleg.cryptography/CryptographyAlgorithmNotFoundException|null[0]

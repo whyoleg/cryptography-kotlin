@@ -741,6 +741,196 @@ public final class dev/whyoleg/cryptography/algorithms/MD5 : dev/whyoleg/cryptog
 	public static final field INSTANCE Ldev/whyoleg/cryptography/algorithms/MD5;
 }
 
+public abstract interface class dev/whyoleg/cryptography/algorithms/MLDSA : dev/whyoleg/cryptography/CryptographyAlgorithm {
+	public static final field Companion Ldev/whyoleg/cryptography/algorithms/MLDSA$Companion;
+	public fun getId ()Ldev/whyoleg/cryptography/CryptographyAlgorithmId;
+	public abstract fun keyPairGenerator (Ldev/whyoleg/cryptography/algorithms/MLDSA$ParameterSet;)Ldev/whyoleg/cryptography/operations/KeyGenerator;
+	public abstract fun privateKeyDecoder (Ldev/whyoleg/cryptography/algorithms/MLDSA$ParameterSet;)Ldev/whyoleg/cryptography/materials/Decoder;
+	public abstract fun publicKeyDecoder (Ldev/whyoleg/cryptography/algorithms/MLDSA$ParameterSet;)Ldev/whyoleg/cryptography/materials/Decoder;
+}
+
+public final class dev/whyoleg/cryptography/algorithms/MLDSA$Companion : dev/whyoleg/cryptography/CryptographyAlgorithmId {
+}
+
+public abstract interface class dev/whyoleg/cryptography/algorithms/MLDSA$KeyPair {
+	public abstract fun getPrivateKey ()Ldev/whyoleg/cryptography/algorithms/MLDSA$PrivateKey;
+	public abstract fun getPublicKey ()Ldev/whyoleg/cryptography/algorithms/MLDSA$PublicKey;
+}
+
+public final class dev/whyoleg/cryptography/algorithms/MLDSA$ParameterSet : java/lang/Enum {
+	public static final field MLDSA44 Ldev/whyoleg/cryptography/algorithms/MLDSA$ParameterSet;
+	public static final field MLDSA65 Ldev/whyoleg/cryptography/algorithms/MLDSA$ParameterSet;
+	public static final field MLDSA87 Ldev/whyoleg/cryptography/algorithms/MLDSA$ParameterSet;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Ldev/whyoleg/cryptography/algorithms/MLDSA$ParameterSet;
+	public static fun values ()[Ldev/whyoleg/cryptography/algorithms/MLDSA$ParameterSet;
+}
+
+public abstract interface class dev/whyoleg/cryptography/algorithms/MLDSA$PrivateKey : dev/whyoleg/cryptography/materials/Encodable, dev/whyoleg/cryptography/operations/PublicKeyAccessor {
+	public abstract fun signatureGenerator ()Ldev/whyoleg/cryptography/operations/SignatureGenerator;
+	public fun signatureGenerator (Lkotlinx/io/bytestring/ByteString;Ldev/whyoleg/cryptography/CryptographyAlgorithmId;Z)Ldev/whyoleg/cryptography/operations/SignatureGenerator;
+	public abstract fun signatureGenerator ([BLdev/whyoleg/cryptography/CryptographyAlgorithmId;Z)Ldev/whyoleg/cryptography/operations/SignatureGenerator;
+	public static synthetic fun signatureGenerator$default (Ldev/whyoleg/cryptography/algorithms/MLDSA$PrivateKey;Lkotlinx/io/bytestring/ByteString;Ldev/whyoleg/cryptography/CryptographyAlgorithmId;ZILjava/lang/Object;)Ldev/whyoleg/cryptography/operations/SignatureGenerator;
+	public static synthetic fun signatureGenerator$default (Ldev/whyoleg/cryptography/algorithms/MLDSA$PrivateKey;[BLdev/whyoleg/cryptography/CryptographyAlgorithmId;ZILjava/lang/Object;)Ldev/whyoleg/cryptography/operations/SignatureGenerator;
+}
+
+public abstract class dev/whyoleg/cryptography/algorithms/MLDSA$PrivateKey$Format : dev/whyoleg/cryptography/materials/EncodingFormat {
+	public final fun toString ()Ljava/lang/String;
+}
+
+public final class dev/whyoleg/cryptography/algorithms/MLDSA$PrivateKey$Format$DER : dev/whyoleg/cryptography/algorithms/MLDSA$PrivateKey$Format {
+	public static final field INSTANCE Ldev/whyoleg/cryptography/algorithms/MLDSA$PrivateKey$Format$DER;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getName ()Ljava/lang/String;
+	public fun hashCode ()I
+}
+
+public final class dev/whyoleg/cryptography/algorithms/MLDSA$PrivateKey$Format$PEM : dev/whyoleg/cryptography/algorithms/MLDSA$PrivateKey$Format {
+	public static final field INSTANCE Ldev/whyoleg/cryptography/algorithms/MLDSA$PrivateKey$Format$PEM;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getName ()Ljava/lang/String;
+	public fun hashCode ()I
+}
+
+public abstract class dev/whyoleg/cryptography/algorithms/MLDSA$PrivateKey$Format$RAW : dev/whyoleg/cryptography/algorithms/MLDSA$PrivateKey$Format {
+	public static final field Seed Ldev/whyoleg/cryptography/algorithms/MLDSA$PrivateKey$Format$RAW$Seed;
+}
+
+public final class dev/whyoleg/cryptography/algorithms/MLDSA$PrivateKey$Format$RAW$Expanded : dev/whyoleg/cryptography/algorithms/MLDSA$PrivateKey$Format$RAW {
+	public static final field INSTANCE Ldev/whyoleg/cryptography/algorithms/MLDSA$PrivateKey$Format$RAW$Expanded;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getName ()Ljava/lang/String;
+	public fun hashCode ()I
+}
+
+public final class dev/whyoleg/cryptography/algorithms/MLDSA$PrivateKey$Format$RAW$Seed : dev/whyoleg/cryptography/algorithms/MLDSA$PrivateKey$Format$RAW {
+	public fun getName ()Ljava/lang/String;
+}
+
+public abstract interface class dev/whyoleg/cryptography/algorithms/MLDSA$PublicKey : dev/whyoleg/cryptography/materials/Encodable {
+	public abstract fun signatureVerifier ()Ldev/whyoleg/cryptography/operations/SignatureVerifier;
+	public fun signatureVerifier (Lkotlinx/io/bytestring/ByteString;Ldev/whyoleg/cryptography/CryptographyAlgorithmId;)Ldev/whyoleg/cryptography/operations/SignatureVerifier;
+	public abstract fun signatureVerifier ([BLdev/whyoleg/cryptography/CryptographyAlgorithmId;)Ldev/whyoleg/cryptography/operations/SignatureVerifier;
+	public static synthetic fun signatureVerifier$default (Ldev/whyoleg/cryptography/algorithms/MLDSA$PublicKey;Lkotlinx/io/bytestring/ByteString;Ldev/whyoleg/cryptography/CryptographyAlgorithmId;ILjava/lang/Object;)Ldev/whyoleg/cryptography/operations/SignatureVerifier;
+	public static synthetic fun signatureVerifier$default (Ldev/whyoleg/cryptography/algorithms/MLDSA$PublicKey;[BLdev/whyoleg/cryptography/CryptographyAlgorithmId;ILjava/lang/Object;)Ldev/whyoleg/cryptography/operations/SignatureVerifier;
+}
+
+public abstract class dev/whyoleg/cryptography/algorithms/MLDSA$PublicKey$Format : dev/whyoleg/cryptography/materials/EncodingFormat {
+	public final fun toString ()Ljava/lang/String;
+}
+
+public final class dev/whyoleg/cryptography/algorithms/MLDSA$PublicKey$Format$DER : dev/whyoleg/cryptography/algorithms/MLDSA$PublicKey$Format {
+	public static final field INSTANCE Ldev/whyoleg/cryptography/algorithms/MLDSA$PublicKey$Format$DER;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getName ()Ljava/lang/String;
+	public fun hashCode ()I
+}
+
+public final class dev/whyoleg/cryptography/algorithms/MLDSA$PublicKey$Format$PEM : dev/whyoleg/cryptography/algorithms/MLDSA$PublicKey$Format {
+	public static final field INSTANCE Ldev/whyoleg/cryptography/algorithms/MLDSA$PublicKey$Format$PEM;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getName ()Ljava/lang/String;
+	public fun hashCode ()I
+}
+
+public final class dev/whyoleg/cryptography/algorithms/MLDSA$PublicKey$Format$RAW : dev/whyoleg/cryptography/algorithms/MLDSA$PublicKey$Format {
+	public static final field INSTANCE Ldev/whyoleg/cryptography/algorithms/MLDSA$PublicKey$Format$RAW;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getName ()Ljava/lang/String;
+	public fun hashCode ()I
+}
+
+public abstract interface class dev/whyoleg/cryptography/algorithms/MLKEM : dev/whyoleg/cryptography/CryptographyAlgorithm {
+	public static final field Companion Ldev/whyoleg/cryptography/algorithms/MLKEM$Companion;
+	public fun getId ()Ldev/whyoleg/cryptography/CryptographyAlgorithmId;
+	public abstract fun keyPairGenerator (Ldev/whyoleg/cryptography/algorithms/MLKEM$ParameterSet;)Ldev/whyoleg/cryptography/operations/KeyGenerator;
+	public abstract fun privateKeyDecoder (Ldev/whyoleg/cryptography/algorithms/MLKEM$ParameterSet;)Ldev/whyoleg/cryptography/materials/Decoder;
+	public abstract fun publicKeyDecoder (Ldev/whyoleg/cryptography/algorithms/MLKEM$ParameterSet;)Ldev/whyoleg/cryptography/materials/Decoder;
+}
+
+public final class dev/whyoleg/cryptography/algorithms/MLKEM$Companion : dev/whyoleg/cryptography/CryptographyAlgorithmId {
+}
+
+public abstract interface class dev/whyoleg/cryptography/algorithms/MLKEM$KeyPair {
+	public abstract fun getPrivateKey ()Ldev/whyoleg/cryptography/algorithms/MLKEM$PrivateKey;
+	public abstract fun getPublicKey ()Ldev/whyoleg/cryptography/algorithms/MLKEM$PublicKey;
+}
+
+public final class dev/whyoleg/cryptography/algorithms/MLKEM$ParameterSet : java/lang/Enum {
+	public static final field MLKEM1024 Ldev/whyoleg/cryptography/algorithms/MLKEM$ParameterSet;
+	public static final field MLKEM512 Ldev/whyoleg/cryptography/algorithms/MLKEM$ParameterSet;
+	public static final field MLKEM768 Ldev/whyoleg/cryptography/algorithms/MLKEM$ParameterSet;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Ldev/whyoleg/cryptography/algorithms/MLKEM$ParameterSet;
+	public static fun values ()[Ldev/whyoleg/cryptography/algorithms/MLKEM$ParameterSet;
+}
+
+public abstract interface class dev/whyoleg/cryptography/algorithms/MLKEM$PrivateKey : dev/whyoleg/cryptography/materials/Encodable, dev/whyoleg/cryptography/operations/PublicKeyAccessor {
+	public abstract fun keyDecapsulator ()Ldev/whyoleg/cryptography/operations/KeyDecapsulator;
+}
+
+public abstract class dev/whyoleg/cryptography/algorithms/MLKEM$PrivateKey$Format : dev/whyoleg/cryptography/materials/EncodingFormat {
+	public final fun toString ()Ljava/lang/String;
+}
+
+public final class dev/whyoleg/cryptography/algorithms/MLKEM$PrivateKey$Format$DER : dev/whyoleg/cryptography/algorithms/MLKEM$PrivateKey$Format {
+	public static final field INSTANCE Ldev/whyoleg/cryptography/algorithms/MLKEM$PrivateKey$Format$DER;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getName ()Ljava/lang/String;
+	public fun hashCode ()I
+}
+
+public final class dev/whyoleg/cryptography/algorithms/MLKEM$PrivateKey$Format$PEM : dev/whyoleg/cryptography/algorithms/MLKEM$PrivateKey$Format {
+	public static final field INSTANCE Ldev/whyoleg/cryptography/algorithms/MLKEM$PrivateKey$Format$PEM;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getName ()Ljava/lang/String;
+	public fun hashCode ()I
+}
+
+public abstract class dev/whyoleg/cryptography/algorithms/MLKEM$PrivateKey$Format$RAW : dev/whyoleg/cryptography/algorithms/MLKEM$PrivateKey$Format {
+	public static final field Seed Ldev/whyoleg/cryptography/algorithms/MLKEM$PrivateKey$Format$RAW$Seed;
+}
+
+public final class dev/whyoleg/cryptography/algorithms/MLKEM$PrivateKey$Format$RAW$Expanded : dev/whyoleg/cryptography/algorithms/MLKEM$PrivateKey$Format$RAW {
+	public static final field INSTANCE Ldev/whyoleg/cryptography/algorithms/MLKEM$PrivateKey$Format$RAW$Expanded;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getName ()Ljava/lang/String;
+	public fun hashCode ()I
+}
+
+public final class dev/whyoleg/cryptography/algorithms/MLKEM$PrivateKey$Format$RAW$Seed : dev/whyoleg/cryptography/algorithms/MLKEM$PrivateKey$Format$RAW {
+	public fun getName ()Ljava/lang/String;
+}
+
+public abstract interface class dev/whyoleg/cryptography/algorithms/MLKEM$PublicKey : dev/whyoleg/cryptography/materials/Encodable {
+	public abstract fun keyEncapsulator ()Ldev/whyoleg/cryptography/operations/KeyEncapsulator;
+}
+
+public abstract class dev/whyoleg/cryptography/algorithms/MLKEM$PublicKey$Format : dev/whyoleg/cryptography/materials/EncodingFormat {
+	public final fun toString ()Ljava/lang/String;
+}
+
+public final class dev/whyoleg/cryptography/algorithms/MLKEM$PublicKey$Format$DER : dev/whyoleg/cryptography/algorithms/MLKEM$PublicKey$Format {
+	public static final field INSTANCE Ldev/whyoleg/cryptography/algorithms/MLKEM$PublicKey$Format$DER;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getName ()Ljava/lang/String;
+	public fun hashCode ()I
+}
+
+public final class dev/whyoleg/cryptography/algorithms/MLKEM$PublicKey$Format$PEM : dev/whyoleg/cryptography/algorithms/MLKEM$PublicKey$Format {
+	public static final field INSTANCE Ldev/whyoleg/cryptography/algorithms/MLKEM$PublicKey$Format$PEM;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getName ()Ljava/lang/String;
+	public fun hashCode ()I
+}
+
+public final class dev/whyoleg/cryptography/algorithms/MLKEM$PublicKey$Format$RAW : dev/whyoleg/cryptography/algorithms/MLKEM$PublicKey$Format {
+	public static final field INSTANCE Ldev/whyoleg/cryptography/algorithms/MLKEM$PublicKey$Format$RAW;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getName ()Ljava/lang/String;
+	public fun hashCode ()I
+}
+
 public abstract interface class dev/whyoleg/cryptography/algorithms/PBKDF2 : dev/whyoleg/cryptography/CryptographyAlgorithm {
 	public static final field Companion Ldev/whyoleg/cryptography/algorithms/PBKDF2$Companion;
 	public fun getId ()Ldev/whyoleg/cryptography/CryptographyAlgorithmId;
@@ -969,6 +1159,118 @@ public final class dev/whyoleg/cryptography/algorithms/SHA3_512 : dev/whyoleg/cr
 
 public final class dev/whyoleg/cryptography/algorithms/SHA512 : dev/whyoleg/cryptography/CryptographyAlgorithmId {
 	public static final field INSTANCE Ldev/whyoleg/cryptography/algorithms/SHA512;
+}
+
+public abstract interface class dev/whyoleg/cryptography/algorithms/SLHDSA : dev/whyoleg/cryptography/CryptographyAlgorithm {
+	public static final field Companion Ldev/whyoleg/cryptography/algorithms/SLHDSA$Companion;
+	public fun getId ()Ldev/whyoleg/cryptography/CryptographyAlgorithmId;
+	public abstract fun keyPairGenerator-RfIHjdA (Ljava/lang/String;)Ldev/whyoleg/cryptography/operations/KeyGenerator;
+	public abstract fun privateKeyDecoder-RfIHjdA (Ljava/lang/String;)Ldev/whyoleg/cryptography/materials/Decoder;
+	public abstract fun publicKeyDecoder-RfIHjdA (Ljava/lang/String;)Ldev/whyoleg/cryptography/materials/Decoder;
+}
+
+public final class dev/whyoleg/cryptography/algorithms/SLHDSA$Companion : dev/whyoleg/cryptography/CryptographyAlgorithmId {
+}
+
+public abstract interface class dev/whyoleg/cryptography/algorithms/SLHDSA$KeyPair {
+	public abstract fun getPrivateKey ()Ldev/whyoleg/cryptography/algorithms/SLHDSA$PrivateKey;
+	public abstract fun getPublicKey ()Ldev/whyoleg/cryptography/algorithms/SLHDSA$PublicKey;
+}
+
+public final class dev/whyoleg/cryptography/algorithms/SLHDSA$ParameterSet {
+	public static final field Companion Ldev/whyoleg/cryptography/algorithms/SLHDSA$ParameterSet$Companion;
+	public static final synthetic fun box-impl (Ljava/lang/String;)Ldev/whyoleg/cryptography/algorithms/SLHDSA$ParameterSet;
+	public static fun constructor-impl (Ljava/lang/String;)Ljava/lang/String;
+	public fun equals (Ljava/lang/Object;)Z
+	public static fun equals-impl (Ljava/lang/String;Ljava/lang/Object;)Z
+	public static final fun equals-impl0 (Ljava/lang/String;Ljava/lang/String;)Z
+	public final fun getName ()Ljava/lang/String;
+	public fun hashCode ()I
+	public static fun hashCode-impl (Ljava/lang/String;)I
+	public fun toString ()Ljava/lang/String;
+	public static fun toString-impl (Ljava/lang/String;)Ljava/lang/String;
+	public final synthetic fun unbox-impl ()Ljava/lang/String;
+}
+
+public final class dev/whyoleg/cryptography/algorithms/SLHDSA$ParameterSet$Companion {
+	public final fun getSHA2_128f-8AO_amA ()Ljava/lang/String;
+	public final fun getSHA2_128s-8AO_amA ()Ljava/lang/String;
+	public final fun getSHA2_192f-8AO_amA ()Ljava/lang/String;
+	public final fun getSHA2_192s-8AO_amA ()Ljava/lang/String;
+	public final fun getSHA2_256f-8AO_amA ()Ljava/lang/String;
+	public final fun getSHA2_256s-8AO_amA ()Ljava/lang/String;
+	public final fun getSHAKE_128f-8AO_amA ()Ljava/lang/String;
+	public final fun getSHAKE_128s-8AO_amA ()Ljava/lang/String;
+	public final fun getSHAKE_192f-8AO_amA ()Ljava/lang/String;
+	public final fun getSHAKE_192s-8AO_amA ()Ljava/lang/String;
+	public final fun getSHAKE_256f-8AO_amA ()Ljava/lang/String;
+	public final fun getSHAKE_256s-8AO_amA ()Ljava/lang/String;
+}
+
+public abstract interface class dev/whyoleg/cryptography/algorithms/SLHDSA$PrivateKey : dev/whyoleg/cryptography/materials/Encodable, dev/whyoleg/cryptography/operations/PublicKeyAccessor {
+	public abstract fun signatureGenerator ()Ldev/whyoleg/cryptography/operations/SignatureGenerator;
+	public fun signatureGenerator (Lkotlinx/io/bytestring/ByteString;Ldev/whyoleg/cryptography/CryptographyAlgorithmId;Z)Ldev/whyoleg/cryptography/operations/SignatureGenerator;
+	public abstract fun signatureGenerator ([BLdev/whyoleg/cryptography/CryptographyAlgorithmId;Z)Ldev/whyoleg/cryptography/operations/SignatureGenerator;
+	public static synthetic fun signatureGenerator$default (Ldev/whyoleg/cryptography/algorithms/SLHDSA$PrivateKey;Lkotlinx/io/bytestring/ByteString;Ldev/whyoleg/cryptography/CryptographyAlgorithmId;ZILjava/lang/Object;)Ldev/whyoleg/cryptography/operations/SignatureGenerator;
+	public static synthetic fun signatureGenerator$default (Ldev/whyoleg/cryptography/algorithms/SLHDSA$PrivateKey;[BLdev/whyoleg/cryptography/CryptographyAlgorithmId;ZILjava/lang/Object;)Ldev/whyoleg/cryptography/operations/SignatureGenerator;
+}
+
+public abstract class dev/whyoleg/cryptography/algorithms/SLHDSA$PrivateKey$Format : dev/whyoleg/cryptography/materials/EncodingFormat {
+	public final fun toString ()Ljava/lang/String;
+}
+
+public final class dev/whyoleg/cryptography/algorithms/SLHDSA$PrivateKey$Format$DER : dev/whyoleg/cryptography/algorithms/SLHDSA$PrivateKey$Format {
+	public static final field INSTANCE Ldev/whyoleg/cryptography/algorithms/SLHDSA$PrivateKey$Format$DER;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getName ()Ljava/lang/String;
+	public fun hashCode ()I
+}
+
+public final class dev/whyoleg/cryptography/algorithms/SLHDSA$PrivateKey$Format$PEM : dev/whyoleg/cryptography/algorithms/SLHDSA$PrivateKey$Format {
+	public static final field INSTANCE Ldev/whyoleg/cryptography/algorithms/SLHDSA$PrivateKey$Format$PEM;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getName ()Ljava/lang/String;
+	public fun hashCode ()I
+}
+
+public final class dev/whyoleg/cryptography/algorithms/SLHDSA$PrivateKey$Format$RAW : dev/whyoleg/cryptography/algorithms/SLHDSA$PrivateKey$Format {
+	public static final field INSTANCE Ldev/whyoleg/cryptography/algorithms/SLHDSA$PrivateKey$Format$RAW;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getName ()Ljava/lang/String;
+	public fun hashCode ()I
+}
+
+public abstract interface class dev/whyoleg/cryptography/algorithms/SLHDSA$PublicKey : dev/whyoleg/cryptography/materials/Encodable {
+	public abstract fun signatureVerifier ()Ldev/whyoleg/cryptography/operations/SignatureVerifier;
+	public fun signatureVerifier (Lkotlinx/io/bytestring/ByteString;Ldev/whyoleg/cryptography/CryptographyAlgorithmId;)Ldev/whyoleg/cryptography/operations/SignatureVerifier;
+	public abstract fun signatureVerifier ([BLdev/whyoleg/cryptography/CryptographyAlgorithmId;)Ldev/whyoleg/cryptography/operations/SignatureVerifier;
+	public static synthetic fun signatureVerifier$default (Ldev/whyoleg/cryptography/algorithms/SLHDSA$PublicKey;Lkotlinx/io/bytestring/ByteString;Ldev/whyoleg/cryptography/CryptographyAlgorithmId;ILjava/lang/Object;)Ldev/whyoleg/cryptography/operations/SignatureVerifier;
+	public static synthetic fun signatureVerifier$default (Ldev/whyoleg/cryptography/algorithms/SLHDSA$PublicKey;[BLdev/whyoleg/cryptography/CryptographyAlgorithmId;ILjava/lang/Object;)Ldev/whyoleg/cryptography/operations/SignatureVerifier;
+}
+
+public abstract class dev/whyoleg/cryptography/algorithms/SLHDSA$PublicKey$Format : dev/whyoleg/cryptography/materials/EncodingFormat {
+	public final fun toString ()Ljava/lang/String;
+}
+
+public final class dev/whyoleg/cryptography/algorithms/SLHDSA$PublicKey$Format$DER : dev/whyoleg/cryptography/algorithms/SLHDSA$PublicKey$Format {
+	public static final field INSTANCE Ldev/whyoleg/cryptography/algorithms/SLHDSA$PublicKey$Format$DER;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getName ()Ljava/lang/String;
+	public fun hashCode ()I
+}
+
+public final class dev/whyoleg/cryptography/algorithms/SLHDSA$PublicKey$Format$PEM : dev/whyoleg/cryptography/algorithms/SLHDSA$PublicKey$Format {
+	public static final field INSTANCE Ldev/whyoleg/cryptography/algorithms/SLHDSA$PublicKey$Format$PEM;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getName ()Ljava/lang/String;
+	public fun hashCode ()I
+}
+
+public final class dev/whyoleg/cryptography/algorithms/SLHDSA$PublicKey$Format$RAW : dev/whyoleg/cryptography/algorithms/SLHDSA$PublicKey$Format {
+	public static final field INSTANCE Ldev/whyoleg/cryptography/algorithms/SLHDSA$PublicKey$Format$RAW;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getName ()Ljava/lang/String;
+	public fun hashCode ()I
 }
 
 public abstract interface class dev/whyoleg/cryptography/algorithms/Scrypt : dev/whyoleg/cryptography/CryptographyAlgorithm {
@@ -1255,6 +1557,27 @@ public abstract interface class dev/whyoleg/cryptography/operations/IvEncryptor 
 	public abstract fun encryptingSinkWithIv ([BLkotlinx/io/RawSink;)Lkotlinx/io/RawSink;
 	public fun encryptingSourceWithIv (Lkotlinx/io/bytestring/ByteString;Lkotlinx/io/RawSource;)Lkotlinx/io/RawSource;
 	public abstract fun encryptingSourceWithIv ([BLkotlinx/io/RawSource;)Lkotlinx/io/RawSource;
+}
+
+public abstract interface class dev/whyoleg/cryptography/operations/KeyDecapsulator {
+	public fun decapsulate (Lkotlinx/io/bytestring/ByteString;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun decapsulateBlocking (Lkotlinx/io/bytestring/ByteString;)Lkotlinx/io/bytestring/ByteString;
+	public fun decapsulateToByteArray ([BLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun decapsulateToByteArrayBlocking ([B)[B
+}
+
+public final class dev/whyoleg/cryptography/operations/KeyEncapsulationResult {
+	public fun <init> (Lkotlinx/io/bytestring/ByteString;Lkotlinx/io/bytestring/ByteString;)V
+	public final fun component1 ()Lkotlinx/io/bytestring/ByteString;
+	public final fun component2 ()Lkotlinx/io/bytestring/ByteString;
+	public final fun getCiphertext ()Lkotlinx/io/bytestring/ByteString;
+	public final fun getSharedSecret ()Lkotlinx/io/bytestring/ByteString;
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class dev/whyoleg/cryptography/operations/KeyEncapsulator {
+	public fun encapsulate (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun encapsulateBlocking ()Ldev/whyoleg/cryptography/operations/KeyEncapsulationResult;
 }
 
 public abstract interface class dev/whyoleg/cryptography/operations/KeyGenerator {

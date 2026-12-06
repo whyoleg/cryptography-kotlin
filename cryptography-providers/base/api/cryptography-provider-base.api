@@ -58,6 +58,12 @@ protected abstract class dev/whyoleg/cryptography/providers/base/algorithms/Base
 	protected final fun getKey ()[B
 }
 
+public final class dev/whyoleg/cryptography/providers/base/algorithms/BasePqcKt {
+	public static final fun preHashDigestOid (Ldev/whyoleg/cryptography/CryptographyAlgorithmId;)[B
+	public static final fun preHashMessagePrefix ([BLdev/whyoleg/cryptography/CryptographyAlgorithmId;)[B
+	public static final fun validateSignatureContext ([B)V
+}
+
 public final class dev/whyoleg/cryptography/providers/base/algorithms/BaseScryptKt {
 	public static final fun validateScryptParameters-lV-RIyI (IIIJI)V
 }
@@ -133,6 +139,17 @@ public final class dev/whyoleg/cryptography/providers/base/materials/KeysKt {
 	public static final fun wrapPem-unSj4pc (Ljava/lang/String;[B)[B
 	public static final fun wrapPrivateKeyInfo (ILdev/whyoleg/cryptography/serialization/asn1/modules/AlgorithmIdentifier;[B)[B
 	public static final fun wrapSubjectPublicKeyInfo (Ldev/whyoleg/cryptography/serialization/asn1/modules/AlgorithmIdentifier;[B)[B
+}
+
+public final class dev/whyoleg/cryptography/providers/base/materials/LatticePrivateKey {
+	public fun <init> ([B[B)V
+	public final fun getExpandedKey ()[B
+	public final fun getSeed ()[B
+}
+
+public final class dev/whyoleg/cryptography/providers/base/materials/PqcKt {
+	public static final fun decodeLatticePrivateKeyInfo-4RESAxk (Ljava/lang/String;[B)Ldev/whyoleg/cryptography/providers/base/materials/LatticePrivateKey;
+	public static final fun encodeLatticePrivateKeyInfo-MkjCZII (Ljava/lang/String;[B[B)[B
 }
 
 public final class dev/whyoleg/cryptography/providers/base/operations/AccumulatingCipherFunction : dev/whyoleg/cryptography/providers/base/operations/BaseCipherFunction {

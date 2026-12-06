@@ -120,6 +120,11 @@ internal object DefaultAlgorithmIdentifierSerializer : AlgorithmIdentifierSerial
 
         algorithm(ObjectIdentifier.Ed25519, Ed25519AlgorithmIdentifier, encodeNull = false)
         algorithm(ObjectIdentifier.Ed448, Ed448AlgorithmIdentifier, encodeNull = false)
+
+        // post-quantum algorithms (ML-KEM, ML-DSA, SLH-DSA) have absent parameters
+        PqcObjectIdentifiers.forEach { oid ->
+            algorithm(oid, PqcAlgorithmIdentifier::class, PqcAlgorithmIdentifier(oid), encodeNull = false)
+        }
     }
 }
 
