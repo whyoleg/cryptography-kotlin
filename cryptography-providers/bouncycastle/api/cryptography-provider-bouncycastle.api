@@ -1,0 +1,4 @@
+public final class dev/whyoleg/cryptography/providers/bouncycastle/BouncyCastleCryptographyProviderKt {
+	public static final fun getBouncyCastle (Ldev/whyoleg/cryptography/CryptographyProvider$Companion;)Ldev/whyoleg/cryptography/CryptographyProvider;
+}
+

@@ -31,6 +31,10 @@ for every provider you use.
 # In case `cryptography-provider-jdk-bc` artifact is used
 -keep class dev.whyoleg.cryptography.providers.jdk.DefaultJdkSecurityProvider
 -keep class dev.whyoleg.cryptography.providers.jdk.bc.BcDefaultJdkSecurityProvider
+# In case `cryptography-provider-bouncycastle` artifact is used (also included by `cryptography-provider-jdk-bc`)
+-keep class dev.whyoleg.cryptography.providers.bouncycastle.BouncyCastleCryptographyProviderContainer
+-keep class dev.whyoleg.cryptography.providers.jdk.JdkExtension
+-keep class dev.whyoleg.cryptography.providers.bouncycastle.internal.BcJdkExtension
 ```
 
 ### Apply the configuration file

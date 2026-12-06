@@ -54,6 +54,11 @@ dependencies {
 }
 ```
 
+This artifact also includes the standalone [BouncyCastle provider](bouncycastle.md),
+which implements algorithms not available via JCA (e.g., scrypt)
+and fills JCA gaps of the JDK provider (e.g., getting a public key from a private key).
+See [Interaction with the JDK provider](bouncycastle.md#interaction-with-the-jdk-provider) for details.
+
 ---
 
 See the [algorithm support tables](../../primitives/operations/index.md) for specific limitations

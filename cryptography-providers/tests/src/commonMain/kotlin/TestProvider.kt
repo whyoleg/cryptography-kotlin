@@ -23,6 +23,10 @@ sealed class TestProvider {
         }
     }
 
+    @SerialName("bouncycastle")
+    @Serializable
+    data object BouncyCastle : TestProvider()
+
     @SerialName("webcrypto")
     @Serializable
     data object WebCrypto : TestProvider()
@@ -42,7 +46,8 @@ sealed class TestProvider {
 
 val TestProvider.isJdk: Boolean get() = this is TestProvider.JDK
 val TestProvider.isJdkDefault: Boolean get() = this == TestProvider.JDK.Default
-val TestProvider.isBouncyCastle: Boolean get() = this == TestProvider.JDK.BouncyCastle
+val TestProvider.isJdkBouncyCastle: Boolean get() = this == TestProvider.JDK.BouncyCastle
+val TestProvider.isBouncyCastle: Boolean get() = this == TestProvider.BouncyCastle
 val TestProvider.isWebCrypto: Boolean get() = this == TestProvider.WebCrypto
 val TestProvider.isApple: Boolean get() = this == TestProvider.Apple
 val TestProvider.isCryptoKit: Boolean get() = this == TestProvider.CryptoKit

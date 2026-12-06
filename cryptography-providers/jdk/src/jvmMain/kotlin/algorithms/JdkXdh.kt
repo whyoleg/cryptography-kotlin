@@ -33,9 +33,8 @@ internal class JdkXdh(private val state: JdkCryptographyState) : XDH {
     ) : JdkPublicKeyDecoder<XDH.PublicKey.Format, XDH.PublicKey>(state, curve.name) {
 
         fun fromPrivateKey(privateKey: JPrivateKey): XDH.PublicKey {
-            return BouncyCastleBridge.deriveXdhPublicKey(privateKey, curve)
-                ?.let { (pk, raw) -> pk?.convert() ?: raw?.let(::decodeFromRaw) }
-                ?: error("Getting public key from private key for XDH is not supported in JDK without BouncyCastle APIs")
+            return JdkExtensions.derivePublicKey(privateKey)?.let(::decodeFromDer)
+                ?: JdkExtensions.publicKeyDerivationNotSupported("XDH")
         }
 
         fun fromEncodedPrivateKey(bytes: ByteArray): XDH.PublicKey? =

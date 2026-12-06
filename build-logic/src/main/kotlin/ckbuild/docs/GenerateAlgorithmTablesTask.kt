@@ -89,6 +89,7 @@ private enum class Provider(val displayName: String) {
     Apple("Apple"),
     CryptoKit("CryptoKit"),
     OpenSSL3("OpenSSL3"),
+    BouncyCastle("BouncyCastle"),
 }
 
 private sealed class ProviderSupport {
@@ -135,6 +136,7 @@ private val algorithms = listOf(
             Provider.Apple to Unsupported,
             Provider.CryptoKit to Limited("128-bit (default) tag only"),
             Provider.OpenSSL3 to Supported,
+            Provider.BouncyCastle to Unsupported,
         ),
     ),
     Algorithm(
@@ -142,11 +144,12 @@ private val algorithms = listOf(
         operation = Operation.AEAD,
         apiPath = "-a-e-s/-c-c-m",
         providers = mapOf(
-            Provider.JDK to Limited("Requires BouncyCastle"),
+            Provider.JDK to Unsupported,
             Provider.WebCrypto to Unsupported,
             Provider.Apple to Unsupported,
             Provider.CryptoKit to Unsupported,
             Provider.OpenSSL3 to Supported,
+            Provider.BouncyCastle to Supported,
         ),
     ),
     Algorithm(
@@ -159,6 +162,7 @@ private val algorithms = listOf(
             Provider.Apple to Supported,
             Provider.CryptoKit to Unsupported,
             Provider.OpenSSL3 to Supported,
+            Provider.BouncyCastle to Unsupported,
         ),
     ),
     Algorithm(
@@ -171,6 +175,7 @@ private val algorithms = listOf(
             Provider.Apple to Supported,
             Provider.CryptoKit to Unsupported,
             Provider.OpenSSL3 to Supported,
+            Provider.BouncyCastle to Unsupported,
         ),
     ),
     Algorithm(
@@ -178,11 +183,12 @@ private val algorithms = listOf(
         operation = Operation.MAC,
         apiPath = "-a-e-s/-c-m-a-c",
         providers = mapOf(
-            Provider.JDK to Limited("Requires BouncyCastle"),
+            Provider.JDK to Unsupported,
             Provider.WebCrypto to Unsupported,
             Provider.Apple to Unsupported,
             Provider.CryptoKit to Unsupported,
             Provider.OpenSSL3 to Supported,
+            Provider.BouncyCastle to Supported,
         ),
     ),
     Algorithm(
@@ -196,6 +202,7 @@ private val algorithms = listOf(
             Provider.Apple to Supported,
             Provider.CryptoKit to Unsupported,
             Provider.OpenSSL3 to Supported,
+            Provider.BouncyCastle to Unsupported,
         ),
     ),
     Algorithm(
@@ -209,6 +216,7 @@ private val algorithms = listOf(
             Provider.Apple to Supported,
             Provider.CryptoKit to Unsupported,
             Provider.OpenSSL3 to Supported,
+            Provider.BouncyCastle to Unsupported,
         ),
     ),
     Algorithm(
@@ -222,6 +230,7 @@ private val algorithms = listOf(
             Provider.Apple to Supported,
             Provider.CryptoKit to Unsupported,
             Provider.OpenSSL3 to Supported,
+            Provider.BouncyCastle to Unsupported,
         ),
     ),
     Algorithm(
@@ -235,6 +244,7 @@ private val algorithms = listOf(
             Provider.Apple to Supported,
             Provider.CryptoKit to Unsupported,
             Provider.OpenSSL3 to Supported,
+            Provider.BouncyCastle to Unsupported,
         ),
     ),
 
@@ -250,6 +260,7 @@ private val algorithms = listOf(
             Provider.Apple to Unsupported,
             Provider.CryptoKit to Supported,
             Provider.OpenSSL3 to Supported,
+            Provider.BouncyCastle to Unsupported,
         ),
     ),
 
@@ -264,6 +275,7 @@ private val algorithms = listOf(
             Provider.Apple to Supported,
             Provider.CryptoKit to Unsupported,
             Provider.OpenSSL3 to Supported,
+            Provider.BouncyCastle to Unsupported,
         ),
     ),
     Algorithm(
@@ -277,6 +289,7 @@ private val algorithms = listOf(
             Provider.Apple to Supported,
             Provider.CryptoKit to Unsupported,
             Provider.OpenSSL3 to Supported,
+            Provider.BouncyCastle to Unsupported,
         ),
     ),
     Algorithm(
@@ -290,6 +303,7 @@ private val algorithms = listOf(
             Provider.Apple to Supported,
             Provider.CryptoKit to Unsupported,
             Provider.OpenSSL3 to Supported,
+            Provider.BouncyCastle to Unsupported,
         ),
     ),
     Algorithm(
@@ -302,6 +316,7 @@ private val algorithms = listOf(
             Provider.Apple to Supported,
             Provider.CryptoKit to Unsupported,
             Provider.OpenSSL3 to Supported,
+            Provider.BouncyCastle to Unsupported,
         ),
     ),
     Algorithm(
@@ -314,6 +329,7 @@ private val algorithms = listOf(
             Provider.Apple to Supported,
             Provider.CryptoKit to Unsupported,
             Provider.OpenSSL3 to Supported,
+            Provider.BouncyCastle to Unsupported,
         ),
     ),
 
@@ -329,6 +345,7 @@ private val algorithms = listOf(
             Provider.Apple to Supported,
             Provider.CryptoKit to Limited("Doesn't support working with pre-hashed data"),
             Provider.OpenSSL3 to Supported,
+            Provider.BouncyCastle to Unsupported,
         ),
     ),
     Algorithm(
@@ -342,6 +359,7 @@ private val algorithms = listOf(
             Provider.Apple to Unsupported,
             Provider.CryptoKit to Supported,
             Provider.OpenSSL3 to Supported,
+            Provider.BouncyCastle to Unsupported,
         ),
     ),
 
@@ -357,6 +375,7 @@ private val algorithms = listOf(
             Provider.Apple to Unsupported,
             Provider.CryptoKit to Limited("Ed25519 only"),
             Provider.OpenSSL3 to Supported,
+            Provider.BouncyCastle to Unsupported,
         ),
     ),
     Algorithm(
@@ -370,6 +389,7 @@ private val algorithms = listOf(
             Provider.Apple to Unsupported,
             Provider.CryptoKit to Limited("X25519 only"),
             Provider.OpenSSL3 to Supported,
+            Provider.BouncyCastle to Unsupported,
         ),
     ),
 
@@ -384,6 +404,7 @@ private val algorithms = listOf(
             Provider.Apple to Unsupported,
             Provider.CryptoKit to Unsupported,
             Provider.OpenSSL3 to Supported,
+            Provider.BouncyCastle to Unsupported,
         ),
     ),
     Algorithm(
@@ -396,6 +417,7 @@ private val algorithms = listOf(
             Provider.Apple to Unsupported,
             Provider.CryptoKit to Unsupported,
             Provider.OpenSSL3 to Supported,
+            Provider.BouncyCastle to Unsupported,
         ),
     ),
 
@@ -410,6 +432,7 @@ private val algorithms = listOf(
             Provider.Apple to Supported,
             Provider.CryptoKit to Unsupported,
             Provider.OpenSSL3 to Supported,
+            Provider.BouncyCastle to Unsupported,
         ),
     ),
     Algorithm(
@@ -422,6 +445,7 @@ private val algorithms = listOf(
             Provider.Apple to Supported,
             Provider.CryptoKit to Supported,
             Provider.OpenSSL3 to Supported,
+            Provider.BouncyCastle to Unsupported,
         ),
     ),
     Algorithm(
@@ -434,6 +458,7 @@ private val algorithms = listOf(
             Provider.Apple to Supported,
             Provider.CryptoKit to Supported,
             Provider.OpenSSL3 to Supported,
+            Provider.BouncyCastle to Unsupported,
         ),
     ),
     Algorithm(
@@ -446,6 +471,7 @@ private val algorithms = listOf(
             Provider.Apple to Supported,
             Provider.CryptoKit to Supported,
             Provider.OpenSSL3 to Supported,
+            Provider.BouncyCastle to Unsupported,
         ),
     ),
     Algorithm(
@@ -458,6 +484,7 @@ private val algorithms = listOf(
             Provider.Apple to Unsupported,
             Provider.CryptoKit to Unsupported,
             Provider.OpenSSL3 to Supported,
+            Provider.BouncyCastle to Unsupported,
         ),
     ),
     Algorithm(
@@ -471,6 +498,7 @@ private val algorithms = listOf(
             Provider.Apple to Supported,
             Provider.CryptoKit to Supported,
             Provider.OpenSSL3 to Supported,
+            Provider.BouncyCastle to Unsupported,
         ),
     ),
 
@@ -486,6 +514,7 @@ private val algorithms = listOf(
             Provider.Apple to Supported,
             Provider.CryptoKit to Supported,
             Provider.OpenSSL3 to Supported,
+            Provider.BouncyCastle to Unsupported,
         ),
     ),
     Algorithm(
@@ -499,6 +528,7 @@ private val algorithms = listOf(
             Provider.Apple to Unsupported,
             Provider.CryptoKit to Unsupported,
             Provider.OpenSSL3 to Supported,
+            Provider.BouncyCastle to Unsupported,
         ),
     ),
 
@@ -513,6 +543,7 @@ private val algorithms = listOf(
             Provider.Apple to Supported,
             Provider.CryptoKit to Supported,
             Provider.OpenSSL3 to Supported,
+            Provider.BouncyCastle to Unsupported,
         ),
     ),
 
@@ -527,6 +558,7 @@ private val algorithms = listOf(
             Provider.Apple to Supported,
             Provider.CryptoKit to Unsupported,
             Provider.OpenSSL3 to Supported,
+            Provider.BouncyCastle to Unsupported,
         ),
     ),
     Algorithm(
@@ -539,6 +571,7 @@ private val algorithms = listOf(
             Provider.Apple to Supported,
             Provider.CryptoKit to Supported,
             Provider.OpenSSL3 to Supported,
+            Provider.BouncyCastle to Unsupported,
         ),
     ),
     Algorithm(
@@ -546,11 +579,12 @@ private val algorithms = listOf(
         operation = Operation.KeyDerivation,
         apiPath = "-scrypt",
         providers = mapOf(
-            Provider.JDK to Limited("Requires BouncyCastle"),
+            Provider.JDK to Unsupported,
             Provider.WebCrypto to Unsupported,
             Provider.Apple to Unsupported,
             Provider.CryptoKit to Unsupported,
             Provider.OpenSSL3 to Supported,
+            Provider.BouncyCastle to Supported,
         ),
     ),
 ).groupBy(Algorithm::operation)

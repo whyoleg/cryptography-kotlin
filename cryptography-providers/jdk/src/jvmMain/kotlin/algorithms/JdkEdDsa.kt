@@ -33,9 +33,8 @@ internal class JdkEdDsa(private val state: JdkCryptographyState) : EdDSA {
     ) : JdkPublicKeyDecoder<EdDSA.PublicKey.Format, EdDSA.PublicKey>(state, curve.name) {
 
         fun fromPrivateKey(privateKey: JPrivateKey): EdDSA.PublicKey {
-            return BouncyCastleBridge.deriveEdDsaPublicKey(privateKey, curve)
-                ?.let { (pk, raw) -> pk?.convert() ?: raw?.let(::decodeFromRaw) }
-                ?: error("Getting public key from private key for EdDSA is not supported in JDK without BouncyCastle APIs")
+            return JdkExtensions.derivePublicKey(privateKey)?.let(::decodeFromDer)
+                ?: JdkExtensions.publicKeyDerivationNotSupported("EdDSA")
         }
 
         fun fromEncodedPrivateKey(bytes: ByteArray): EdDSA.PublicKey? =

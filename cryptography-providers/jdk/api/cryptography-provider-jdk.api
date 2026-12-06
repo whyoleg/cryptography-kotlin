@@ -17,3 +17,7 @@ public final class dev/whyoleg/cryptography/providers/jdk/JdkCryptographyProvide
 	public static final fun getJDK (Ldev/whyoleg/cryptography/CryptographyProvider$Companion;)Ldev/whyoleg/cryptography/CryptographyProvider;
 }
 
+public abstract interface class dev/whyoleg/cryptography/providers/jdk/JdkExtension {
+	public fun derivePublicKey ([B)[B
+}
+

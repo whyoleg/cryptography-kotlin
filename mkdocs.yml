@@ -24,6 +24,7 @@ nav:
       - 'Choosing a Provider':
           - getting-started/providers/index.md
           - 'JDK': getting-started/providers/jdk.md
+          - 'BouncyCastle': getting-started/providers/bouncycastle.md
           - 'Apple': getting-started/providers/apple.md
           - 'WebCrypto': getting-started/providers/webcrypto.md
           - 'OpenSSL3': getting-started/providers/openssl3.md

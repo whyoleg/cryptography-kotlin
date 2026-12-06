@@ -19,6 +19,7 @@ abstract class ProviderTest(provider: CryptographyProvider) {
             "WebCrypto" -> TestProvider.WebCrypto
             "JDK"       -> TestProvider.JDK.Default
             "JDK (BC)"  -> TestProvider.JDK.BouncyCastle
+            "BouncyCastle" -> TestProvider.BouncyCastle
             "Apple"     -> TestProvider.Apple
             "CryptoKit" -> TestProvider.CryptoKit
             else        -> when {

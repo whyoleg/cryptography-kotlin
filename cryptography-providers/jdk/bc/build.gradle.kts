@@ -24,6 +24,8 @@ kotlin {
     sourceSets {
         jvmMain.dependencies {
             api(projects.cryptographyProviderJdk)
+            // provides standalone BouncyCastle provider and `JdkExtension` to fill JCA gaps
+            api(projects.cryptographyProviderBouncycastle)
             implementation(libs.bouncycastle)
         }
     }

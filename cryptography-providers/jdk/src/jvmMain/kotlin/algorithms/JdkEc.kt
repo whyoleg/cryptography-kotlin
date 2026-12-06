@@ -61,11 +61,10 @@ internal sealed class JdkEc<PublicK : EC.PublicKey, PrivateK : EC.PrivateKey<Pub
         private val parameters = algorithmParameters(ECGenParameterSpec(curve.jdkName))
         private val curveName: String get() = parameters.curveName()
 
-        fun fromPrivateKey(privateKey: ECPrivateKey): PublicK = decode(
-            BouncyCastleBridge.deriveEcPublicKey(privateKey, curveName) ?: error(
-                "Getting public key from private key for EC is not supported in JDK without BouncyCastle APIs"
-            )
-        )
+        fun fromPrivateKey(privateKey: ECPrivateKey): PublicK {
+            return JdkExtensions.derivePublicKey(privateKey)?.let(::decodeFromDer)
+                ?: JdkExtensions.publicKeyDerivationNotSupported("EC")
+        }
 
         fun fromEncodedPrivateKey(bytes: ByteArray): PublicK? =
             getEcPublicKeyFromPrivateKeyPkcs8(bytes)?.let(::decodeFromRaw)

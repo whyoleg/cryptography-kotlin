@@ -65,6 +65,10 @@ projects("cryptography-kotlin") {
             // preconfigured JDK with BC provider
             module("bc", PUBLISHED_LIBRARY_WITHOUT_DOCS)
         }
+        // standalone provider built on BouncyCastle lightweight API
+        module("bouncycastle", PUBLISHED_LIBRARY_WITHOUT_DOCS) {
+            module("android-tests")
+        }
         module("apple", PUBLISHED_LIBRARY_WITHOUT_DOCS)
         module("webcrypto", PUBLISHED_LIBRARY_WITHOUT_DOCS)
         folder("openssl3") {

@@ -133,7 +133,7 @@ abstract class AesCcmCompatibilityTest(provider: CryptographyProvider) :
 // CCM mode on JDK (BC) has a check which tries to prevent reuse of the same IV with the same key.
 // we need to set random IV first to be able to reuse IV for different plaintext for the same key
 private suspend fun IvAuthenticatedCipher.resetIv(context: TestContext): IvAuthenticatedCipher {
-    if (context.provider.isBouncyCastle) {
+    if (context.provider.isJdkBouncyCastle) {
         val _ = encrypt(ByteString())
     }
     return this

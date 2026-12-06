@@ -33,6 +33,11 @@ compat-clean:
 test-provider-jdk filter="" step="":
     ./gradlew :cryptography-provider-jdk:jvmTest{{ if step != "" { " --continue -Pckbuild.providerTests.step=compatibility." + step + if step != "loop" { " -Pckbuild.testtool.enabled=true" } else { "" } } else { "" } }}{{ if filter != "" { " --tests " + filter } else { "" } }}
 
+# Run BouncyCastle (JVM) tests; filter by class (e.g. "*Scrypt*"), or add --step=generate/validate/loop for compat testing
+[arg("step", long="step", help="Compatibility step to run (generate,validate,loop)")]
+test-provider-bouncycastle filter="" step="":
+    ./gradlew :cryptography-provider-bouncycastle:jvmTest{{ if step != "" { " --continue -Pckbuild.providerTests.step=compatibility." + step + if step != "loop" { " -Pckbuild.testtool.enabled=true" } else { "" } } else { "" } }}{{ if filter != "" { " --tests " + filter } else { "" } }}
+
 # Run WebCrypto (WasmJS on Node.js) tests; filter by class, or add --step=generate/validate/loop for compat testing
 [arg("step", long="step", help="Compatibility step to run (generate,validate,loop)")]
 test-provider-webcrypto filter="" step="":

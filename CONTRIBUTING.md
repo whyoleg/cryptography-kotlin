@@ -23,6 +23,8 @@ cryptography-kotlin/
 │   ├── base/                    # Shared provider utilities
 │   ├── tests/                   # Shared test infrastructure
 │   ├── jdk/                     # JVM provider (JCA)
+│   │   └── bc/                  # JDK provider preconfigured with BouncyCastle as JCA provider
+│   ├── bouncycastle/            # JVM provider (BouncyCastle lightweight API), fallback after JDK
 │   ├── webcrypto/               # JS/WasmJS provider
 │   ├── apple/                   # Apple CommonCrypto/Security provider
 │   ├── cryptokit/               # Apple CryptoKit provider
@@ -108,6 +110,7 @@ Run tests for a specific provider rather than all providers:
 ```bash
 # JVM tests
 just test-provider-jdk
+just test-provider-bouncycastle
 
 # WebCrypto tests (WasmJS on Node.js)
 just test-provider-webcrypto
@@ -162,6 +165,7 @@ just test-provider-cryptokit "*AesGcmCompatibilityTest*" --step validate
 | Provider           | `just` recipe             | Notes          |
 |--------------------|---------------------------|----------------|
 | JDK                | `test-provider-jdk`       |                |
+| BouncyCastle       | `test-provider-bouncycastle` |             |
 | Apple CommonCrypto | `test-provider-apple`     | Requires macOS |
 | CryptoKit          | `test-provider-cryptokit` | Requires macOS |
 | OpenSSL3 Prebuilt  | `test-provider-openssl3`  |                |

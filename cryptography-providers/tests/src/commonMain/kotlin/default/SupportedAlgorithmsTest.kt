@@ -24,6 +24,16 @@ abstract class SupportedAlgorithmsTest(provider: CryptographyProvider) : Provide
 
     @Test
     fun testSupported() = testWithProvider {
+        // standalone BouncyCastle provider supports only algorithms not available via other providers
+        if (context.provider.isBouncyCastle) {
+            assertSupports(Scrypt)
+
+            assertSupports(AES.GCM, false)
+            assertSupports(SHA256, false)
+            assertSupports(ECDSA, false)
+            assertSupports(EdDSA, false)
+            return@testWithProvider
+        }
 
         assertSupports(AES.OFB, !context.provider.isWebCrypto && !context.provider.isCryptoKit)
         assertSupports(AES.CFB, !context.provider.isWebCrypto && !context.provider.isCryptoKit)
@@ -68,6 +78,6 @@ abstract class SupportedAlgorithmsTest(provider: CryptographyProvider) : Provide
 
         assertSupports(PBKDF2, !context.provider.isCryptoKit)
         assertSupports(HKDF)
-        assertSupports(Scrypt, context.provider.isBouncyCastle || context.provider.isOpenssl3)
+        assertSupports(Scrypt, context.provider.isOpenssl3)
     }
 }

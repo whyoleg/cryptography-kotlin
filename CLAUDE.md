@@ -19,6 +19,15 @@ When implementing features, prioritize in this order:
 3. **Performance** - Optimize where it matters
 4. **Simplicity** - Keep code simple, but not at the cost of above
 
+## Provider Conventions
+
+- **JDK provider is pure JCA**: never reference BouncyCastle classes from `cryptography-provider-jdk`.
+  JCA gaps (e.g. deriving a public key from a private key) are filled via the `JdkExtension` SPI (ServiceLoader),
+  implemented by `cryptography-provider-bouncycastle`.
+- **BouncyCastle provider** (`cryptography-provider-bouncycastle`) uses only BC lightweight API (no JCA) and is registered
+  as a fallback after JDK (priority 200). Algorithms not available via JCA go there (e.g. scrypt).
+- **Provider `getOrNull` caches**: `ConcurrentHashMap` can't store `null`, so unsupported branches must `return null`.
+
 ## Workflow for Changes
 
 1. **Explore** - Understand existing code, look at similar algorithms/APIs

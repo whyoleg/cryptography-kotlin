@@ -143,9 +143,8 @@ internal class JdkCryptographyProvider(private val provider: Provider?) : Crypto
             DH -> JdkDh(state)
             PBKDF2           -> JdkPbkdf2(state)
             HKDF             -> JdkHkdf(state, this)
-            Scrypt if JdkScrypt.isSupported(provider) -> JdkScrypt
-            Scrypt           -> return null
-            else             -> null
+            // ConcurrentHashMap doesn't support `null` values
+            else             -> return null
         }
     } as A?
 }

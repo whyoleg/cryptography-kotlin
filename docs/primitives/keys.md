@@ -70,7 +70,7 @@ Not all implementations include this optional field.
 [^3]:
 **JDK**: EC/EdDSA/XDH PrivateKey JWK format is only supported if the public key is available
 (i.e., the key pair was generated via the library, decoded from a format containing the
-public key, or [BouncyCastle](../getting-started/providers/jdk.md#bouncycastle) is on the classpath).
+public key, or the [BouncyCastle provider](../getting-started/providers/bouncycastle.md#interaction-with-the-jdk-provider) is added).
 
 ## Encoding
 
@@ -144,7 +144,7 @@ corresponding public key for verification or sharing.
 
     On the JDK provider, `privateKey.publicKey` may throw an exception unless the key pair was
     generated via the library, the private key was decoded from a format containing the public
-    key, or [BouncyCastle](../getting-started/providers/jdk.md#bouncycastle) is on the classpath.
+    key, or the [BouncyCastle provider](../getting-started/providers/bouncycastle.md#interaction-with-the-jdk-provider) is added.
     Other providers (CryptoKit, WebCrypto, OpenSSL3) support this without restrictions.
 
 [Encodable]: ../api/cryptography-core/dev.whyoleg.cryptography.materials/-encodable/index.html

@@ -33,7 +33,7 @@ fun AlgorithmTestScope<ECDSA>.supportsSignatureDigest(digest: CryptographyAlgori
 fun AlgorithmTestScope<DSA>.supportsDsaParameters(subprimeSizeBits: Int?): Boolean = supports {
     when {
         subprimeSizeBits != null &&
-                (provider.isBouncyCastle || provider.isJdkDefault && platform.isAndroid) -> "DSAGenParameterSpec is not supported by BouncyCastle and Android"
+                (provider.isJdkBouncyCastle || provider.isJdkDefault && platform.isAndroid) -> "DSAGenParameterSpec is not supported by BouncyCastle and Android"
         else                                                                             -> null
     }
 }
@@ -189,11 +189,12 @@ fun AlgorithmTestScope<XDH>.supportsCurve(curve: XDH.Curve): Boolean = supports 
 // TODO: we should have better tests for this...
 fun AlgorithmTestScope<*>.supportsPublicKeyAccess(error: Throwable): Boolean = supports {
     when {
+        // JDK provider requires `JdkExtension` (f.e. from `cryptography-provider-bouncycastle`) to derive public keys
         provider.isJdkDefault &&
-                ((algorithm is EC<*, *, *> && error.message == "Getting public key from private key for EC is not supported in JDK without BouncyCastle APIs") ||
-                        (algorithm is XDH && error.message == "Getting public key from private key for XDH is not supported in JDK without BouncyCastle APIs") ||
-                        (algorithm is EdDSA && error.message == "Getting public key from private key for EdDSA is not supported in JDK without BouncyCastle APIs")) -> error.message!!
-        else                                                                                                                                                        -> null
+                (algorithm is EC<*, *, *> || algorithm is XDH || algorithm is EdDSA) &&
+                error.message?.startsWith("Getting public key from private key for ") == true &&
+                error.message?.contains(" is not supported in JDK provider without extensions") == true -> error.message!!
+        else                                                                                                -> null
     }
 }
 
@@ -284,7 +285,7 @@ fun AlgorithmTestScope<XDH>.supportsPrivateKeyDecoding(
 
 fun AlgorithmTestScope<DH>.supportsComplexParameterGeneration(): Boolean = supports {
     when {
-        provider.isBouncyCastle -> "DH parameter generation is very slow with BouncyCastle"
+        provider.isJdkBouncyCastle -> "DH parameter generation is very slow with BouncyCastle"
         provider.isOpenssl3 -> "DH parameter generation is very slow on Openssl"
         platform.isAndroid  -> "DH parameter generation is very slow on Android"
         else                    -> null

@@ -6,6 +6,7 @@ through **providers**. Each provider wraps a specific platform cryptography impl
 | Provider                               | Platform                                                                                     |
 |----------------------------------------|----------------------------------------------------------------------------------------------|
 | [JDK](jdk.md)                          | JVM, Android                                                                                 |
+| [BouncyCastle](bouncycastle.md)        | JVM, Android                                                                                 |
 | [WebCrypto](webcrypto.md)              | JS, WasmJS                                                                                   |
 | [CryptoKit and CommonCrypto](apple.md) | iOS, macOS, tvOS, watchOS                                                                    |
 | [OpenSSL3](openssl3.md)                | **static**: iOS, tvOS, watchOS, Android Native<br/>**static & dynamic**: macOS, Linux, MinGW |
@@ -29,6 +30,7 @@ You might need to go beyond `optimal` if:
 * You need algorithms not available in the default provider for your platform
   (e.g., [SHA3 on JDK 8](jdk.md#bouncycastle) or [secp256k1 curve](jdk.md#bouncycastle))
 * You want to use [BouncyCastle](jdk.md#bouncycastle) as the JCA backend for better Android compatibility
+* You need algorithms not available via JCA at all (e.g., scrypt), provided by the [BouncyCastle](bouncycastle.md) provider
 * You need a specific [OpenSSL linking strategy](openssl3.md#linking-options) (shared vs. prebuilt)
 
 See the individual provider pages for details on when and how to configure them.
@@ -37,7 +39,7 @@ See the individual provider pages for details on when and how to configure them.
 
 | Target                                                        | Available providers                                                                            | Used by `optimal`        |
 |---------------------------------------------------------------|------------------------------------------------------------------------------------------------|--------------------------|
-| jvm                                                           | [JDK](jdk.md)                                                                                  | JDK                      |
+| jvm                                                           | [JDK](jdk.md)<br/>[BouncyCastle](bouncycastle.md)                                              | JDK                      |
 | js                                                            | [WebCrypto](webcrypto.md)                                                                      | WebCrypto                |
 | wasmJs                                                        | [WebCrypto](webcrypto.md)                                                                      | WebCrypto                |
 | wasmWasi                                                      | —                                                                                              | —                        |
