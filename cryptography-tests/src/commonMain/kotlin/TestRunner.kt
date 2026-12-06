@@ -40,7 +40,8 @@ internal fun runGenerationTest(
     }
     println(report.build(source).summary("$suiteId/$testId"))
     report.checkNotSkipped(testId, TestReportBuilder().mark())
-    report.checkGenerated("$suiteId/$testId")
+    // tests which don't store data check API contracts, so they could have no nodes
+    if (store) report.checkGenerated("$suiteId/$testId")
 }
 
 // validates all data stored by other runs (other providers, platforms, or previous runs of the same provider)
