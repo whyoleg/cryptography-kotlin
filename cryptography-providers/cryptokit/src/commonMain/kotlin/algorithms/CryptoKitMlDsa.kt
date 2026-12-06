@@ -45,6 +45,21 @@ internal object CryptoKitMlDsa : MLDSA {
             MLDSA.ParameterSet.MLDSA87 -> ObjectIdentifier.MLDSA87
         }
 
+    // CryptoKit crashes instead of throwing an error on invalid input sizes, so they are checked before calling it
+    private val MLDSA.ParameterSet.publicKeySize: Int
+        get() = when (this) {
+            MLDSA.ParameterSet.MLDSA44 -> 1312
+            MLDSA.ParameterSet.MLDSA65 -> 1952
+            MLDSA.ParameterSet.MLDSA87 -> 2592
+        }
+
+    private val MLDSA.ParameterSet.signatureSize: Int
+        get() = when (this) {
+            MLDSA.ParameterSet.MLDSA44 -> 2420
+            MLDSA.ParameterSet.MLDSA65 -> 3309
+            MLDSA.ParameterSet.MLDSA87 -> 4627
+        }
+
     private class PublicKeyDecoder(
         private val parameterSet: MLDSA.ParameterSet,
         private val swiftParameterSet: DwcMlDsaParameterSet,
@@ -54,6 +69,9 @@ internal object CryptoKitMlDsa : MLDSA {
                 MLDSA.PublicKey.Format.RAW -> bytes
                 MLDSA.PublicKey.Format.DER -> unwrapSubjectPublicKeyInfo(parameterSet.oid, bytes)
                 MLDSA.PublicKey.Format.PEM -> unwrapSubjectPublicKeyInfo(parameterSet.oid, unwrapPem(PemLabel.PublicKey, bytes))
+            }
+            require(raw.size == parameterSet.publicKeySize) {
+                "Invalid ML-DSA public key size: ${raw.size}, expected ${parameterSet.publicKeySize}"
             }
             return MlDsaPublicKey(parameterSet, swiftTry { error ->
                 raw.useNSData { DwcMlDsaPublicKey.decodeRawWithParameterSet(swiftParameterSet, it, error) }
@@ -72,9 +90,12 @@ internal object CryptoKitMlDsa : MLDSA {
             MLDSA.PrivateKey.Format.PEM          -> decodeDer(unwrapPem(PemLabel.PrivateKey, bytes))
         }
 
-        private fun decodeSeed(bytes: ByteArray): MlDsaPrivateKey = MlDsaPrivateKey(parameterSet, swiftTry { error ->
-            bytes.useNSData { DwcMlDsaPrivateKey.decodeSeedWithParameterSet(swiftParameterSet, it, error) }
-        })
+        private fun decodeSeed(bytes: ByteArray): MlDsaPrivateKey {
+            require(bytes.size == SEED_SIZE) { "Invalid ML-DSA seed size: ${bytes.size}, expected $SEED_SIZE" }
+            return MlDsaPrivateKey(parameterSet, swiftTry { error ->
+                bytes.useNSData { DwcMlDsaPrivateKey.decodeSeedWithParameterSet(swiftParameterSet, it, error) }
+            })
+        }
 
         private fun decodeDer(bytes: ByteArray): MLDSA.PrivateKey {
             val privateKey = decodeLatticePrivateKeyInfo(parameterSet.oid, bytes)
@@ -121,6 +142,7 @@ internal object CryptoKitMlDsa : MLDSA {
             val contextCopy = context.copyOf()
             return object : SignatureVerifier {
                 override fun createVerifyFunction(): VerifyFunction = AccumulatingVerifyFunction { data, signature ->
+                    if (signature.size != parameterSet.signatureSize) return@AccumulatingVerifyFunction "Invalid signature size"
                     val isValid = data.useNSData { dataNs ->
                         signature.useNSData { signatureNs ->
                             contextCopy.useNSData { contextNs ->
@@ -195,4 +217,5 @@ internal object CryptoKitMlDsa : MLDSA {
         error("ML-DSA expanded private key is not supported by CryptoKit provider")
 
     private const val RHO_SIZE = 32
+    private const val SEED_SIZE = 32
 }

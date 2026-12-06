@@ -43,6 +43,17 @@ internal object CryptoKitMlKem : MLKEM {
             MLKEM.ParameterSet.MLKEM1024 -> ObjectIdentifier.MLKEM1024
         }
 
+    // CryptoKit crashes instead of throwing an error on invalid input sizes, so they are checked before calling it
+    private val MLKEM.ParameterSet.publicKeySize: Int
+        get() = 384 * k + 32
+
+    private val MLKEM.ParameterSet.ciphertextSize: Int
+        get() = when (this) {
+            MLKEM.ParameterSet.MLKEM512  -> 768
+            MLKEM.ParameterSet.MLKEM768  -> 1088
+            MLKEM.ParameterSet.MLKEM1024 -> 1568
+        }
+
     // `k` parameter from FIPS 203
     private val MLKEM.ParameterSet.k: Int
         get() = when (this) {
@@ -61,6 +72,9 @@ internal object CryptoKitMlKem : MLKEM {
                 MLKEM.PublicKey.Format.DER -> unwrapSubjectPublicKeyInfo(parameterSet.oid, bytes)
                 MLKEM.PublicKey.Format.PEM -> unwrapSubjectPublicKeyInfo(parameterSet.oid, unwrapPem(PemLabel.PublicKey, bytes))
             }
+            require(raw.size == parameterSet.publicKeySize) {
+                "Invalid ML-KEM public key size: ${raw.size}, expected ${parameterSet.publicKeySize}"
+            }
             return MlKemPublicKey(parameterSet, swiftTry { error ->
                 raw.useNSData { DwcMlKemPublicKey.decodeRawWithParameterSet(swiftParameterSet, it, error) }
             })
@@ -78,9 +92,12 @@ internal object CryptoKitMlKem : MLKEM {
             MLKEM.PrivateKey.Format.PEM          -> decodeDer(unwrapPem(PemLabel.PrivateKey, bytes))
         }
 
-        private fun decodeSeed(bytes: ByteArray): MlKemPrivateKey = MlKemPrivateKey(parameterSet, swiftTry { error ->
-            bytes.useNSData { DwcMlKemPrivateKey.decodeSeedWithParameterSet(swiftParameterSet, it, error) }
-        })
+        private fun decodeSeed(bytes: ByteArray): MlKemPrivateKey {
+            require(bytes.size == SEED_SIZE) { "Invalid ML-KEM seed size: ${bytes.size}, expected $SEED_SIZE" }
+            return MlKemPrivateKey(parameterSet, swiftTry { error ->
+                bytes.useNSData { DwcMlKemPrivateKey.decodeSeedWithParameterSet(swiftParameterSet, it, error) }
+            })
+        }
 
         private fun decodeDer(bytes: ByteArray): MLKEM.PrivateKey {
             val privateKey = decodeLatticePrivateKeyInfo(parameterSet.oid, bytes)
@@ -149,9 +166,14 @@ internal object CryptoKitMlKem : MLKEM {
 
         override fun keyDecapsulator(): KeyDecapsulator = this
 
-        override fun decapsulateToByteArrayBlocking(ciphertext: ByteArray): ByteArray = swiftTry { error ->
-            ciphertext.useNSData { key.decapsulateWithCiphertext(it, error) }
-        }.toByteArray()
+        override fun decapsulateToByteArrayBlocking(ciphertext: ByteArray): ByteArray {
+            require(ciphertext.size == parameterSet.ciphertextSize) {
+                "Invalid ML-KEM ciphertext size: ${ciphertext.size}, expected ${parameterSet.ciphertextSize}"
+            }
+            return swiftTry { error ->
+                ciphertext.useNSData { key.decapsulateWithCiphertext(it, error) }
+            }.toByteArray()
+        }
 
         override fun encodeToByteArrayBlocking(format: MLKEM.PrivateKey.Format): ByteArray = when (format) {
             MLKEM.PrivateKey.Format.RAW.Seed     -> encodeSeed()
@@ -167,4 +189,6 @@ internal object CryptoKitMlKem : MLKEM {
 
     private fun expandedKeyNotSupported(): Nothing =
         error("ML-KEM expanded private key is not supported by CryptoKit provider")
+
+    private const val SEED_SIZE = 64
 }
