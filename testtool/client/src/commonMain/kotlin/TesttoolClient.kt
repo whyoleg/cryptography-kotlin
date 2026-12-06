@@ -13,6 +13,7 @@ import io.ktor.websocket.*
 import kotlinx.coroutines.*
 import kotlinx.coroutines.channels.*
 import kotlinx.coroutines.flow.*
+import kotlinx.coroutines.sync.*
 import kotlinx.serialization.*
 
 class TesttoolClient {
@@ -27,21 +28,41 @@ class TesttoolClient {
         }
     }
 
+    // accessed both from the test and from the session receiver, which could be executed on different threads
+    private val getChannelsLock = Mutex()
     private val getChannels = mutableMapOf<String, Channel<GetOperationResultItem>>()
     private val session = client.async(start = CoroutineStart.LAZY) {
         val session = client.webSocketSession(path = "operations", port = 9000)
         client.launch {
+            var failure: Throwable? = null
             try {
                 while (true) {
                     when (val result = session.receiveDeserialized<OperationResult>()) {
-                        is GetOperationResultDone -> requireNotNull(getChannels.remove(result.requestId)) {
-                            "Channel with id ${result.requestId} not found"
+                        is GetOperationResultDone -> getChannelsLock.withLock {
+                            requireNotNull(getChannels.remove(result.requestId)) {
+                                "Channel with id ${result.requestId} not found"
+                            }
                         }.close()
-                        is GetOperationResultItem -> getChannels.getValue(result.requestId).send(result)
+                        is GetOperationResultItem -> getChannelsLock.withLock {
+                            requireNotNull(getChannels[result.requestId]) {
+                                "Channel with id ${result.requestId} not found"
+                            }
+                        }.send(result)
                     }
                 }
             } catch (_: ClosedReceiveChannelException) {
                 // do nothing, we just stopped saving
+            } catch (cause: Throwable) {
+                failure = cause
+                throw cause
+            } finally {
+                // fail pending `get` operations instead of waiting for results forever
+                withContext(NonCancellable) {
+                    getChannelsLock.withLock {
+                        getChannels.values.forEach { it.close(failure ?: IllegalStateException("Session closed")) }
+                        getChannels.clear()
+                    }
+                }
             }
         }
         session
@@ -51,14 +72,16 @@ class TesttoolClient {
         session.await().sendSerialized(operation)
     }
 
-    fun get(operation: GetOperation): Flow<GetOperationResultItem> {
+    fun get(operation: GetOperation): Flow<GetOperationResultItem> = flow {
+        val session = session.await()
         val channel = Channel<GetOperationResultItem>(Channel.UNLIMITED)
-        require(getChannels.put(operation.requestId, channel) == null) {
-            "Channel with id ${operation.requestId} already exists"
+        getChannelsLock.withLock {
+            require(getChannels.put(operation.requestId, channel) == null) {
+                "Channel with id ${operation.requestId} already exists"
+            }
         }
-        return channel.consumeAsFlow().onStart {
-            session.await().sendSerialized(operation)
-        }
+        session.sendSerialized(operation)
+        emitAll(channel)
     }
 
     suspend fun cleanup(): Unit = withContext(NonCancellable) {

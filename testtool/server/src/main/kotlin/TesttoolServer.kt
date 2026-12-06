@@ -54,37 +54,16 @@ private fun startServer(storagePath: Path) = embeddedServer(CIO, 9000) {
                                 .writeBytes(operation.payload, StandardOpenOption.CREATE_NEW)
                         }
                         is GetParameters  -> launch {
-                            val path = (storagePath / "compatibility" / operation.algorithm / operation.path / "parameters")
-                            if (path.exists()) path.forEachDirectoryEntry { entry ->
-                                if (!entry.isRegularFile()) {
-                                    println("$entry is not supported")
-                                    return@forEachDirectoryEntry
-                                }
-                                sendSerialized<OperationResult>(
-                                    GetOperationResultItem(operation.requestId, entry.nameWithoutExtension, entry.readBytes())
-                                )
-                            }
-                            sendSerialized<OperationResult>(
-                                GetOperationResultDone(operation.requestId)
+                            sendDirectory(
+                                requestId = operation.requestId,
+                                path = storagePath / "compatibility" / operation.algorithm / operation.path / "parameters"
                             )
                         }
                         is GetData        -> launch {
-                            val path =
-                                (storagePath / "compatibility" / operation.algorithm / operation.path / "data" / operation.parametersId)
-                            if (path.exists()) launch {
-                                path.forEachDirectoryEntry { entry ->
-                                    if (!entry.isRegularFile()) {
-                                        println("$entry is not supported")
-                                        return@forEachDirectoryEntry
-                                    }
-                                    sendSerialized<OperationResult>(
-                                        GetOperationResultItem(operation.requestId, entry.nameWithoutExtension, entry.readBytes())
-                                    )
-                                }
-                                sendSerialized<OperationResult>(
-                                    GetOperationResultDone(operation.requestId)
-                                )
-                            }
+                            sendDirectory(
+                                requestId = operation.requestId,
+                                path = storagePath / "compatibility" / operation.algorithm / operation.path / "data" / operation.parametersId
+                            )
                         }
                     }
                 }
@@ -94,3 +73,17 @@ private fun startServer(storagePath: Path) = embeddedServer(CIO, 9000) {
         }
     }
 }.start()
+
+// `GetOperationResultDone` should always be sent, even if there is nothing stored, otherwise the client will wait forever
+private suspend fun WebSocketServerSession.sendDirectory(requestId: String, path: Path) {
+    if (path.exists()) path.forEachDirectoryEntry { entry ->
+        if (!entry.isRegularFile()) {
+            println("$entry is not supported")
+            return@forEachDirectoryEntry
+        }
+        sendSerialized<OperationResult>(
+            GetOperationResultItem(requestId, entry.nameWithoutExtension, entry.readBytes())
+        )
+    }
+    sendSerialized<OperationResult>(GetOperationResultDone(requestId))
+}
