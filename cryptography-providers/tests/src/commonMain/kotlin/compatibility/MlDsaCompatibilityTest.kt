@@ -83,8 +83,7 @@ abstract class MlDsaCompatibilityTest(
 
             api.signatures.getData<SignatureData>(parametersId) { (keyReference, data, signature), _, _ ->
                 val (publicKeys, privateKeys) = keyPairs[keyReference] ?: return@getData
-                val verifiers = publicKeys.map { it.signatureVerifier(context, parameters.preHashDigest) } +
-                        privateKeys.map { it.getPublicKey().signatureVerifier(context, parameters.preHashDigest) }
+                val verifiers = publicKeys.map { it.signatureVerifier(context, parameters.preHashDigest) }
 
                 verifiers.forEach { it.assertVerifySignature(data, signature, "Verify") }
 
@@ -118,17 +117,23 @@ abstract class MlDsaCompatibilityTest(
                 ).map { (format, bytes) ->
                     val key = privateKeyDecoder.decodeFromByteString(format, bytes)
                     assertPrivateKeyEncoding(key, format, private.formats)
-                    if (format != MLDSA.PrivateKey.Format.RAW.Expanded || supportsPublicKeyFromExpandedPrivateKey()) {
-                        public.formats.filterSupportedFormats(
-                            formatOf = publicKeyFormats::getValue,
-                            supports = ::supportsFormat,
-                        ).forEach { (publicFormat, publicBytes) ->
-                            assertPublicKeyEncoding(key.getPublicKey(), publicFormat, publicBytes)
+                    val derivedPublicKey = when {
+                        format != MLDSA.PrivateKey.Format.RAW.Expanded || supportsPublicKeyFromExpandedPrivateKey() -> {
+                            val derivedPublicKey = key.getPublicKey()
+                            public.formats.filterSupportedFormats(
+                                formatOf = publicKeyFormats::getValue,
+                                supports = ::supportsFormat,
+                            ).forEach { (publicFormat, publicBytes) ->
+                                assertPublicKeyEncoding(derivedPublicKey, publicFormat, publicBytes)
+                            }
+                            derivedPublicKey
                         }
+                        else                                                                                         -> null
                     }
-                    key
+                    key to derivedPublicKey
                 }
-                put(keyReference, publicKeys to privateKeys)
+                // public keys derived from private keys are also used for verification
+                put(keyReference, (publicKeys + privateKeys.mapNotNull { it.second }) to privateKeys.map { it.first })
             }
         }
     }
