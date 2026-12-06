@@ -33,4 +33,5 @@ kotlin {
 providerTests {
     packageName.set("dev.whyoleg.cryptography.providers.apple")
     providerInitializers.put("Apple", "CryptographyProvider.Apple")
+    testProviders.put("Apple", "TestProvider.Apple")
 }

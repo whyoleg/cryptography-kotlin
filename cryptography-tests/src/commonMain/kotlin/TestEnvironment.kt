@@ -55,21 +55,18 @@ val TestProvider.isCryptoKit: Boolean get() = this == TestProvider.CryptoKit
 val TestProvider.isOpenssl3: Boolean get() = this is TestProvider.OpenSSL3
 inline fun TestProvider.isOpenssl3(block: TestProvider.OpenSSL3.() -> Boolean): Boolean = this is TestProvider.OpenSSL3 && block(this)
 
+// declared explicitly for every tested provider, see `GenerateProviderTestsTask`
+private val testProviders = mutableMapOf<CryptographyProvider, TestProvider>()
+
+fun registerTestProvider(provider: CryptographyProvider, testProvider: TestProvider): CryptographyProvider {
+    val registered = testProviders.getOrPut(provider) { testProvider }
+    check(registered == testProvider) { "Provider '${provider.name}' is already registered as $registered" }
+    return provider
+}
+
 internal fun TestEnvironment(provider: CryptographyProvider): TestEnvironment = TestEnvironment(
     platform = TestPlatform.current(),
-    provider = when (provider.name) {
-        "WebCrypto" -> TestProvider.WebCrypto
-        "JDK"       -> TestProvider.JDK.Default
-        "JDK (BC)"  -> TestProvider.JDK.BouncyCastle
-        "Apple"     -> TestProvider.Apple
-        "CryptoKit" -> TestProvider.CryptoKit
-        else        -> when {
-            provider.name.startsWith("OpenSSL3") -> TestProvider.OpenSSL3(
-                version = provider.name.substringAfter("(").substringBeforeLast(")")
-            )
-            else                                 -> error("Unsupported provider: ${provider.name}")
-        }
-    }
+    provider = checkNotNull(testProviders[provider]) { "Provider '${provider.name}' is not registered, see `registerTestProvider`" },
 )
 
 // one run per provider in the current process; V7 for sorting of runs

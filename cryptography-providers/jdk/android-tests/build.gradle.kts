@@ -22,4 +22,5 @@ providerTests {
     packageName.set("dev.whyoleg.cryptography.providers.jdk.android")
     imports.addAll("dev.whyoleg.cryptography.providers.jdk.*")
     providerInitializers.put("JDK_Android", "CryptographyProvider.JDK")
+    testProviders.put("JDK_Android", "TestProvider.JDK.Default")
 }

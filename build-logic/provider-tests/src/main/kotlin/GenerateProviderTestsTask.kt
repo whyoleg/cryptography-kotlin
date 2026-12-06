@@ -20,6 +20,9 @@ abstract class GenerateProviderTestsTask : DefaultTask() {
     @get:Input
     abstract val providerInitializers: MapProperty<String, String>
 
+    @get:Input
+    abstract val testProviders: MapProperty<String, String>
+
     @get:OutputDirectory
     abstract val outputDirectory: DirectoryProperty
 
@@ -30,13 +33,15 @@ abstract class GenerateProviderTestsTask : DefaultTask() {
         check(outputDirectory.deleteRecursively()) { "Failed to cleanup files" }
         check(outputDirectory.mkdirs()) { "Failed to create directories" }
 
+        val testProviders = testProviders.get()
         providerInitializers.get().forEach { (classifier, providerInitialization) ->
             outputDirectory.resolve("${classifier}_tests.kt").writeText(
                 testsFileContent(
                     packageName = packageName.get(),
                     imports = imports.get(),
                     providerClassifier = classifier,
-                    providerInitialization = providerInitialization
+                    providerInitialization = providerInitialization,
+                    testProvider = testProviders[classifier] ?: throw GradleException("Test provider is not declared for '$classifier'"),
                 )
             )
         }
@@ -47,6 +52,7 @@ abstract class GenerateProviderTestsTask : DefaultTask() {
         imports: List<String>,
         providerClassifier: String,
         providerInitialization: String,
+        testProvider: String,
     ): String = buildString {
         appendLine("@file:Suppress(\"ClassName\")").appendLine()
         append("package ").appendLine(packageName).appendLine()
@@ -54,7 +60,7 @@ abstract class GenerateProviderTestsTask : DefaultTask() {
         (defaultImports + imports).forEach { append("import ").appendLine(it) }
         appendLine()
 
-        appendLine("private val CRYPTOGRAPHY_PROVIDER = $providerInitialization").appendLine()
+        appendLine("private val CRYPTOGRAPHY_PROVIDER = registerTestProvider($providerInitialization, $testProvider)").appendLine()
 
         testClasses.forEach { testClassName ->
             appendLine("class ${providerClassifier}_$testClassName : $testClassName(CRYPTOGRAPHY_PROVIDER)")

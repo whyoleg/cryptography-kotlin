@@ -42,4 +42,5 @@ kotlin {
 providerTests {
     packageName.set("dev.whyoleg.cryptography.providers.cryptokit")
     providerInitializers.put("CryptoKit", "CryptographyProvider.CryptoKit")
+    testProviders.put("CryptoKit", "TestProvider.CryptoKit")
 }

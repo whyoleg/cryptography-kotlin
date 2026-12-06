@@ -33,4 +33,5 @@ providerTests {
     packageName.set("dev.whyoleg.cryptography.providers.jdk.bc")
     imports.addAll("dev.whyoleg.cryptography.providers.jdk.*")
     providerInitializers.put("JDK_BC", "CryptographyProvider.JDK")
+    testProviders.put("JDK_BC", "TestProvider.JDK.BouncyCastle")
 }

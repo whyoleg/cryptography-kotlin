@@ -35,4 +35,5 @@ kotlin {
 providerTests {
     packageName.set("dev.whyoleg.cryptography.providers.jdk")
     providerInitializers.put("JDK_Default", "CryptographyProvider.JDK")
+    testProviders.put("JDK_Default", "TestProvider.JDK.Default")
 }

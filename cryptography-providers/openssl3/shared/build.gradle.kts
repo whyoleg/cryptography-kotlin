@@ -50,6 +50,10 @@ kotlin {
 
 providerTests {
     packageName.set("dev.whyoleg.cryptography.providers.openssl3.shared")
-    imports.addAll("dev.whyoleg.cryptography.providers.openssl3.*")
+    imports.addAll(
+        "dev.whyoleg.cryptography.providers.openssl3.*",
+        "dev.whyoleg.cryptography.providers.openssl3.internal.cinterop.*",
+    )
     providerInitializers.put("OpenSSL3_Shared", "CryptographyProvider.Openssl3")
+    testProviders.put("OpenSSL3_Shared", "TestProvider.OpenSSL3(version = \"\${OPENSSL_version_major()}.\${OPENSSL_version_minor()}.\${OPENSSL_version_patch()}\")")
 }

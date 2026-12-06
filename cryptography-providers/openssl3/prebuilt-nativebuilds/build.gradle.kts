@@ -31,6 +31,10 @@ kotlin {
 
 providerTests {
     packageName.set("dev.whyoleg.cryptography.providers.openssl3.prebuiltnativebuilds")
-    imports.addAll("dev.whyoleg.cryptography.providers.openssl3.*")
+    imports.addAll(
+        "dev.whyoleg.cryptography.providers.openssl3.*",
+        "dev.whyoleg.cryptography.providers.openssl3.internal.cinterop.*",
+    )
     providerInitializers.put("OpenSSL3_Prebuilt_NativeBuilds", "CryptographyProvider.Openssl3")
+    testProviders.put("OpenSSL3_Prebuilt_NativeBuilds", "TestProvider.OpenSSL3(version = \"\${OPENSSL_version_major()}.\${OPENSSL_version_minor()}.\${OPENSSL_version_patch()}\")")
 }

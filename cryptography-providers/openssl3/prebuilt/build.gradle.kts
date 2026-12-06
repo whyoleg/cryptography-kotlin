@@ -44,6 +44,10 @@ tasks.withType<CInteropProcess>().configureEach {
 
 providerTests {
     packageName.set("dev.whyoleg.cryptography.providers.openssl3.prebuilt")
-    imports.addAll("dev.whyoleg.cryptography.providers.openssl3.*")
+    imports.addAll(
+        "dev.whyoleg.cryptography.providers.openssl3.*",
+        "dev.whyoleg.cryptography.providers.openssl3.internal.cinterop.*",
+    )
     providerInitializers.put("OpenSSL3_Prebuilt", "CryptographyProvider.Openssl3")
+    testProviders.put("OpenSSL3_Prebuilt", "TestProvider.OpenSSL3(version = \"\${OPENSSL_version_major()}.\${OPENSSL_version_minor()}.\${OPENSSL_version_patch()}\")")
 }

@@ -16,6 +16,9 @@ abstract class ProviderTestsExtension {
 
     // map key=`prefix for tests`, value=`provider initialization kotlin code`
     abstract val providerInitializers: MapProperty<String, String>
+
+    // map key=`prefix for tests`, value=`kotlin code creating TestProvider`, which describes the provider in reports and limitations
+    abstract val testProviders: MapProperty<String, String>
 }
 
 fun Project.configureProviderTestsExtension() {
@@ -28,6 +31,7 @@ private fun Project.registerGenerationProviderTestsTask(extension: ProviderTests
         packageName.set(extension.packageName)
         imports.set(extension.imports)
         providerInitializers.set(extension.providerInitializers)
+        testProviders.set(extension.testProviders)
         outputDirectory.set(layout.buildDirectory.dir("generated/providerTests"))
     }
 

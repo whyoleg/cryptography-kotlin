@@ -15,7 +15,7 @@ internal class FileSystemTestStorageClient private constructor(
 ) : TestStorageClient {
     constructor() : this(
         root = Path(
-            requireNotNull(getenv("CK_FILESYSTEM_ROOT_PATH")) { "FILESYSTEM_ROOT_PATH environment variable is not set" }
+            requireNotNull(getenv("CK_FILESYSTEM_ROOT_PATH")) { "CK_FILESYSTEM_ROOT_PATH environment variable is not set" }
         ),
         fileSystem = SystemFileSystem,
     )

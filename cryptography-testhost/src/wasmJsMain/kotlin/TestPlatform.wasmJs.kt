@@ -40,7 +40,7 @@ private fun jsPlatform(): JsPlatform {
         } else {
             return {
                 isNode: false,
-                browserBrand: navigator.userAgentData ? navigator.userAgentData.brand : '',
+                browserBrand: navigator.userAgentData ? navigator.userAgentData.brands.map(function(b) { return b.brand + '/' + b.version; }).join(', ') : '',
                 browserPlatform: navigator.userAgentData ? navigator.userAgentData.platform : navigator.platform,
                 browserUserAgent: window.navigator.userAgent
             };

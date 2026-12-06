@@ -32,4 +32,5 @@ kotlin {
 providerTests {
     packageName.set("dev.whyoleg.cryptography.providers.webcrypto")
     providerInitializers.put("WebCrypto", "CryptographyProvider.WebCrypto")
+    testProviders.put("WebCrypto", "TestProvider.WebCrypto")
 }
