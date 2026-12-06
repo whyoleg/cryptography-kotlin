@@ -89,7 +89,9 @@ jobs:
       fail-fast: false
       matrix:
         os: [ 'ubuntu-latest' ]
-        target: [ 'jvmAll', 'js', 'wasm', 'native', 'connectedAndroid' ]
+        # `connectedAndroid` is excluded: restoring data of all environments on the emulator takes hours
+        # (the job hits the 6h limit), while data generated on Android is still restored by all other environments
+        target: [ 'jvmAll', 'js', 'wasm', 'native' ]
         include:
           - os: 'macos-latest'
             target: 'macos'
