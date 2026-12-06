@@ -103,6 +103,14 @@ private fun jsRsaOaepCipherAlgorithm(): Algorithm =
 private fun jsRsaOaepCipherAlgorithm(label: Int8Array): Algorithm =
     js("({ name: 'RSA-OAEP', label: label })")
 
+internal fun MlDsaSignatureAlgorithm(name: String, context: ByteArray): Algorithm = when {
+    context.isEmpty() -> Algorithm(name)
+    else              -> jsMlDsaSignatureAlgorithm(name, context.toInt8Array())
+}
+
+private fun jsMlDsaSignatureAlgorithm(name: String, context: Int8Array): Algorithm =
+    js("({ name: name, context: context })")
+
 internal fun RsaPssSignatureAlgorithm(saltLength: Int): Algorithm =
     js("({ name: 'RSA-PSS', saltLength: saltLength })")
 

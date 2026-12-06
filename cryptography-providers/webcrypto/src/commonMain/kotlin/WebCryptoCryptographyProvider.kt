@@ -34,6 +34,9 @@ internal object WebCryptoCryptographyProvider : CryptographyProvider() {
         XDH   -> WebCryptoXdh
         PBKDF2 -> WebCryptoPbkdf2
         HKDF   -> WebCryptoHkdf
+        // https://wicg.github.io/webcrypto-modern-algos/ is not supported by all implementations yet
+        MLKEM  -> WebCryptoMlKem.takeIf { it.isSupported }
+        MLDSA  -> WebCryptoMlDsa.takeIf { it.isSupported }
         else      -> null
     } as A?
 }

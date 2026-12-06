@@ -33,6 +33,9 @@ internal object CryptoKitCryptographyProvider : CryptographyProvider() {
         ECDH             -> CryptoKitEcdh
         EdDSA -> CryptoKitEdDsa
         XDH   -> CryptoKitXdh
+        // available since iOS 26.0, macOS 26.0, tvOS 26.0 and watchOS 26.0
+        MLKEM            -> CryptoKitMlKem.takeIf { DwcPqc.isAvailable() }
+        MLDSA            -> CryptoKitMlDsa.takeIf { DwcPqc.isAvailable() }
         else             -> null
     } as A?
 }

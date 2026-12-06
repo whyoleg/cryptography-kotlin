@@ -18,6 +18,22 @@ dependencies {
 
 Access via `CryptographyProvider.WebCrypto` (available on js, wasmJs targets).
 
+## Post-quantum algorithms
+
+[ML-KEM](../../primitives/operations/key-encapsulation.md) and
+[ML-DSA](../../primitives/operations/digital-signatures.md#post-quantum-signatures)
+are defined in the [Modern Algorithms in the Web Cryptography API][WebCryptoModernAlgorithms] draft specification,
+which is implemented in Node.js 24.7+ (as an experimental feature) and not yet in browsers.
+The algorithms are available only if the runtime supports them (detected via `SubtleCrypto.supports`).
+SLH-DSA is not available via WebCrypto.
+
+WebCrypto has some limitations compared to other providers:
+
+* ML-DSA signing with `preHashDigest` (HashML-DSA) and deterministic signing are not supported;
+  signing with a `context` is supported.
+* Private keys can't be encoded or decoded in `RAW.Expanded` format,
+  and `DER`/`PEM` private keys must contain the seed.
+
 ---
 
 See the [algorithm support tables](../../primitives/operations/index.md) for specific limitations
@@ -26,3 +42,5 @@ and [Working with Keys](../../primitives/keys.md#key-formats) for key format res
 [CryptographyProvider]: ../../api/cryptography-core/dev.whyoleg.cryptography/-cryptography-provider/index.html
 
 [WebCrypto]: https://developer.mozilla.org/en-US/docs/Web/API/Web_Crypto_API
+
+[WebCryptoModernAlgorithms]: https://wicg.github.io/webcrypto-modern-algos/

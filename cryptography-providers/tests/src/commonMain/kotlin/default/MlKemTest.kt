@@ -65,7 +65,7 @@ abstract class MlKemTest(provider: CryptographyProvider) : AlgorithmTest<MLKEM>(
 
             results.forEach { (sharedSecret, ciphertext) ->
                 assertContentEquals(sharedSecret, decapsulator.decapsulate(ciphertext))
-                assertContentEquals(sharedSecret.toByteArray(), decapsulator.decapsulateToByteArrayBlocking(ciphertext.toByteArray()))
+                assertContentEquals(sharedSecret.toByteArray(), decapsulator.decapsulateToByteArray(ciphertext.toByteArray()))
             }
 
             // implicit rejection: modified ciphertext produces a different (pseudo-random) shared secret

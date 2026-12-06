@@ -72,6 +72,19 @@ internal object WebCrypto {
         return subtle.importKey("jwk", jwkKey, privateKey.algorithm, extractable, keyUsages.toJsArray()).await()
     }
 
+    suspend fun encapsulateBits(algorithm: Algorithm, encapsulationKey: CryptoKey): Pair<ByteArray, ByteArray> {
+        val result = subtle.encapsulateBits(algorithm, encapsulationKey).await()
+        return result.sharedKey.toByteArray() to result.ciphertext.toByteArray()
+    }
+
+    suspend fun decapsulateBits(algorithm: Algorithm, decapsulationKey: CryptoKey, ciphertext: ByteArray): ByteArray {
+        return subtle.decapsulateBits(algorithm, decapsulationKey, ciphertext.toInt8Array()).await().toByteArray()
+    }
+
+    suspend fun getPublicKey(key: CryptoKey, keyUsages: Array<String>): CryptoKey {
+        return subtle.getPublicKey(key, keyUsages.toJsArray()).await()
+    }
+
     suspend fun generateKey(algorithm: Algorithm, extractable: Boolean, keyUsages: Array<String>): CryptoKey {
         return subtle.generateKey(algorithm, extractable, keyUsages.toJsArray()).await()
     }

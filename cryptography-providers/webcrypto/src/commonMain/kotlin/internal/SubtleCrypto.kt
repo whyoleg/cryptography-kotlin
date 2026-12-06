@@ -42,7 +42,24 @@ internal external interface SubtleCrypto {
         extractable: Boolean,
         keyUsages: JsArray<JsString>,
     ): Promise<CryptoKeyPair>
+
+    // https://wicg.github.io/webcrypto-modern-algos/
+    fun encapsulateBits(algorithm: Algorithm, encapsulationKey: CryptoKey): Promise<EncapsulatedBits>
+    fun decapsulateBits(algorithm: Algorithm, decapsulationKey: CryptoKey, ciphertext: Int8Array): Promise<ArrayBuffer>
+    fun getPublicKey(key: CryptoKey, keyUsages: JsArray<JsString>): Promise<CryptoKey>
 }
+
+internal external interface EncapsulatedBits : JsAny {
+    val sharedKey: ArrayBuffer
+    val ciphertext: ArrayBuffer
+}
+
+// `SubtleCrypto.supports` is defined in https://wicg.github.io/webcrypto-modern-algos/
+// if it's not available, algorithms from the specification are considered as not supported
+//language=JavaScript
+internal fun subtleCryptoSupports(operation: String, algorithmName: String): Boolean = js(
+    "(function () { var s = globalThis.crypto && globalThis.crypto.subtle; var c = s && s.constructor; return !!(c && typeof c.supports === 'function' && c.supports(operation, algorithmName)); })()"
+)
 
 private external interface Crypto {
     val subtle: SubtleCrypto?

@@ -85,6 +85,9 @@ fun AlgorithmTestScope<*>.supportsFormat(format: EncodingFormat): Boolean = supp
         format.name == "JWK" &&
                 (algorithm is EC<*, *, *> || algorithm is XDH || algorithm is EdDSA) &&
                 provider.isJdkDefault -> "JWK format not always supported because can't infer public key from private key without BouncyCastle"
+        (format == MLKEM.PrivateKey.Format.RAW.Expanded || format == MLDSA.PrivateKey.Format.RAW.Expanded) &&
+                (provider.isWebCrypto || provider.isCryptoKit)
+                                      -> "expanded private key"
         format == EC.PublicKey.Format.RAW.Compressed &&
                 (provider.isApple || provider.isWebCrypto && platform.isBrowserSafari)
                                       -> "compressed key format"
@@ -285,13 +288,15 @@ fun AlgorithmTestScope<XDH>.supportsPrivateKeyDecoding(
 
 fun AlgorithmTestScope<MLKEM>.supportsParameterSet(parameterSet: MLKEM.ParameterSet): Boolean = supports {
     when {
-        else -> null
+        provider.isCryptoKit && parameterSet == MLKEM.ParameterSet.MLKEM512 -> "ML-KEM-512"
+        else                                                                -> null
     }
 }
 
 fun AlgorithmTestScope<MLDSA>.supportsParameterSet(parameterSet: MLDSA.ParameterSet): Boolean = supports {
     when {
-        else -> null
+        provider.isCryptoKit && parameterSet == MLDSA.ParameterSet.MLDSA44 -> "ML-DSA-44"
+        else                                                               -> null
     }
 }
 
@@ -328,14 +333,15 @@ fun AlgorithmTestScope<*>.supportsSignatureContext(): Boolean = supports {
 
 fun AlgorithmTestScope<*>.supportsPreHashDigest(digest: CryptographyAlgorithmId<Digest>): Boolean = supports {
     when {
-        provider.isJdk -> "pre-hash signatures"
-        else           -> null
+        provider.isJdk || provider.isWebCrypto || provider.isCryptoKit -> "pre-hash signatures"
+        else                                                           -> null
     }
 }
 
 fun AlgorithmTestScope<*>.supportsDeterministicSignature(): Boolean = supports {
     when {
-        else -> null
+        provider.isWebCrypto || provider.isCryptoKit -> "deterministic signatures"
+        else                                         -> null
     }
 }
 

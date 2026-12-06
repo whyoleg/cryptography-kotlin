@@ -98,6 +98,20 @@ abstract class SupportedAlgorithmsTest(provider: CryptographyProvider) : Provide
             context.provider.isJdk                     -> {
                 // depends on Android API level and security provider
             }
+            context.provider.isCryptoKit               -> {
+                // depends on OS version (26.0+) and Swift compiler version used to build the provider (6.2+)
+            }
+            context.provider.isWebCrypto               -> {
+                // https://wicg.github.io/webcrypto-modern-algos/ is implemented in Node.js 24.7+, browsers are not checked
+                val nodeVersion = (context.platform as? TestPlatform.WasmJs.NodeJS)?.version
+                    ?.removePrefix("v")?.split(".")?.take(2)?.map(String::toInt)
+                if (nodeVersion != null) {
+                    val (major, minor) = nodeVersion
+                    val supportsModernAlgorithms = major > 24 || (major == 24 && minor >= 7)
+                    assertSupports(MLKEM, supportsModernAlgorithms)
+                    assertSupports(MLDSA, supportsModernAlgorithms)
+                }
+            }
             else                                       -> {
                 assertSupports(MLKEM, supportsPqc)
                 assertSupports(MLDSA, supportsPqc)
