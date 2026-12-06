@@ -288,8 +288,9 @@ fun AlgorithmTestScope<XDH>.supportsPrivateKeyDecoding(
 
 fun AlgorithmTestScope<MLKEM>.supportsParameterSet(parameterSet: MLKEM.ParameterSet): Boolean = supports {
     when {
-        provider.isCryptoKit && parameterSet == MLKEM.ParameterSet.MLKEM512 -> "ML-KEM-512"
-        else                                                                -> null
+        parameterSet == MLKEM.ParameterSet.MLKEM512 &&
+                (provider.isCryptoKit || provider.isWebCrypto && platform.isBrowser) -> "ML-KEM-512"
+        else                                                                         -> null
     }
 }
 

@@ -19,17 +19,24 @@ internal object WebCryptoMlKem : MLKEM {
     private val publicKeyUsages = arrayOf("encapsulateBits")
     private val privateKeyUsages = arrayOf("decapsulateBits")
 
-    // `SubtleCrypto.supports` is checked only for one parameter set, as all of them are defined in the same specification
+    // implementations might not support all parameter sets (e.g., Chromium doesn't support ML-KEM-512),
+    // so the algorithm is registered if the most commonly used parameter set is supported,
+    // and other parameter sets are checked separately
     val isSupported: Boolean by lazy { subtleCryptoSupports("generateKey", "ML-KEM-768") }
 
     override fun publicKeyDecoder(parameterSet: MLKEM.ParameterSet): Decoder<MLKEM.PublicKey.Format, MLKEM.PublicKey> =
-        PublicKeyDecoder(parameterSet)
+        PublicKeyDecoder(parameterSet.checkSupported())
 
     override fun privateKeyDecoder(parameterSet: MLKEM.ParameterSet): Decoder<MLKEM.PrivateKey.Format, MLKEM.PrivateKey> =
-        PrivateKeyDecoder(parameterSet)
+        PrivateKeyDecoder(parameterSet.checkSupported())
 
     override fun keyPairGenerator(parameterSet: MLKEM.ParameterSet): KeyGenerator<MLKEM.KeyPair> =
-        KeyPairGenerator(parameterSet)
+        KeyPairGenerator(parameterSet.checkSupported())
+
+    private fun MLKEM.ParameterSet.checkSupported(): MLKEM.ParameterSet {
+        check(subtleCryptoSupports("generateKey", algorithmName)) { "$algorithmName is not supported by the WebCrypto implementation" }
+        return this
+    }
 
     private val MLKEM.ParameterSet.algorithmName: String
         get() = when (this) {

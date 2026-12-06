@@ -387,7 +387,7 @@ private val algorithms = listOf(
         apiPath = "-m-l-d-s-a",
         providers = mapOf(
             Provider.JDK to Limited("Requires JDK 24+ or recent JDK 17/21 updates; no context and pre-hash signing"),
-            Provider.WebCrypto to Limited("Requires WebCrypto Modern Algorithms support (Node.js 24.7+); no pre-hash and deterministic signing"),
+            Provider.WebCrypto to Limited("Requires WebCrypto Modern Algorithms support (Node.js 24.7+, Chromium); no pre-hash and deterministic signing"),
             Provider.Apple to Unsupported,
             Provider.CryptoKit to Limited("Requires iOS/macOS/tvOS/watchOS 26+; ML-DSA-65 and ML-DSA-87 only; no pre-hash and deterministic signing"),
             Provider.OpenSSL3 to Limited("Requires OpenSSL 3.5+"),
@@ -415,7 +415,7 @@ private val algorithms = listOf(
         apiPath = "-m-l-k-e-m",
         providers = mapOf(
             Provider.JDK to Limited("Requires JDK 24+ or recent JDK 17/21 updates"),
-            Provider.WebCrypto to Limited("Requires WebCrypto Modern Algorithms support (Node.js 24.7+)"),
+            Provider.WebCrypto to Limited("Requires WebCrypto Modern Algorithms support (Node.js 24.7+, Chromium); Chromium doesn't support ML-KEM-512"),
             Provider.Apple to Unsupported,
             Provider.CryptoKit to Limited("Requires iOS/macOS/tvOS/watchOS 26+; ML-KEM-768 and ML-KEM-1024 only"),
             Provider.OpenSSL3 to Limited("Requires OpenSSL 3.5+"),

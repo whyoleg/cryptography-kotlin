@@ -23,17 +23,24 @@ internal object WebCryptoMlDsa : MLDSA {
     private val publicKeyUsages = arrayOf("verify")
     private val privateKeyUsages = arrayOf("sign")
 
-    // `SubtleCrypto.supports` is checked only for one parameter set, as all of them are defined in the same specification
+    // implementations might not support all parameter sets (e.g., Chromium doesn't support ML-KEM-512),
+    // so the algorithm is registered if the most commonly used parameter set is supported,
+    // and other parameter sets are checked separately
     val isSupported: Boolean by lazy { subtleCryptoSupports("generateKey", "ML-DSA-65") }
 
     override fun publicKeyDecoder(parameterSet: MLDSA.ParameterSet): Decoder<MLDSA.PublicKey.Format, MLDSA.PublicKey> =
-        PublicKeyDecoder(parameterSet)
+        PublicKeyDecoder(parameterSet.checkSupported())
 
     override fun privateKeyDecoder(parameterSet: MLDSA.ParameterSet): Decoder<MLDSA.PrivateKey.Format, MLDSA.PrivateKey> =
-        PrivateKeyDecoder(parameterSet)
+        PrivateKeyDecoder(parameterSet.checkSupported())
 
     override fun keyPairGenerator(parameterSet: MLDSA.ParameterSet): KeyGenerator<MLDSA.KeyPair> =
-        KeyPairGenerator(parameterSet)
+        KeyPairGenerator(parameterSet.checkSupported())
+
+    private fun MLDSA.ParameterSet.checkSupported(): MLDSA.ParameterSet {
+        check(subtleCryptoSupports("generateKey", algorithmName)) { "$algorithmName is not supported by the WebCrypto implementation" }
+        return this
+    }
 
     private val MLDSA.ParameterSet.algorithmName: String
         get() = when (this) {

@@ -23,8 +23,9 @@ Access via `CryptographyProvider.WebCrypto` (available on js, wasmJs targets).
 [ML-KEM](../../primitives/operations/key-encapsulation.md) and
 [ML-DSA](../../primitives/operations/digital-signatures.md#post-quantum-signatures)
 are defined in the [Modern Algorithms in the Web Cryptography API][WebCryptoModernAlgorithms] draft specification,
-which is implemented in Node.js 24.7+ (as an experimental feature) and not yet in browsers.
-The algorithms are available only if the runtime supports them (detected via `SubtleCrypto.supports`).
+which is implemented in Node.js 24.7+ (as an experimental feature) and in Chromium-based browsers
+(ML-KEM-512 is not supported by Chromium).
+The algorithms and parameter sets are available only if the runtime supports them (detected via `SubtleCrypto.supports`).
 SLH-DSA is not available via WebCrypto.
 
 WebCrypto has some limitations compared to other providers:
