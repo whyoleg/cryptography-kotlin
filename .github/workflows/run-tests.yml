@@ -89,8 +89,9 @@ jobs:
       matrix:
         os: [ 'ubuntu-latest' ]
         # `connectedAndroid` is excluded: restoring data of all environments on the emulator takes hours
-        # (the job hits the 6h limit), while data generated on Android is still restored by all other environments
-        target: [ 'jvmAll', 'js', 'wasm', 'native' ]
+        # (the job hits the 6h limit), while data generated on Android is still restored by all other environments;
+        # JDK versions run in parallel, as restoring on each of them takes ~15 minutes
+        target: [ 'jvm', 'jvm8', 'jvm11', 'jvm17', 'js', 'wasm', 'native' ]
         include:
           # `watchos` and `tvos` are excluded: they use the same providers as `macos` and `ios`, but restoring is slow on simulators
           - os: 'macos-latest'

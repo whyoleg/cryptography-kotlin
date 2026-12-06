@@ -13,7 +13,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ 'ubuntu-latest', 'macos-latest', 'windows-latest' ]
+        # only macOS links frameworks and XCFrameworks, on other OSes only test binaries are linked, which is done by tests
+        os: [ 'macos-latest' ]
     steps:
       - uses: actions/checkout@v7
       - uses: ./.github/actions/setup-environment

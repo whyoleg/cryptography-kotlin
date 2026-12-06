@@ -28,6 +28,7 @@ jobs:
     needs: [ build-project-linux ]
     uses: ./.github/workflows/run-tests.yml
 
+  # doesn't block anything, and runs in parallel with tests
   slow-tasks:
-    needs: [ tests ]
+    needs: [ build-project-linux ]
     uses: ./.github/workflows/run-slow-tasks.yml

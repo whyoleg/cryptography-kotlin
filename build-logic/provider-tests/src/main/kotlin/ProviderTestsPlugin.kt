@@ -71,6 +71,16 @@ private fun Project.registerProviderTestAggregationTasks() {
         finalizedBy("koverVerify")
     }
 
+    // per JDK version, so that they could run in parallel on CI: `jvmProviderTest` (default JDK), `jvm8ProviderTest`, etc.,
+    // see `jvmTarget` for JDK versions used in tests
+    listOf("jvm", "jvm8", "jvm11", "jvm17").forEach { prefix ->
+        registerTestAggregationTask(
+            name = "${prefix}ProviderTest",
+            taskDependencies = { tasks.withType<KotlinJvmTest>().matching { it.name == "${prefix}Test" } },
+            targetFilter = { it.platformType == KotlinPlatformType.jvm }
+        )
+    }
+
 
     registerTestAggregationTask(
         name = "nativeProviderTest",
