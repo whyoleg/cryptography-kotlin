@@ -11,7 +11,6 @@ import org.gradle.api.provider.Provider
 import org.gradle.api.tasks.*
 import org.gradle.process.*
 import org.jetbrains.kotlin.konan.target.*
-import java.io.*
 import javax.inject.*
 
 @CacheableTask
@@ -84,6 +83,9 @@ abstract class SwiftBuildTask : DefaultTask() {
                 "--triple", swiftTargetTriple,
                 "--sdk", sdkPath,
                 "--product", swiftProduct,
+                // the layout of the build directory depends on the build system,
+                // and the default one differs between toolchain versions
+                "--build-system", "native",
                 // makes static archive redistributable by disabling debug info
                 // additionally, avoids warnings on user side about unavailable cache modules
                 // for other approaches see https://forums.swift.org/t/swift-behavior-of-gmodules-and-dsyms/23211
@@ -91,40 +93,19 @@ abstract class SwiftBuildTask : DefaultTask() {
             )
         }
 
-        // the layout of the build directory depends on the build system used by `swift build`:
-        // `swiftbuild` (default in newer toolchains) or `native` (default in older toolchains)
-        val targetSuffix = if (swiftTargetTriple.sdk == SwiftSdk.macosx) "" else "-${swiftTargetTriple.sdk.sdk}"
-        val nativeTargetBuildDirectory = buildDirectory.resolve("$swiftTargetTriple/$configuration")
+        val targetBuildDirectory = buildDirectory.resolve("$swiftTargetTriple/$configuration")
 
         fs.sync {
-            it.from(
-                firstExistingDirectory(
-                    buildDirectory.resolve("out/Intermediates.noindex/GeneratedModuleMaps$targetSuffix"),
-                    nativeTargetBuildDirectory.resolve("${swiftProduct}.build/include"),
-                )
-            )
+            it.from(targetBuildDirectory.resolve("${swiftProduct}.build/include"))
             it.into(includeDirectory)
             it.include("*.h")
         }
 
         fs.sync {
-            it.from(
-                firstExistingDirectory(
-                    buildDirectory.resolve(configuration),
-                    nativeTargetBuildDirectory,
-                )
-            )
+            it.from(targetBuildDirectory)
             it.into(libsDirectory)
             it.include("*.a")
         }
-    }
-
-    private fun firstExistingDirectory(vararg candidates: File): File {
-        return candidates.firstOrNull { directory ->
-            directory.isDirectory && directory.walkTopDown().any { it.isFile }
-        } ?: throw GradleException(
-            "Swift build output is not found, checked:\n" + candidates.joinToString("\n") { "  $it" }
-        )
     }
 
     companion object {
