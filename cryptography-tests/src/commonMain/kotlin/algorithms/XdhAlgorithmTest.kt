@@ -54,7 +54,7 @@ abstract class XdhAlgorithmTest(cryptographyProvider: CryptographyProvider) : Al
 
     // https://datatracker.ietf.org/doc/html/rfc7748
     @Test
-    fun rfc7748() = test("rfc7748") {
+    fun rfc7748() = test("rfc7748", TestDataSource.Specification) {
         fun publicKey(content: String): TestMaterial<XDH.PublicKey.Format> = material(XDH.PublicKey.Format.RAW, hex(content))
         fun privateKey(content: String): TestMaterial<XDH.PrivateKey.Format> = material(XDH.PrivateKey.Format.RAW, hex(content))
 

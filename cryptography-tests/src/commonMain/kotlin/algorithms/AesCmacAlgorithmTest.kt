@@ -51,7 +51,7 @@ abstract class AesCmacAlgorithmTest(cryptographyProvider: CryptographyProvider) 
 
     // https://datatracker.ietf.org/doc/html/rfc4493#section-4 and NIST SP 800-38B
     @Test
-    fun rfc4493() = test("rfc4493") {
+    fun rfc4493() = test("rfc4493", TestDataSource.Specification) {
         group(AesKeySizeTestParameters(AES.Key.Size.B128)) {
             encodableGroup(material(AES.Key.Format.RAW, hex("2b7e151628aed2a6abf7158809cf4f3c")), id = "rfc4493") {
                 signature(

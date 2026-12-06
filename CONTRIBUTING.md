@@ -180,7 +180,15 @@ to generate provider support tables in the documentation. To update it after run
 ```
 
 Only environments present in the test storage are updated. CI checks that `limitations.json` matches limitations
-observed in all CI environments and uploads an updated file as the `limitations` artifact on mismatch.
+observed in all CI environments and uploads an updated file as the `limitations` artifact on mismatch
+(the diff is also printed in the job log).
+
+Limitations can depend on the environment which generated the data (`TestLimitationScope.generatedBy`), f.e. signatures
+randomized by one provider can't be reproduced by others. Tests with test vectors from specifications are declared with
+`TestDataSource.Specification`: their data is the same in all environments, so `generatedBy` is always the current one.
+
+A `restore` test doesn't stop on the first failed node: all failures are reported at the end, together with the
+environments which generated the failed data.
 
 ### Platform Limitations
 

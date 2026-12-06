@@ -48,7 +48,7 @@ abstract class ChaCha20Poly1305AlgorithmTest(cryptographyProvider: CryptographyP
 
     // https://datatracker.ietf.org/doc/html/rfc8439#section-2.8.2
     @Test
-    fun rfc8439() = test("rfc8439") {
+    fun rfc8439() = test("rfc8439", TestDataSource.Specification) {
         encodableGroup(
             material(ChaCha20Poly1305.Key.Format.RAW, hex("808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9f")),
             id = "2.8.2",

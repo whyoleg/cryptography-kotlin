@@ -231,6 +231,7 @@ internal suspend fun <T> generateNode(
     val child = TestGenerationContext(context.node.child(id))
     if (skip != null) return child.node.limited(GenerateTestNode(id), TestLimitation(TestLimitation.Kind.Skipped, skip))
     val validated = runNode(child.node) { context(child) { block(value) } }
+    if (validated) child.node.report.nodes++
     if (validated && isData) child.node.report.validated++
     context.node.storage.save(id, value, serializer)
 }
@@ -243,9 +244,18 @@ internal suspend fun <T> restoreNodes(
     block: suspend context(TestRestorationContext) (T) -> Unit,
 ) {
     context.node.storage.ids().forEach { id ->
-        val value = context.node.storage.get(id, serializer)
         val child = TestRestorationContext(context.node.child(id))
-        val validated = runNode(child.node) { context(child) { block(value) } }
+        // failures are collected, so that all incompatibilities are reported at once, see `runRestorationTest`
+        val validated = try {
+            val value = context.node.storage.get(id, serializer)
+            runNode(child.node) { context(child) { block(value) } }
+        } catch (cause: CancellationException) {
+            throw cause
+        } catch (cause: Throwable) {
+            child.node.report.failures += cause
+            false
+        }
+        if (validated) child.node.report.nodes++
         if (validated && isData) child.node.report.validated++
     }
 }

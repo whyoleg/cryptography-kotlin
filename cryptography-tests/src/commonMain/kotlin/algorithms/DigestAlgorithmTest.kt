@@ -107,7 +107,7 @@ abstract class DigestAlgorithmTest(
     )
 
     @Test
-    fun abc() = test("abc") {
+    fun abc() = test("abc", TestDataSource.Specification) {
         digest(message = text("abc"), digest = hex(abcDigestHex))
     }
 

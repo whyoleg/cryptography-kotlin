@@ -53,7 +53,7 @@ abstract class Pbkdf2AlgorithmTest(cryptographyProvider: CryptographyProvider) :
 
     // https://datatracker.ietf.org/doc/html/rfc6070#section-2
     @Test
-    fun rfc6070() = test("rfc6070") {
+    fun rfc6070() = test("rfc6070", TestDataSource.Specification) {
         group(Pbkdf2TestParameters(SHA1, salt = text("salt"), iterations = 1, outputSizeBytes = 20), "iterations-1") {
             secret(input = text("password"), secret = hex("0c60c80f961f0e71f3a9b524af6012062fe037a6"))
         }

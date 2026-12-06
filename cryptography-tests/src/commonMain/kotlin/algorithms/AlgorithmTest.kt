@@ -32,9 +32,11 @@ abstract class AlgorithmTest<A : CryptographyAlgorithm, V : TestInputValidator>(
     // generates, validates and stores test data
     protected fun test(
         id: String,
+        // `Specification` for test vectors, see `TestLimitationScope.generatedBy`
+        source: TestDataSource = TestDataSource.Generated,
         store: Boolean = true,
         block: suspend context(TestGenerationContext) V.(algorithm: A) -> Unit,
-    ): TestResult = runGenerationTest(provider, suiteId, id, store) {
+    ): TestResult = runGenerationTest(provider, suiteId, id, store, source) {
         val algorithm = getAlgorithm()
         TestValidatorScope.validator(algorithm).block(algorithm)
     }

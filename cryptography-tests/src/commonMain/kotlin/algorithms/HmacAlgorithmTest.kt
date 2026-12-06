@@ -48,7 +48,7 @@ abstract class HmacAlgorithmTest(cryptographyProvider: CryptographyProvider) : A
 
     // https://datatracker.ietf.org/doc/html/rfc4231#section-4
     @Test
-    fun rfc4231() = test("rfc4231") {
+    fun rfc4231() = test("rfc4231", TestDataSource.Specification) {
         fun key(value: ByteString): TestMaterial<HMAC.Key.Format> = material(HMAC.Key.Format.RAW, value)
 
         // keys and data are the same for all digests

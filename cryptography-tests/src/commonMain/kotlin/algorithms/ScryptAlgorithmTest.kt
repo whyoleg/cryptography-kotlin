@@ -50,7 +50,7 @@ abstract class ScryptAlgorithmTest(cryptographyProvider: CryptographyProvider) :
 
     // https://datatracker.ietf.org/doc/html/rfc7914#section-12
     @Test
-    fun rfc7914() = test("rfc7914") {
+    fun rfc7914() = test("rfc7914", TestDataSource.Specification) {
         group(
             ScryptTestParameters(salt = text(""), cost = 16, blockSize = 1, parallelization = 1, outputSizeBytes = 64),
             id = "TestCase1",

@@ -34,7 +34,7 @@ abstract class AesGcmAlgorithmTest(cryptographyProvider: CryptographyProvider) :
 
     // https://csrc.nist.rip/groups/ST/toolkit/BCM/documents/proposedmodes/gcm/gcm-spec.pdf (Test Case 1, 2)
     @Test
-    fun gcmSpec() = test("gcm-spec") {
+    fun gcmSpec() = test("gcm-spec", TestDataSource.Specification) {
         group(AesKeySizeTestParameters(AES.Key.Size.B128)) {
             encodableGroup(material(AES.Key.Format.RAW, hex("00000000000000000000000000000000")), id = "zero-key") {
                 group(AesTagSizeTestParameters(128)) {

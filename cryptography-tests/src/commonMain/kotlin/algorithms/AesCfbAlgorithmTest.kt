@@ -26,7 +26,7 @@ abstract class AesCfbAlgorithmTest(cryptographyProvider: CryptographyProvider) :
 
     // https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-38a.pdf F.3.13
     @Test
-    fun sp80038a() = test("sp800-38a") {
+    fun sp80038a() = test("sp800-38a", TestDataSource.Specification) {
         group(AesKeySizeTestParameters(AES.Key.Size.B128)) {
             encodableGroup(material(AES.Key.Format.RAW, hex("2b7e151628aed2a6abf7158809cf4f3c")), id = "F.3.13") {
                 ciphertext(

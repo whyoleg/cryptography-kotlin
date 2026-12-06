@@ -42,7 +42,7 @@ abstract class HkdfAlgorithmTest(cryptographyProvider: CryptographyProvider) : A
 
     // https://datatracker.ietf.org/doc/html/rfc5869#appendix-A
     @Test
-    fun rfc5869() = test("rfc5869") {
+    fun rfc5869() = test("rfc5869", TestDataSource.Specification) {
         group(
             HkdfTestParameters(
                 digest = SHA256,

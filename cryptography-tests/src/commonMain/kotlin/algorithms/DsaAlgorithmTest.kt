@@ -136,7 +136,7 @@ abstract class DsaAlgorithmTest(cryptographyProvider: CryptographyProvider) : Al
 
     // https://www.rfc-editor.org/rfc/rfc6979#appendix-A.2.2
     @Test
-    fun rfc6979() = test("rfc6979") {
+    fun rfc6979() = test("rfc6979", TestDataSource.Specification) {
         fun bigInt(hex: String): BigInt = BigInt.fromMagnitude(sign = 1, hex.hexToByteArray())
 
         val dsaParameters = DsaParameters(
