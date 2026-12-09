@@ -5,8 +5,10 @@
 import ckbuild.*
 import ckbuild.tests.*
 import com.android.build.gradle.internal.tasks.*
+import com.android.build.gradle.tasks.*
 import org.jetbrains.kotlin.gradle.plugin.*
 import org.jetbrains.kotlin.gradle.plugin.mpp.*
+import org.jetbrains.kotlin.gradle.targets.js.dsl.*
 import org.jetbrains.kotlin.gradle.targets.js.ir.*
 import org.jetbrains.kotlin.gradle.targets.js.testing.*
 import org.jetbrains.kotlin.gradle.targets.jvm.tasks.*
@@ -19,6 +21,8 @@ plugins {
 }
 
 // region link tasks
+// link tasks produce binaries: native and JS/Wasm executables, Android APKs (dexing and packaging).
+// `-Pckbuild.skipLinkTasks=true` skips them (only compilation is checked), `linkAll` builds all of them.
 
 val skipLinkTasks = booleanProperty("ckbuild.skipLinkTasks", defaultValue = false)
 val skipReleaseLinkTasks = booleanProperty("ckbuild.skipReleaseLinkTasks", defaultValue = false)
@@ -35,15 +39,32 @@ kotlin {
     }
 }
 
+val linkTasks = tasks.matching {
+    it is KotlinNativeLink || it is KotlinJsIrLink ||
+            it is DexArchiveBuilderTask || it is DexFileDependenciesTask || it is DexMergingTask ||
+            it is PackageAndroidArtifact || it is ListingFileRedirectTask
+}
+
 tasks.register("linkAll") {
-    dependsOn(tasks.withType<KotlinNativeLink>())
+    dependsOn(linkTasks)
+}
+
+linkTasks.configureEach {
+    val skipLinkTasks = skipLinkTasks // for CC
+    onlyIf { !skipLinkTasks.get() }
 }
 
 tasks.withType<KotlinNativeLink>().configureEach {
     val isRelease = binary.buildType == NativeBuildType.RELEASE
-    val skipLinkTasks = skipLinkTasks // for CC
     val skipReleaseLinkTasks = skipReleaseLinkTasks // for CC
-    onlyIf { !skipLinkTasks.get() }
+    if (isRelease) onlyIf { !skipReleaseLinkTasks.get() }
+}
+
+tasks.withType<KotlinJsIrLink>().configureEach {
+    // binary mode is internal in KGP, and test binaries are not exposed via `binaries`,
+    // so rely on the task name, e.g. `compileTestProductionExecutableKotlinJs`
+    val isRelease = name.contains(KotlinJsBinaryMode.PRODUCTION.name, ignoreCase = true)
+    val skipReleaseLinkTasks = skipReleaseLinkTasks // for CC
     if (isRelease) onlyIf { !skipReleaseLinkTasks.get() }
 }
 
