@@ -55,13 +55,8 @@ registerTestAggregationTask(
     targetFilter = { it.platformType == KotlinPlatformType.jvm }
 )
 
-registerTestAggregationTask(
-    name = "nativeProviderTest",
-    taskDependencies = { tasks.withType<KotlinNativeTest>().matching { it.enabled } },
-    targetFilter = { it.platformType == KotlinPlatformType.native }
-)
-
-listOf("ios", "watchos", "tvos", "macos").forEach { targetGroup ->
+// only tests runnable on the current host are enabled
+listOf("linux", "mingw", "macos", "ios", "watchos", "tvos").forEach { targetGroup ->
     registerTestAggregationTask(
         name = "${targetGroup}ProviderTest",
         taskDependencies = {

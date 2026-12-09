@@ -56,7 +56,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        target: [ jvmAll, js, wasm, native, android ]
+        target: [ jvmAll, js, wasm, linux, android ]
     steps: &tests-steps
       - uses: actions/checkout@v7
       - uses: ./.github/actions/setup-environment
@@ -119,7 +119,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        target: [ native ]
+        target: [ mingw ]
     steps: *tests-steps
 
   # ---------------------------------------------------------------- tests: compatibility.validate (needs data from all OSes)
@@ -131,7 +131,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        target: [ jvmAll, js, wasm, native, android ]
+        target: [ jvmAll, js, wasm, linux, android ]
     steps: &tests-validate-steps
       - uses: actions/checkout@v7
       - uses: ./.github/actions/setup-environment
@@ -178,7 +178,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        target: [ native ]
+        target: [ mingw ]
     steps: *tests-validate-steps
 
   # ---------------------------------------------------------------- slow tasks (per OS, after that OS's tests)
