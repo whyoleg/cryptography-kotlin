@@ -56,20 +56,19 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        target: [ jvmAll, js, wasm, native, connectedAndroid ]
+        target: [ jvmAll, js, wasm, native, android ]
     steps: &tests-steps
       - uses: actions/checkout@v7
       - uses: ./.github/actions/setup-environment
 
       - name: Run default tests
-        if: ${{ matrix.target != 'connectedAndroid' }}
         run: >
           ./gradlew
           ${{ matrix.target }}Test
           --continue
           -Pckbuild.skipReleaseLinkTasks=${{ github.ref_name != 'main' }}
       - name: Generate compatibility data
-        if: ${{ !cancelled() && !matrix.skip-compatibility && matrix.target != 'connectedAndroid' }}
+        if: ${{ !cancelled() && !matrix.skip-compatibility }}
         run: >
           ./gradlew
           ${{ matrix.target }}ProviderTest
@@ -77,23 +76,6 @@ jobs:
           -Pckbuild.providerTests.step=compatibility.generate
           -Pckbuild.testtool.enabled=true
           -Pckbuild.skipReleaseLinkTasks=${{ github.ref_name != 'main' }}
-
-      - name: Run default tests and generate compatibility data (android)
-        if: ${{ matrix.target == 'connectedAndroid' }}
-        uses: ./.github/actions/run-android-emulator-tests
-        with:
-          test-reports-classifier: tests
-          # one emulator boot, two gradle invocations (the empty line separates the commands; emulator-runner runs them line by line)
-          run: >
-            ./gradlew
-            ${{ matrix.target }}Test
-            --continue
-
-            ./gradlew
-            ${{ matrix.target }}ProviderTest
-            --continue
-            -Pckbuild.providerTests.step=compatibility.generate
-            -Pckbuild.testtool.enabled=true
 
       # tar: keeps file names that upload-artifact would reject
       - name: Pack compatibility data
@@ -106,6 +88,15 @@ jobs:
           name: compatibility-data-${{ runner.os }}-${{ matrix.target }}
           path: ${{ runner.os }}-${{ matrix.target }}.tar
           if-no-files-found: error
+
+      # Android test failures are not available in Gradle build scans
+      - name: Upload Android test reports
+        if: ${{ failure() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: android-test-reports-tests-${{ runner.os }}-${{ matrix.target }}
+          path: "**/build/reports/androidTests"
+          if-no-files-found: ignore
 
   tests-macos:
     name: macos / tests (${{ matrix.target }})
@@ -140,7 +131,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        target: [ jvmAll, js, wasm, native, connectedAndroid ]
+        target: [ jvmAll, js, wasm, native, android ]
     steps: &tests-validate-steps
       - uses: actions/checkout@v7
       - uses: ./.github/actions/setup-environment
@@ -154,7 +145,6 @@ jobs:
         run: for file in *.tar; do tar -xf "$file"; done && rm *.tar
 
       - name: Validate compatibility data
-        if: ${{ matrix.target != 'connectedAndroid' }}
         run: >
           ./gradlew
           ${{ matrix.target }}ProviderTest
@@ -162,17 +152,14 @@ jobs:
           -Pckbuild.providerTests.step=compatibility.validate
           -Pckbuild.testtool.enabled=true
           -Pckbuild.skipReleaseLinkTasks=${{ github.ref_name != 'main' }}
-      - name: Validate compatibility data (android)
-        if: ${{ matrix.target == 'connectedAndroid' }}
-        uses: ./.github/actions/run-android-emulator-tests
+      # Android test failures are not available in Gradle build scans
+      - name: Upload Android test reports
+        if: ${{ failure() }}
+        uses: actions/upload-artifact@v7
         with:
-          test-reports-classifier: tests-validate
-          run: >
-            ./gradlew
-            ${{ matrix.target }}ProviderTest
-            --continue
-            -Pckbuild.providerTests.step=compatibility.validate
-            -Pckbuild.testtool.enabled=true
+          name: android-test-reports-tests-validate-${{ runner.os }}-${{ matrix.target }}
+          path: "**/build/reports/androidTests"
+          if-no-files-found: ignore
 
   tests-validate-macos:
     name: macos / tests validate (${{ matrix.target }})

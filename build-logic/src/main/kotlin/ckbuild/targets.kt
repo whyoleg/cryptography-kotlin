@@ -134,6 +134,14 @@ fun KotlinMultiplatformExtension.androidLibraryTarget() {
             sourceSetTreeName = "test"
         }.configure {
             instrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+            // Gradle Managed Devices: emulators are downloaded, created and started by Gradle
+            managedDevices {
+                localDevices.register("api35") {
+                    device = "Pixel 2"
+                    sdkVersion = 35
+                    systemImageSource = "aosp-atd"
+                }
+            }
         }
     }
 
@@ -143,7 +151,8 @@ fun KotlinMultiplatformExtension.androidLibraryTarget() {
         }
     }
 
+    // managed devices tests are not wired into `check` by AGP
     project.tasks.named("check") {
-        dependsOn(project.tasks.named("androidConnectedCheck"))
+        dependsOn(project.tasks.named("androidAllDevicesCheck"))
     }
 }

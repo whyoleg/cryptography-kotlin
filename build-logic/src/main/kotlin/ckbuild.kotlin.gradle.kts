@@ -57,7 +57,11 @@ plugins.withType<KotlinBasePluginWrapper>().configureEach {
     }
 }
 
-tasks.matching { it is AbstractTestTask || it is AndroidTestTask || it.name == "koverVerify" }.configureEach {
+tasks.matching {
+    it is AbstractTestTask || it is AndroidTestTask || it.name == "koverVerify" ||
+            // Gradle Managed Devices setup: downloads system images and creates emulators
+            it is ManagedDeviceSetupTask || it is ManagedDeviceInstrumentationTestSetupTask
+}.configureEach {
     val skipTestTasks = skipTestTasks // for CC
     onlyIf { !skipTestTasks.get() }
 }

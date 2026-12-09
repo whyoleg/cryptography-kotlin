@@ -4,6 +4,7 @@
 
 import ckbuild.*
 import ckbuild.tests.*
+import com.android.build.gradle.internal.tasks.*
 import org.jetbrains.kotlin.gradle.plugin.*
 import org.jetbrains.kotlin.gradle.plugin.mpp.*
 import org.jetbrains.kotlin.gradle.targets.js.ir.*
@@ -75,6 +76,12 @@ kotlin {
 
 // region shortcut tasks
 // for CI mainly
+
+registerTestAggregationTask(
+    name = "androidTest",
+    taskDependencies = { tasks.withType<ManagedDeviceInstrumentationTestTask>() },
+    targetFilter = { it.platformType == KotlinPlatformType.androidJvm }
+)
 
 registerTestAggregationTask(
     name = "wasmTest",

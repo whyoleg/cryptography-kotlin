@@ -29,6 +29,13 @@ runs:
           21
 
     # Platform specific setup
+    - name: Enable KVM group perms (for Android emulator via Gradle Managed Devices)
+      if: runner.os == 'Linux'
+      shell: bash
+      run: |
+        echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+        sudo udevadm control --reload-rules
+        sudo udevadm trigger --name-match=kvm
     - name: "Redirect konan caches to fast D: drive for Windows runners"
       if: runner.os == 'Windows'
       shell: cmd
