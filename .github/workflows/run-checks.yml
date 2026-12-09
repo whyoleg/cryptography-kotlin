@@ -39,7 +39,7 @@ jobs:
 
   build-macos:
     name: macos / build
-    runs-on: macos-latest
+    runs-on: xcode-27
     steps: *build-steps
 
   build-windows:
@@ -101,7 +101,7 @@ jobs:
   tests-macos:
     name: macos / tests (${{ matrix.target }})
     needs: [ build-macos ]
-    runs-on: macos-latest
+    runs-on: xcode-27
     strategy:
       fail-fast: false
       matrix:
@@ -164,7 +164,7 @@ jobs:
   tests-validate-macos:
     name: macos / tests validate (${{ matrix.target }})
     needs: [ tests-linux, tests-macos, tests-windows ]
-    runs-on: macos-latest
+    runs-on: xcode-27
     strategy:
       fail-fast: false
       matrix:
@@ -199,7 +199,7 @@ jobs:
   slow-macos:
     name: macos / slow tasks
     needs: [ tests-macos ]
-    runs-on: macos-latest
+    runs-on: xcode-27
     steps: *slow-steps
 
   slow-windows:
