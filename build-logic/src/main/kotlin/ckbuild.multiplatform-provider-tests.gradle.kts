@@ -46,18 +46,10 @@ registerTestAggregationTask(
     targetFilter = { it.platformType == KotlinPlatformType.js }
 )
 
+// pairs with `jvmAllTest` (by name) on CI, but runs provider tests only on min and max JDK versions,
+// as running compatibility steps on all JDKs takes too much time
 registerTestAggregationTask(
     name = "jvmAllProviderTest",
-    taskDependencies = { tasks.withType<KotlinJvmTest>() },
-    targetFilter = { it.platformType == KotlinPlatformType.jvm }
-) {
-    // kover is only supported for JVM tests
-    finalizedBy("koverVerify")
-}
-
-// test only on min and max JDK versions
-registerTestAggregationTask(
-    name = "jvmProviderTest",
     taskDependencies = {
         tasks.withType<KotlinJvmTest>().matching {
             it.javaLauncher.get().metadata.languageVersion.asInt() in setOf(8, 21)

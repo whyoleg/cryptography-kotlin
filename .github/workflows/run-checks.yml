@@ -1,26 +1,228 @@
+# build-linux   ──► tests-linux   ──► slow-linux
+# build-macos   ──► tests-macos   ──► slow-macos
+#      └──► website
+# build-windows ──► tests-windows ──► slow-windows
+# tests-{linux,macos,windows} ──► tests-validate-{linux,macos,windows}
+#
+# `build-*` jobs validate everything and (on `main`) populate the Gradle cache used by later jobs on the same OS.
+# Steps are shared between OS-specific jobs via YAML anchors.
+#
+# Tests matrix: `target` maps to `<target>Test` (default tests) and `<target>ProviderTest` (compatibility steps).
+# `skip-compatibility: true` runs only default tests for a target (no compatibility data generation or validation).
 name: Run checks
 on:
-  workflow_dispatch:
   workflow_call:
 
+defaults:
+  run:
+    shell: bash
+
 jobs:
-  build-project:
-    uses: ./.github/workflows/run-build-project.yml
-    permissions:
-      contents: write
 
-  build-website:
-    needs: [ build-project ]
+  # ---------------------------------------------------------------- build (validates + populates caches on main)
+
+  build-linux:
+    name: linux / build
+    runs-on: ubuntu-latest
+    steps: &build-steps
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup-environment
+        with:
+          cache-read-only: ${{ github.ref_name != 'main' }}
+          submit-dependency-graph: true
+      - run: >
+          ./gradlew
+          build publishToMavenLocal
+          --continue
+          -Pckbuild.skipTestTasks=true
+          -Pckbuild.skipLinkTasks=true
+
+  build-macos:
+    name: macos / build
+    runs-on: macos-latest
+    steps: *build-steps
+
+  build-windows:
+    name: windows / build
+    runs-on: windows-latest
+    steps: *build-steps
+
+  # ---------------------------------------------------------------- tests: default + compatibility.generate in one job
+
+  tests-linux:
+    name: linux / tests (${{ matrix.target }})
+    needs: [ build-linux ]
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [ jvmAll, js, wasm, native, connectedAndroid ]
+    steps: &tests-steps
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup-environment
+
+      - name: Run default tests
+        if: ${{ matrix.target != 'connectedAndroid' }}
+        run: >
+          ./gradlew
+          ${{ matrix.target }}Test
+          --continue
+          -Pckbuild.skipReleaseLinkTasks=${{ github.ref_name != 'main' }}
+      - name: Generate compatibility data
+        if: ${{ !cancelled() && !matrix.skip-compatibility && matrix.target != 'connectedAndroid' }}
+        run: >
+          ./gradlew
+          ${{ matrix.target }}ProviderTest
+          --continue
+          -Pckbuild.providerTests.step=compatibility.generate
+          -Pckbuild.testtool.enabled=true
+          -Pckbuild.skipReleaseLinkTasks=${{ github.ref_name != 'main' }}
+
+      - name: Run default tests and generate compatibility data (android)
+        if: ${{ matrix.target == 'connectedAndroid' }}
+        uses: ./.github/actions/run-android-emulator-tests
+        with:
+          test-reports-classifier: tests
+          # one emulator boot, two gradle invocations (the empty line separates the commands; emulator-runner runs them line by line)
+          run: >
+            ./gradlew
+            ${{ matrix.target }}Test
+            --continue
+
+            ./gradlew
+            ${{ matrix.target }}ProviderTest
+            --continue
+            -Pckbuild.providerTests.step=compatibility.generate
+            -Pckbuild.testtool.enabled=true
+
+      # tar: keeps file names that upload-artifact would reject
+      - name: Pack compatibility data
+        if: ${{ !cancelled() && !matrix.skip-compatibility }}
+        run: tar -cf ${{ runner.os }}-${{ matrix.target }}.tar build/testtool/server-storage
+      - name: Upload compatibility data
+        if: ${{ !cancelled() && !matrix.skip-compatibility }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: compatibility-data-${{ runner.os }}-${{ matrix.target }}
+          path: ${{ runner.os }}-${{ matrix.target }}.tar
+          if-no-files-found: error
+
+  tests-macos:
+    name: macos / tests (${{ matrix.target }})
+    needs: [ build-macos ]
+    runs-on: macos-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [ macos, ios, watchos, tvos ]
+        include:
+          - { target: ios, skip-compatibility: true }
+          - { target: watchos, skip-compatibility: true }
+          - { target: tvos, skip-compatibility: true }
+    steps: *tests-steps
+
+  tests-windows:
+    name: windows / tests (${{ matrix.target }})
+    needs: [ build-windows ]
+    runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [ native ]
+    steps: *tests-steps
+
+  # ---------------------------------------------------------------- tests: compatibility.validate (needs data from all OSes)
+
+  tests-validate-linux:
+    name: linux / tests validate (${{ matrix.target }})
+    needs: [ tests-linux, tests-macos, tests-windows ]
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [ jvmAll, js, wasm, native, connectedAndroid ]
+    steps: &tests-validate-steps
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup-environment
+
+      - name: Download compatibility data
+        uses: actions/download-artifact@v8
+        with:
+          pattern: compatibility-data-*
+          merge-multiple: true
+      - name: Unpack compatibility data
+        run: for file in *.tar; do tar -xf "$file"; done && rm *.tar
+
+      - name: Validate compatibility data
+        if: ${{ matrix.target != 'connectedAndroid' }}
+        run: >
+          ./gradlew
+          ${{ matrix.target }}ProviderTest
+          --continue
+          -Pckbuild.providerTests.step=compatibility.validate
+          -Pckbuild.testtool.enabled=true
+          -Pckbuild.skipReleaseLinkTasks=${{ github.ref_name != 'main' }}
+      - name: Validate compatibility data (android)
+        if: ${{ matrix.target == 'connectedAndroid' }}
+        uses: ./.github/actions/run-android-emulator-tests
+        with:
+          test-reports-classifier: tests-validate
+          run: >
+            ./gradlew
+            ${{ matrix.target }}ProviderTest
+            --continue
+            -Pckbuild.providerTests.step=compatibility.validate
+            -Pckbuild.testtool.enabled=true
+
+  tests-validate-macos:
+    name: macos / tests validate (${{ matrix.target }})
+    needs: [ tests-linux, tests-macos, tests-windows ]
+    runs-on: macos-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [ macos ]
+    steps: *tests-validate-steps
+
+  tests-validate-windows:
+    name: windows / tests validate (${{ matrix.target }})
+    needs: [ tests-linux, tests-macos, tests-windows ]
+    runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [ native ]
+    steps: *tests-validate-steps
+
+  # ---------------------------------------------------------------- slow tasks (per OS, after that OS's tests)
+
+  slow-linux:
+    name: linux / slow tasks
+    needs: [ tests-linux ]
+    runs-on: ubuntu-latest
+    steps: &slow-steps
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup-environment
+      - run: >
+          ./gradlew
+          linkAll
+          --continue
+          -Pckbuild.skipReleaseLinkTasks=${{ github.ref_name != 'main' }}
+
+  slow-macos:
+    name: macos / slow tasks
+    needs: [ tests-macos ]
+    runs-on: macos-latest
+    steps: *slow-steps
+
+  slow-windows:
+    name: windows / slow tasks
+    needs: [ tests-windows ]
+    runs-on: windows-latest
+    steps: *slow-steps
+
+  # ---------------------------------------------------------------- website
+
+  website:
+    needs: [ build-macos ]
     uses: ./.github/workflows/run-build-website.yml
-
-  default-tests:
-    needs: [ build-project ]
-    uses: ./.github/workflows/run-tests-default.yml
-
-  compatibility-tests:
-    needs: [ default-tests ]
-    uses: ./.github/workflows/run-tests-compatibility.yml
-
-  slow-tasks:
-    needs: [ compatibility-tests ]
-    uses: ./.github/workflows/run-slow-tasks.yml

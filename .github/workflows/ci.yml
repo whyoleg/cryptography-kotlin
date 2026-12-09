@@ -1,9 +1,10 @@
-name: main CI
+name: CI
 on:
   workflow_dispatch:
+  pull_request:
   push:
-    branches:
-      - main
+    branches-ignore:
+      - dependabot/**
 
 jobs:
   checks:
@@ -11,7 +12,8 @@ jobs:
     permissions:
       contents: write
 
-  publish:
+  publish-snapshot:
     needs: [ checks ]
+    if: github.ref == 'refs/heads/main'
     uses: ./.github/workflows/publish-snapshot.yml
     secrets: inherit
