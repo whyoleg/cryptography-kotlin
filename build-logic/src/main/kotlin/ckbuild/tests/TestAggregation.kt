@@ -1,17 +1,16 @@
 /*
- * Copyright (c) 2024 Oleg Yukhnevich. Use of this source code is governed by the Apache 2.0 license.
+ * Copyright (c) 2024-2026 Oleg Yukhnevich. Use of this source code is governed by the Apache 2.0 license.
  */
 
 package ckbuild.tests
 
 import org.gradle.api.*
-import org.gradle.api.tasks.*
 import org.jetbrains.kotlin.gradle.dsl.*
 import org.jetbrains.kotlin.gradle.plugin.*
 
 fun Project.registerTestAggregationTask(
     name: String,
-    taskDependencies: () -> TaskCollection<*>,
+    taskDependencies: () -> Any, // anything accepted by `Task.dependsOn`
     targetFilter: (KotlinTarget) -> Boolean,
     configure: Task.() -> Unit = {},
 ) {

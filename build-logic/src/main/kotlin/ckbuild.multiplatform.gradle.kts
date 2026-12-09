@@ -79,7 +79,8 @@ kotlin {
 
 registerTestAggregationTask(
     name = "androidTest",
-    taskDependencies = { tasks.withType<ManagedDeviceInstrumentationTestTask>() },
+    // AGP aggregate task for all Gradle Managed Devices
+    taskDependencies = { tasks.named("allDevicesAndroidDeviceTest") },
     targetFilter = { it.platformType == KotlinPlatformType.androidJvm }
 )
 

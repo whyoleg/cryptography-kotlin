@@ -3,7 +3,6 @@
  */
 
 import ckbuild.tests.*
-import com.android.build.gradle.internal.tasks.*
 import org.jetbrains.kotlin.gradle.plugin.*
 import org.jetbrains.kotlin.gradle.targets.js.testing.*
 import org.jetbrains.kotlin.gradle.targets.jvm.tasks.*
@@ -27,7 +26,8 @@ applyProviderTestFilters()
 
 registerTestAggregationTask(
     name = "androidProviderTest",
-    taskDependencies = { tasks.withType<ManagedDeviceInstrumentationTestTask>() },
+    // AGP aggregate task for all Gradle Managed Devices
+    taskDependencies = { tasks.named("allDevicesAndroidDeviceTest") },
     targetFilter = { it.platformType == KotlinPlatformType.androidJvm }
 )
 

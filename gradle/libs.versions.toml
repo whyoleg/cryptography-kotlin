@@ -12,7 +12,7 @@ kotlinx-kover = "0.9.9"
 ktor = "3.6.0"
 
 # android
-android = "9.2.1"
+android = "9.5.3"
 androidx-test = "1.7.0"
 
 # gradle/build
