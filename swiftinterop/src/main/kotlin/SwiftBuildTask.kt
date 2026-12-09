@@ -64,7 +64,6 @@ abstract class SwiftBuildTask : DefaultTask() {
         val configuration = configuration.get()
 
         val buildDirectory = temporaryDir.resolve(".build")
-        val targetBuildDirectory = buildDirectory.resolve("$swiftTargetTriple/$configuration")
 
         val sdkPath = providers.exec {
             it.commandLine(
@@ -84,6 +83,10 @@ abstract class SwiftBuildTask : DefaultTask() {
                 "--triple", swiftTargetTriple,
                 "--sdk", sdkPath,
                 "--product", swiftProduct,
+                // the layout of the build directory depends on the build system,
+                // and the default one differs between toolchain versions
+                // `swiftbuild` is the new default in Xcode 27
+                "--build-system", "swiftbuild",
                 // makes static archive redistributable by disabling debug info
                 // additionally, avoids warnings on user side about unavailable cache modules
                 // for other approaches see https://forums.swift.org/t/swift-behavior-of-gmodules-and-dsyms/23211
@@ -92,13 +95,14 @@ abstract class SwiftBuildTask : DefaultTask() {
         }
 
         fs.sync {
-            it.from(targetBuildDirectory.resolve("${swiftProduct}.build/include"))
+            val targetSuffix = if (swiftTargetTriple.sdk == SwiftSdk.macosx) "" else "-${swiftTargetTriple.sdk.sdk}"
+            it.from(buildDirectory.resolve("out/Intermediates.noindex/GeneratedModuleMaps$targetSuffix"))
             it.into(includeDirectory)
             it.include("*.h")
         }
 
         fs.sync {
-            it.from(targetBuildDirectory)
+            it.from(buildDirectory.resolve(configuration))
             it.into(libsDirectory)
             it.include("*.a")
         }
